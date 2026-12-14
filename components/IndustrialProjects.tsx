@@ -80,7 +80,7 @@ export default function IndustrialProjects({ images }: { images: IndustrialImage
                 alt={image.image_alt}
                 width="1280"
                 height="960"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </a>

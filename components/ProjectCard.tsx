@@ -62,7 +62,7 @@ export default function ProjectCard({ project, featured = false }: ProjectCardPr
             alt={project.image_alt || `Vista previa de ${project.title}`}
             width="1366"
             height="768"
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
         </a>

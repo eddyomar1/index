@@ -1,14 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ProjectCard from '@/components/ProjectCard';
 import { getLocalProjects, getProjects } from '@/lib/projects';
 import type { Project } from '@/types/project';
 
 const initialProjectCount = 5;
 
+function normalizeSearch(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('es')
+    .trim();
+}
+
 export default function ProjectsList() {
   const [projects, setProjects] = useState<Project[]>(getLocalProjects);
   const [warning, setWarning] = useState('');
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [search, setSearch] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -31,9 +41,20 @@ export default function ProjectsList() {
       if (second.id === 'sputnik') return 1;
       return first.sort_order - second.sort_order;
     });
-  const visibleProjects = showAllProjects
-    ? displayedProjects
-    : displayedProjects.slice(0, initialProjectCount);
+  const searchTerms = normalizeSearch(search).split(/\s+/).filter(Boolean);
+  const isSearching = searchTerms.length > 0;
+  const matchingProjects = isSearching
+    ? displayedProjects.filter((project) => {
+        const searchableText = normalizeSearch(
+          [project.title, project.project_type, project.description].join(' '),
+        );
+        return searchTerms.every((term) => searchableText.includes(term));
+      })
+    : displayedProjects;
+  const visibleProjects =
+    isSearching || showAllProjects
+      ? matchingProjects
+      : matchingProjects.slice(0, initialProjectCount);
   const hiddenProjectCount = Math.max(0, displayedProjects.length - initialProjectCount);
 
   return (
@@ -49,13 +70,73 @@ export default function ProjectsList() {
 
       {displayedProjects.length ? (
         <>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3" id="project-grid">
-            {visibleProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} featured={index === 0} />
-            ))}
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="w-full max-w-xl">
+              <label
+                className="mb-2 block text-sm font-black text-slate-800"
+                htmlFor="project-search"
+              >
+                Buscar proyectos
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  ref={searchInputRef}
+                  className="min-h-12 min-w-0 flex-1 rounded-xl border border-slate-900/15 bg-white px-4 text-slate-950 shadow-sm placeholder:text-slate-500 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+                  id="project-search"
+                  type="search"
+                  placeholder="Nombre, tipo o palabra clave"
+                  value={search}
+                  onChange={(event) => {
+                    setSearch(event.target.value);
+                    setShowAllProjects(false);
+                  }}
+                />
+                {search ? (
+                  <button
+                    className="min-h-12 rounded-xl border border-slate-900/15 bg-white px-4 text-sm font-bold text-teal-800 hover:bg-teal-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+                    type="button"
+                    onClick={() => {
+                      setSearch('');
+                      setShowAllProjects(false);
+                      searchInputRef.current?.focus();
+                    }}
+                  >
+                    Limpiar
+                  </button>
+                ) : null}
+              </div>
+            </div>
+            <p className="text-sm font-semibold text-slate-600" role="status" aria-atomic="true">
+              {isSearching
+                ? String(matchingProjects.length) +
+                  (matchingProjects.length === 1
+                    ? ' proyecto encontrado'
+                    : ' proyectos encontrados')
+                : 'Mostrando ' +
+                  String(visibleProjects.length) +
+                  ' de ' +
+                  String(displayedProjects.length) +
+                  (displayedProjects.length === 1 ? ' proyecto' : ' proyectos')}
+            </p>
           </div>
 
-          {hiddenProjectCount ? (
+          {visibleProjects.length ? (
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3" id="project-grid">
+              {visibleProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  featured={!isSearching && index === 0}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="rounded-3xl border border-slate-900/10 bg-white p-8 text-slate-600">
+              No hay proyectos que coincidan con la búsqueda. Prueba otras palabras o pulsa Limpiar.
+            </p>
+          )}
+
+          {hiddenProjectCount && !isSearching ? (
             <div className="mt-10 flex justify-center">
               <button
                 className="inline-flex min-h-12 items-center justify-center rounded-xl bg-teal-800 px-6 font-black text-white transition hover:bg-teal-900 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
@@ -66,7 +147,7 @@ export default function ProjectsList() {
               >
                 {showAllProjects
                   ? 'Mostrar menos proyectos'
-                  : `Ver más proyectos (${hiddenProjectCount})`}
+                  : 'Ver más proyectos (' + String(hiddenProjectCount) + ')'}
               </button>
             </div>
           ) : null}

@@ -5,12 +5,14 @@ import Head from 'next/head';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
 import Ambience from '@/components/Ambience';
-import Mascot from '@/components/Mascot';
+import PortfolioLab from '@/components/PortfolioLab';
+import FeaturedProjects from '@/components/FeaturedProjects';
+import { featuredProjects } from '@/lib/projectCases';
 import { portfolioGithub, portfolioEmail, portfolioUrl } from '@/lib/portfolio';
 import Header from '@/components/Header';
 import IndustrialProjects from '@/components/IndustrialProjects';
 import ProjectsList from '@/components/ProjectsList';
-import Web3Demo from '@/components/Web3Demo';
+
 import { withBasePath } from '@/lib/basePath';
 import { portfolioFeatures } from '@/lib/features';
 import type { IndustrialImage } from '@/types/industrialProject';
@@ -160,17 +162,31 @@ export default function HomePage({ industrialImages }: HomePageProps) {
           </div>
         </section>
 
-        <section className="section-shell" id="proyectos">
-          <SectionHeading eyebrow="Software y web" title="Proyectos de programación">
-            Una selección de aplicaciones, juegos y experimentos que muestran cómo trabajo con
-            interfaces, lógica y desarrollo de software.
-          </SectionHeading>
-          <ProjectsList />
+        <section id="proyectos">
+          <div className="showcase">
+            <div className="frame">
+              <div className="showcase-heading">
+                <div>
+                  <p className="eyebrow">01 / Selección</p>
+                  <h2>
+                    Proyectos destacados<span>.</span>
+                  </h2>
+                </div>
+                <a href="#catalogo">
+                  Ver catálogo <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+              <FeaturedProjects projects={featuredProjects} />
+            </div>
+          </div>
+          <div id="catalogo" className="section-shell">
+            <h3 className="mb-6 text-3xl font-bold tracking-tight">Catálogo de proyectos</h3>
+            <ProjectsList />
+          </div>
         </section>
-
         <section className="border-y border-slate-900/10 bg-white/65" id="electronica">
           <div className="section-shell">
-            <SectionHeading eyebrow="Experiencia técnica" title="Electrónica industrial">
+            <SectionHeading eyebrow="02 / Experiencia" title="Electrónica industrial">
               He participado en el montaje, cableado y protección de tableros eléctricos. Aquí
               puedes ver parte del proceso.
             </SectionHeading>
@@ -179,7 +195,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
         </section>
 
         <section className="section-shell" id="habilidades">
-          <SectionHeading eyebrow="Perfil técnico" title="Tecnologías y áreas de enfoque">
+          <SectionHeading eyebrow="03 / Perfil técnico" title="Habilidades">
             Herramientas que utilizo y áreas en las que quiero seguir creciendo profesionalmente.
           </SectionHeading>
 
@@ -247,23 +263,18 @@ export default function HomePage({ industrialImages }: HomePageProps) {
           </section>
         ) : null}
 
-        <section className="border-y border-slate-900/10 bg-white/65" id="web3">
+        <section className="border-y border-slate-900/10 bg-white/65" id="laboratorio">
           <div className="section-shell">
-            <SectionHeading eyebrow="Demo dApp" title="Conexión Web3">
-              Una prueba interactiva para conectar una wallet, leer datos básicos de red y firmar un
-              mensaje sin enviar transacciones ni gastar gas.
+            <SectionHeading eyebrow="04 / Experimentos" title="Laboratorio">
+              Escribe un mensaje y escúchalo en Morse, elige una mascota o explora la demo Web3.
             </SectionHeading>
-            <Web3Demo />
-            <div className="mt-5 rounded-xl bg-slate-900 p-4">
-              <Mascot />
-            </div>
+            <PortfolioLab />
           </div>
         </section>
-
         <section className="bg-[#10132e] px-5 py-20 text-white sm:px-8 sm:py-24" id="contacto">
           <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="eyebrow text-violet-300">Contacto</p>
+              <p className="eyebrow text-violet-300">05 / Contacto</p>
               <h2 className="mt-4 text-5xl font-black tracking-[-0.05em] text-balance sm:text-6xl">
                 ¿Qué tienes en mente?
               </h2>

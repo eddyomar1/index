@@ -1,32 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    .mark {
-      fill: #101820;
-    }
-
-    .letters {
-      font: 800 24px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      fill: #ffffff;
-      letter-spacing: 0;
-      animation: eo-color 9s ease-in-out infinite;
-    }
-
-    @keyframes eo-color {
-      0%,
-      100% {
-        fill: #ffffff;
-      }
-
-      33% {
-        fill: #d8f2ee;
-      }
-
-      66% {
-        fill: #d99b2b;
-      }
-    }
-  </style>
-
-  <rect class="mark" width="64" height="64" rx="12" />
-  <text class="letters" x="32" y="40" text-anchor="middle">EO</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 10" fill="#bcabff">
+<path fill-rule="evenodd" d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v3h-1V6h-1v2H2V6H1v2H0V5h1V4h1zm1 1v2h2V4zm5 0v2h2V4zM2 8v1H1v1h3V9H3V8zm8 0v1H9v1h3V9h-1V8z"/>
 </svg>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import Mascot from '@/components/Mascot';
+import { withBasePath } from '@/lib/basePath';
 import { portfolioFeatures } from '@/lib/features';
 
 const navigation = [
@@ -29,23 +29,29 @@ export default function Header() {
   }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101820]/95 text-white shadow-xl shadow-slate-950/10 backdrop-blur">
-      <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#060921]/95 text-white backdrop-blur">
+      <div className="frame flex min-h-20 items-center justify-between gap-4">
         <a
-          className="group flex items-center gap-3 rounded-xl font-black tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+          className="group flex items-center gap-3 rounded-xl font-black tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300"
           href="#inicio"
           aria-label="Ir al inicio"
           onClick={() => setIsOpen(false)}
         >
-          <span className="grid size-11 place-items-center rounded-xl bg-amber-400 text-sm tracking-[-0.04em] text-slate-950 transition group-hover:-rotate-3">
-            EO
+          <img
+            src={withBasePath('/favicon.svg')}
+            width="36"
+            height="28"
+            alt=""
+            className="transition group-hover:-rotate-12"
+          />
+          <span className="text-xl tracking-tight">
+            Eddy Omar<span className="text-violet-300">.</span>
           </span>
-          <span className="text-lg">Eddy Omar SB</span>
         </a>
 
         <button
           ref={menuButtonRef}
-          className="grid size-11 place-content-center gap-1.5 rounded-xl border border-white/20 md:hidden"
+          className="grid size-11 place-content-center gap-1.5 rounded-xl border border-white/20 lg:hidden"
           type="button"
           aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={isOpen}
@@ -65,20 +71,20 @@ export default function Header() {
           id="navegacion-principal"
           className={`${
             isOpen ? 'flex' : 'hidden'
-          } absolute top-full right-0 left-0 flex-col gap-1 border-t border-white/10 bg-[#101820] p-5 shadow-2xl md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+          } absolute top-full right-0 left-0 flex-col gap-1 border-t border-white/10 bg-[#060921] p-5 shadow-2xl lg:static lg:flex lg:flex-row lg:items-center lg:gap-1 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
           aria-label="Navegación principal"
         >
           {navigation.map((item) => (
             <a
               key={item.href}
-              className="rounded-xl px-3 py-2.5 text-sm font-bold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              className="nav-item rounded-lg px-4 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
               href={item.href}
               onClick={() => setIsOpen(false)}
             >
               {item.label}
+              {item.href === '#contacto' ? <span aria-hidden="true"> ↗</span> : null}
             </a>
           ))}
-          <Mascot />
         </nav>
       </div>
     </header>

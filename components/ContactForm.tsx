@@ -198,7 +198,7 @@ export default function ContactForm() {
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <button
-          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-400 px-6 font-black text-slate-950 transition hover:bg-amber-300 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-violet-300 px-6 font-black text-slate-950 transition hover:bg-violet-200 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           type="submit"
           disabled={status === 'loading'}
         >

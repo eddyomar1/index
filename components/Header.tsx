@@ -7,7 +7,7 @@ const navigation = [
   { href: '#electronica', label: 'Electrónica' },
   { href: '#habilidades', label: 'Habilidades' },
   ...(portfolioFeatures.extras ? [{ href: '#recursos', label: 'Recursos' }] : []),
-  { href: '#web3', label: 'Web3' },
+  { href: '#laboratorio', label: 'Laboratorio' },
   { href: '#contacto', label: 'Contacto' },
 ];
 

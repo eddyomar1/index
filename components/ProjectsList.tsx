@@ -3,7 +3,7 @@ import ProjectCard from '@/components/ProjectCard';
 import { getLocalProjects, getProjects } from '@/lib/projects';
 import type { Project } from '@/types/project';
 
-const initialProjectCount = 5;
+const initialProjectCount = 6;
 
 function normalizeSearch(value: string): string {
   return value
@@ -18,6 +18,7 @@ export default function ProjectsList() {
   const [warning, setWarning] = useState('');
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [search, setSearch] = useState('');
+  const [type, setType] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -41,14 +42,21 @@ export default function ProjectsList() {
       if (second.id === 'sputnik') return 1;
       return first.sort_order - second.sort_order;
     });
+  const types = [...new Set(displayedProjects.map((p) => p.project_type))].sort((a, b) =>
+    a.localeCompare(b, 'es'),
+  );
+  const activeType = types.includes(type) ? type : '';
   const searchTerms = normalizeSearch(search).split(/\s+/).filter(Boolean);
-  const isSearching = searchTerms.length > 0;
+  const isSearching = searchTerms.length > 0 || Boolean(activeType);
   const matchingProjects = isSearching
     ? displayedProjects.filter((project) => {
         const searchableText = normalizeSearch(
           [project.title, project.project_type, project.description].join(' '),
         );
-        return searchTerms.every((term) => searchableText.includes(term));
+        return (
+          (!activeType || activeType === project.project_type) &&
+          searchTerms.every((term) => searchableText.includes(term))
+        );
       })
     : displayedProjects;
   const visibleProjects =
@@ -70,7 +78,7 @@ export default function ProjectsList() {
 
       {displayedProjects.length ? (
         <>
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="w-full max-w-xl">
               <label
                 className="mb-2 block text-sm font-black text-slate-800"
@@ -91,12 +99,13 @@ export default function ProjectsList() {
                     setShowAllProjects(false);
                   }}
                 />
-                {search ? (
+                {search || activeType ? (
                   <button
                     className="min-h-12 rounded-xl border border-slate-900/15 bg-white px-4 text-sm font-bold text-teal-800 hover:bg-teal-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
                     type="button"
                     onClick={() => {
                       setSearch('');
+                      setType('');
                       setShowAllProjects(false);
                       searchInputRef.current?.focus();
                     }}
@@ -106,6 +115,22 @@ export default function ProjectsList() {
                 ) : null}
               </div>
             </div>
+            <label className="grid gap-2 font-bold text-sm">
+              Tipo de proyecto
+              <select
+                value={activeType}
+                className="min-h-12 rounded-xl border border-slate-900/15 bg-white px-3"
+                onChange={(e) => {
+                  setType(e.target.value);
+                  setShowAllProjects(false);
+                }}
+              >
+                <option value="">Todos</option>
+                {types.map((name) => (
+                  <option key={name}>{name}</option>
+                ))}
+              </select>
+            </label>
             <p className="text-sm font-semibold text-slate-600" role="status" aria-atomic="true">
               {isSearching
                 ? String(matchingProjects.length) +
@@ -122,12 +147,8 @@ export default function ProjectsList() {
 
           {visibleProjects.length ? (
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3" id="project-grid">
-              {visibleProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  featured={!isSearching && index === 0}
-                />
+              {visibleProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
               ))}
             </div>
           ) : (
@@ -139,7 +160,7 @@ export default function ProjectsList() {
           {hiddenProjectCount && !isSearching ? (
             <div className="mt-10 flex justify-center">
               <button
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-teal-800 px-6 font-black text-white transition hover:bg-teal-900 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-violet-800 px-6 font-black text-white transition hover:bg-violet-900 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
                 type="button"
                 aria-controls="project-grid"
                 aria-expanded={showAllProjects}

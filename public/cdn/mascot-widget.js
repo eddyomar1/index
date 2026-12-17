@@ -1,22 +1,22 @@
 (function () {
   const ROBOT_PHRASES = [
-    "Tip rapido: tus mejores proyectos deben estar arriba.",
-    "Un README claro tambien presenta tu trabajo.",
+    "Tip rápido: tus mejores proyectos deben estar arriba.",
+    "Un README claro también presenta tu trabajo.",
     "Si algo se rompe, mira primero la consola.",
-    "Pequenos commits, menos drama.",
-    "Prueba el sitio en movil antes de publicarlo.",
+    "Pequeños commits, menos drama.",
+    "Prueba el sitio en móvil antes de publicarlo.",
   ];
 
   const SPIDER_PHRASES = [
-    "Voy a revisar los bordes de la pagina.",
+    "Voy a revisar los bordes de la página.",
     "A veces desaparezco, pero vuelvo con ideas.",
-    "La web tambien tiene rincones interesantes.",
+    "La web también tiene rincones interesantes.",
     "No olvides probar los enlaces antes de publicar.",
   ];
 
   const VARIANTS = ["robot", "spider"];
 
-  function createMascot() {
+  function createMascot(target) {
     const mascot = document.createElement("aside");
     mascot.className = "eo-mascot eo-is-inactive";
     mascot.setAttribute("aria-live", "polite");
@@ -50,7 +50,7 @@
         </span>
       </button>
     `;
-    document.body.appendChild(mascot);
+    target.appendChild(mascot);
     return mascot;
   }
 
@@ -62,7 +62,7 @@
       <button class="eo-mascot-option" type="button" data-eo-mascot-option="robot" aria-label="Usar mascota robot" aria-pressed="false">
         <span class="eo-picker-robot" aria-hidden="true"></span>
       </button>
-      <button class="eo-mascot-option" type="button" data-eo-mascot-option="spider" aria-label="Usar mascota arana" aria-pressed="false">
+      <button class="eo-mascot-option" type="button" data-eo-mascot-option="spider" aria-label="Usar mascota araña" aria-pressed="false">
         <span class="eo-picker-spider" aria-hidden="true"></span>
       </button>
     `;
@@ -81,7 +81,8 @@
   }
 
   function init(options = {}) {
-    const mascot = options.element || createMascot();
+    const hasStage = Boolean(options.stageTarget);
+    const mascot = options.element || createMascot(options.stageTarget || document.body);
     const character = mascot.querySelector(".eo-mascot-character");
     const bubble = mascot.querySelector("[data-eo-mascot-bubble]");
     const phrases = {
@@ -219,6 +220,8 @@
       if (!customPhrase) phraseIndexes[variant] = (index + 1) % variantPhrases.length;
 
       bubble.textContent = phrase;
+      if (hasStage) return;
+
       updateBubblePosition();
       mascot.classList.add("eo-is-speaking");
       window.clearTimeout(speechTimer);
@@ -277,12 +280,18 @@
       mascot.classList.toggle("eo-mascot-spider", variant === "spider");
       mascot.setAttribute("aria-hidden", "false");
       setPickerState(picker, variant);
-      enterFromEdge(variant === "robot" ? "Modo robot activado." : "Modo arana activado.");
+      const greeting = variant === "robot" ? "Modo robot activado." : "Modo araña activado.";
+      if (hasStage) speak(greeting);
+      else enterFromEdge(greeting);
     }
 
     if (character) {
       character.addEventListener("click", () => {
         if (!variant) return;
+        if (hasStage) {
+          speak();
+          return;
+        }
         clearFlow();
         window.clearTimeout(speechTimer);
         mascot.classList.remove("eo-is-speaking");
@@ -299,15 +308,25 @@
 
     if (VARIANTS.includes(options.variant)) setVariant(options.variant);
 
-    window.addEventListener("resize", () => {
+    function handleResize() {
       if (!variant) return;
       clearFlow();
       if (mascot.classList.contains("eo-is-offscreen")) setOffscreenStart();
       else move({ duration: 500 });
       scheduleMove();
-    });
+    }
 
-    return { element: mascot, move, speak, setVariant };
+    if (!hasStage) window.addEventListener("resize", handleResize);
+
+    function destroy() {
+      window.removeEventListener("resize", handleResize);
+      window.clearTimeout(speechTimer);
+      clearFlow();
+      picker?.remove();
+      if (!options.element) mascot.remove();
+    }
+
+    return { element: mascot, move, speak, setVariant, destroy };
   }
 
   window.PortfolioMascot = { init };

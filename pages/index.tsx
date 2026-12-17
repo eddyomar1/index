@@ -4,6 +4,9 @@ import type { GetStaticProps } from 'next';
 import Head from 'next/head';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
+import Ambience from '@/components/Ambience';
+import Mascot from '@/components/Mascot';
+import { portfolioGithub, portfolioEmail, portfolioUrl } from '@/lib/portfolio';
 import Header from '@/components/Header';
 import IndustrialProjects from '@/components/IndustrialProjects';
 import ProjectsList from '@/components/ProjectsList';
@@ -89,8 +92,9 @@ export default function HomePage({ industrialImages }: HomePageProps) {
           property="og:description"
           content="Proyectos de software, desarrollo web, microcontroladores y electrónica industrial realizados por Eddy Omar SB."
         />
+        <meta property="og:image" content={portfolioUrl + 'img/horizonte.webp'} />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://eddyomar1.github.io/index/" />
+        <link rel="canonical" href={portfolioUrl} />
         <meta
           name="google-site-verification"
           content="LRicwNiMcixzT3wnVH-W334NMQEZGCmj2SqQWXjYgrA"
@@ -105,63 +109,54 @@ export default function HomePage({ industrialImages }: HomePageProps) {
       <Header />
 
       <main id="contenido">
-        <section
-          className="relative isolate overflow-hidden bg-[#101820] px-5 py-20 text-white sm:px-8 sm:py-28"
-          id="inicio"
-        >
-          <div className="hero-grid" aria-hidden="true" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
-            <div>
-              <p className="eyebrow text-amber-300">Software, web y sistemas embebidos</p>
-              <h1 className="mt-5 max-w-4xl text-5xl leading-[0.98] font-black tracking-[-0.06em] text-balance sm:text-7xl">
-                Un portafolio de proyectos, aprendizaje y trabajo técnico.
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-                Aquí presento proyectos en los que he trabajado y otras cosas que he construido. He
-                adquirido experiencia en programación, desarrollo de software y microcontroladores,
-                áreas en las que continúo aprendiendo y desarrollándome, apoyándome también en mi
-                experiencia con electrónica industrial.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-4" aria-label="Acciones principales">
-                <a className="button-primary" href="#proyectos">
-                  Ver proyectos <span aria-hidden="true">↓</span>
-                </a>
-                <a
-                  className="button-secondary-dark"
-                  href="https://github.com/eddyomar1"
-                  target="_blank"
-                  rel="noopener noreferrer"
+        <section id="inicio" className="sky">
+          <img
+            className="landscape"
+            src={withBasePath('/img/horizonte.webp')}
+            width="1983"
+            height="793"
+            alt=""
+            fetchPriority="high"
+          />
+          <div className="frame intro">
+            <p className="prompt">
+              <span aria-hidden="true">&gt;_ </span> Hola, soy
+            </p>
+            <h1>
+              Eddy Omar SB<span>.</span>
+            </h1>
+            <h2>Desarrollador de software</h2>
+            <p className="bio">
+              Creo aplicaciones web y programo microcontroladores. Mi experiencia en electrónica
+              industrial conecta ambos mundos.
+            </p>
+            <div className="flex gap-3 flex-wrap">
+              <a className="button-primary" href="#proyectos">
+                Ver proyectos{' '}
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="2"
                 >
-                  GitHub <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+                  <path d="M12 3v17m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+              <a
+                className="button-secondary-dark"
+                href={portfolioGithub}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
             </div>
-
-            <div className="relative mx-auto w-full max-w-md rounded-[2rem] border border-white/15 bg-white/[0.06] p-7 shadow-2xl backdrop-blur sm:p-9">
-              <div className="code-monogram" aria-label="Monograma EO inspirado en programación">
-                <span className="code-orbit code-orbit-one" aria-hidden="true">
-                  <span className="code-symbol">&lt;/&gt;</span>
-                </span>
-                <span className="code-orbit code-orbit-two" aria-hidden="true">
-                  <span className="code-symbol">{'{ }'}</span>
-                </span>
-                <span className="code-orbit code-orbit-three" aria-hidden="true">
-                  <span className="code-symbol">()</span>
-                </span>
-                <span className="eo-letter" aria-hidden="true">
-                  EO
-                </span>
-              </div>
-              <div className="mt-8 border-t border-white/15 pt-6">
-                <strong className="text-xs tracking-[0.18em] text-amber-300 uppercase">
-                  Áreas de interés
-                </strong>
-                <p className="mt-2 leading-7 text-slate-300">
-                  Desarrollo de software, aplicaciones web y programación de microcontroladores para
-                  crear soluciones claras y prácticas.
-                </p>
-              </div>
-            </div>
+          </div>
+          <div className="frame sound-row">
+            <Ambience />
           </div>
         </section>
 
@@ -176,8 +171,8 @@ export default function HomePage({ industrialImages }: HomePageProps) {
         <section className="border-y border-slate-900/10 bg-white/65" id="electronica">
           <div className="section-shell">
             <SectionHeading eyebrow="Experiencia técnica" title="Electrónica industrial">
-              Un espacio separado para documentar trabajos técnicos y algunas soluciones en las que
-              participé.
+              He participado en el montaje, cableado y protección de tableros eléctricos. Aquí
+              puedes ver parte del proceso.
             </SectionHeading>
             <IndustrialProjects images={industrialImages} />
           </div>
@@ -209,17 +204,17 @@ export default function HomePage({ industrialImages }: HomePageProps) {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <article className="rounded-[1.5rem] bg-[#101820] p-6 text-white shadow-lg">
-                <p className="eyebrow text-amber-300">Experiencia práctica</p>
+                <p className="eyebrow text-violet-300">Experiencia práctica</p>
                 <h3 className="mt-3 text-2xl font-black">Desarrollo de software</h3>
                 <p className="mt-3 leading-7 text-slate-300">
                   He trabajado con aplicaciones web, interfaces y lógica de programación, mientras
                   continúo ampliando mis conocimientos mediante proyectos prácticos.
                 </p>
               </article>
-              <article className="rounded-[1.5rem] bg-teal-800 p-6 text-white shadow-lg">
-                <p className="eyebrow text-amber-300">Integración técnica</p>
+              <article className="rounded-[1.5rem] bg-[#4937a1] p-6 text-white shadow-lg">
+                <p className="eyebrow text-violet-300">Integración técnica</p>
                 <h3 className="mt-3 text-2xl font-black">Microcontroladores</h3>
-                <p className="mt-3 leading-7 text-teal-50/85">
+                <p className="mt-3 leading-7 text-slate-200">
                   Programación y experimentación con sistemas embebidos, conectando software con
                   dispositivos y conocimientos de electrónica.
                 </p>
@@ -237,7 +232,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
 
             <div className="max-w-md">
               <article className="rounded-[1.75rem] bg-[#101820] p-6 text-white shadow-xl">
-                <p className="eyebrow text-amber-300">Experimento</p>
+                <p className="eyebrow text-violet-300">Experimento</p>
                 <h3 className="mt-3 text-2xl font-black">Acertijo #3</h3>
                 <img
                   className="mt-6 aspect-square w-full rounded-2xl object-cover"
@@ -259,27 +254,36 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               mensaje sin enviar transacciones ni gastar gas.
             </SectionHeading>
             <Web3Demo />
+            <div className="mt-5 rounded-xl bg-slate-900 p-4">
+              <Mascot />
+            </div>
           </div>
         </section>
 
-        <section className="bg-[#0f766e] px-5 py-20 text-white sm:px-8 sm:py-24" id="contacto">
+        <section className="bg-[#10132e] px-5 py-20 text-white sm:px-8 sm:py-24" id="contacto">
           <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="eyebrow text-amber-300">Contacto</p>
+              <p className="eyebrow text-violet-300">Contacto</p>
               <h2 className="mt-4 text-5xl font-black tracking-[-0.05em] text-balance sm:text-6xl">
-                Sigamos construyendo.
+                ¿Qué tienes en mente?
               </h2>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-teal-50/85">
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">
                 Cuéntame qué quieres crear o mejorar. Puedes usar el formulario o escribirme
                 directamente por correo.
               </p>
               <a
-                className="mt-8 inline-flex font-black text-white underline decoration-amber-300 decoration-2 underline-offset-8"
-                href="https://github.com/eddyomar1/index"
+                className="mr-6 inline-block font-bold underline underline-offset-8"
+                href={`mailto:${portfolioEmail}`}
+              >
+                Correo ↗
+              </a>
+              <a
+                className="mt-8 inline-flex font-black text-white underline decoration-violet-300 decoration-2 underline-offset-8"
+                href={portfolioGithub}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Repositorio del sitio ↗
+                GitHub ↗
               </a>
             </div>
             <ContactForm />

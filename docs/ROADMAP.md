@@ -1,0 +1,67 @@
+# Hoja de ruta del portafolio
+
+## Estado actual
+
+El sitio ya reúne proyectos de software, experiencia en electrónica industrial,
+habilidades, un laboratorio de interacciones y contacto en una exportación estática
+para GitHub Pages. La portada incluye una ilustración de horizonte pixel art y
+sonido ambiental opcional.
+
+La experiencia actual sigue siendo una página de portafolio convencional. Todavía
+no hay movimiento de personaje, colisiones, escenas conectadas ni exploración en
+primera persona.
+
+## Fases
+
+### 1. Fundamentos — en curso
+
+- [x] Conservar el portafolio profesional y sus rutas estáticas.
+- [x] Confirmar compatibilidad con el subdirectorio /index de GitHub Pages.
+- [x] Registrar arquitectura, dirección artística y avance del proyecto.
+- [x] Añadir validaciones automáticas para los pull requests.
+- [ ] Incorporar la imagen de referencia oficial y registrar sus dimensiones.
+- [ ] Definir una arquitectura modular para escenas, interacciones y controles.
+
+### 2. Entorno visual — pendiente de la referencia
+
+- [ ] Reproducir la composición de la referencia en el exterior principal.
+- [ ] Mantener la torre de telecomunicaciones con su celosía, antenas y luces rojas.
+- [ ] Definir capas de montañas, lago, bosque, rocas, cabaña y cielo nocturno.
+- [ ] Añadir movimiento ambiental moderado y una alternativa sin movimiento.
+
+### 3. Exploración RPG — pendiente
+
+- [ ] Crear un personaje con estados de reposo y movimiento.
+- [ ] Añadir movimiento por teclado, ratón y toque con colisiones simples.
+- [ ] Añadir indicadores de interacción accesibles.
+- [ ] Mantener enlaces HTML directos a la información profesional.
+- [ ] Conectar ubicaciones conservando el contexto de exploración.
+
+### 4. Espacios de trabajo — pendiente
+
+- [ ] Crear el interior de la cabaña para presentación y biografía.
+- [ ] Crear el taller de electrónica con proyectos reales y confirmados.
+- [ ] Crear el espacio de programación con proyectos y tecnologías.
+- [ ] Crear la zona de la torre para redes e infraestructura.
+- [ ] Dar propósito claro a cualquier ubicación adicional.
+
+### 5. Exploración en primera persona — pendiente
+
+- [ ] Evaluar un modo en primera persona después de que el modo RPG funcione.
+- [ ] Compartir ubicación e interacciones entre ambos modos.
+- [ ] Conservar una opción de navegación convencional.
+
+### 6. Pulido y expansión — continuo
+
+- [ ] Optimizar carga de escenas, imágenes y sonido.
+- [ ] Verificar contraste, teclado, lectores de pantalla y pantallas pequeñas.
+- [ ] Respetar las preferencias de movimiento y ofrecer controles para el audio.
+- [ ] Añadir descubrimientos solo cuando aporten información profesional.
+- [ ] Mantener la exportación estática, SEO y rutas de GitHub Pages.
+
+## Próximo objetivo
+
+Conseguir la referencia oficial en docs/references/world-reference.webp. Una vez
+disponible, comparar la escena publicada con ella y diseñar el exterior inicial
+antes de añadir movimiento o nuevos espacios. Mientras falte, no se sustituirá
+por una imagen generada ni se fijará una composición nueva.

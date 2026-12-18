@@ -1,0 +1,50 @@
+# Registro de avance
+
+## 2026-12-18 — base de evolución y validación previa a PR
+
+- Verificado que origin es https://github.com/eddyomar1/index.git.
+- Consultado GitHub y obtenido el master actual (e53fde0, integración del PR #15).
+- Confirmado que el despliegue de ese commit terminó correctamente.
+- Revisado el sitio publicado en móvil: la portada identifica el perfil y enlaza
+  a proyectos y GitHub; el resto de secciones conserva catálogo, trabajos
+  industriales, laboratorio y contacto.
+- Probada la búsqueda “diseno 3d”: devuelve la ficha P3W aunque falte la tilde.
+- Probada la galería con 43 fotos: la flecha izquierda desde la primera lleva a
+  la última; Escape cierra el visor y devuelve el foco al botón de apertura.
+- La ruta solicitada docs/references/world-reference.webp no está en el árbol
+  actual de master ni en el checkout. No se usó otra imagen como sustituto.
+- No existían ROADMAP.md, PROGRESS.md, ART_DIRECTION.md ni ARCHITECTURE.md.
+- El workflow de Pages ejecutaba validaciones al desplegar desde master, pero
+  no había validación automática para los pull requests.
+- Este cambio crea los cuatro documentos de seguimiento y un workflow separado
+  de validación de pull requests. No modifica el sitio publicado.
+
+## Estado técnico observado
+
+- La página sigue siendo un portafolio de secciones, no un mundo explorable.
+- Hay una portada pixel art existente, sonido opcional, fichas estáticas, búsqueda
+  y filtro, galería con teclado, Morse y paneles de mascotas/Web3.
+- package.json no define un script de pruebas automatizadas.
+- El build de Pages usa NEXT_PUBLIC_BASE_PATH=/index y exportación estática.
+- La siguiente decisión visual depende de recuperar la referencia oficial.
+
+## Próximos pasos
+
+1. Añadir la referencia oficial al repositorio y registrar su proporción, detalle
+   y paleta antes de rediseñar el exterior.
+2. Prototipar una única escena exterior que preserve el contenido y tenga enlaces
+   accesibles como alternativa.
+3. Evaluar movimiento y colisiones en esa escena antes de ampliar el alcance a
+   interiores o primera persona.
+
+## Validación de esta rama
+
+- Instalación limpia con npm ci --ignore-scripts: correcta.
+- Sincronización pública: 38 repositorios revisados y 6 proyectos generados.
+- npm run lint, npm run format:check y npm run typecheck: correctos.
+- Auditoría con npm audit --audit-level=high: pasó el umbral configurado; npm
+  informó una vulnerabilidad moderada transitiva en semver.
+- Build estático con NEXT_PUBLIC_BASE_PATH=/index: correcto; se generaron la
+  portada y las tres fichas de proyecto.
+- npm run security:check: correcto.
+- No existe un script de pruebas automatizadas en package.json.

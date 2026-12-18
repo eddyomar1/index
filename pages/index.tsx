@@ -120,6 +120,13 @@ export default function HomePage({ industrialImages }: HomePageProps) {
             alt=""
             fetchPriority="high"
           />
+          <div className="tower-lights" aria-hidden="true">
+            <span className="tower-light tower-light--top" />
+            <span className="tower-light tower-light--middle-left" />
+            <span className="tower-light tower-light--middle-right" />
+            <span className="tower-light tower-light--lower-left" />
+            <span className="tower-light tower-light--lower-right" />
+          </div>
           <div className="frame intro">
             <p className="prompt">
               <span aria-hidden="true">&gt;_ </span> Hola, soy

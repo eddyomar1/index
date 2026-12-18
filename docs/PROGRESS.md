@@ -58,3 +58,12 @@
 - npm test: 4 de 4 pruebas pasaron.
 - npm run lint, npm run format:check, npm run typecheck, build con /index y npm run security:check: correctos.
 - npm audit --audit-level=high pasó el umbral configurado y reportó una vulnerabilidad moderada transitiva en semver.
+
+## 2026-12-18 — pulso ambiental de las balizas
+
+- Reinspeccioné el sitio publicado y confirmé que la portada usa la ilustración pixel art de cabaña, lago y torre; la referencia oficial docs/references/world-reference.webp sigue ausente.
+- Añadí cinco halos CSS con pulsos desfasados, alineados a las luces rojas ya dibujadas. No alteré el arte, su encuadre ni la torre; el efecto se desactiva en tabletas y móviles por el recorte cover.
+- La preferencia prefers-reduced-motion usa la regla global existente y deja el halo sin movimiento perceptible.
+- El intento de git fetch origin falló porque este entorno no resolvió github.com. La lectura conectada de GitHub confirmó master en e53fde0 y que el PR #16 sigue abierto, mergeable y sin revisiones ni comentarios.
+- npm test, npm run lint, npm run format:check, npm run typecheck, el build estático con /index, npm run security:check y git diff --check: correctos.
+- Revisé la portada en escritorio y en móvil; el contenido y el catálogo siguen accesibles, y la consola no mostró errores ni advertencias.

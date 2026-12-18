@@ -25,6 +25,7 @@ primera persona.
 
 ### 2. Entorno visual — pendiente de la referencia
 
+- [x] Añadir un pulso tenue a las luces rojas de navegación ya dibujadas en la portada de escritorio.
 - [ ] Reproducir la composición de la referencia en el exterior principal.
 - [ ] Mantener la torre de telecomunicaciones con su celosía, antenas y luces rojas.
 - [ ] Definir capas de montañas, lago, bosque, rocas, cabaña y cielo nocturno.

@@ -13,6 +13,15 @@ cambios visuales a correcciones que no impongan una composición nueva. No crear
 una referencia alternativa ni describir como inspeccionados detalles de una
 imagen que no está disponible.
 
+## Interacción visual actual
+
+La portada usa public/img/horizonte.webp; sigue siendo el arte existente del
+sitio, no el reemplazo de la referencia oficial. Un halo CSS acompaña cinco
+luces rojas que ya están dibujadas en la torre, sin cambiar el archivo ni su
+composición. Se oculta en tabletas y móviles porque allí la imagen se recorta de
+otra forma. La regla global de prefers-reduced-motion limita el efecto a un
+solo fotograma.
+
 ## Criterios que deberán guiar cada escena
 
 - Pixel art con densidad de píxel, nivel de detalle y perspectiva consistentes.

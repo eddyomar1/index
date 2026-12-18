@@ -49,6 +49,9 @@ jobs:
       - name: Audit dependencies
         run: npm audit --audit-level=high
 
+      - name: Run unit tests
+        run: npm test
+
       - name: Lint
         run: npm run lint
 

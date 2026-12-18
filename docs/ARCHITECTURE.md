@@ -1,0 +1,54 @@
+# Arquitectura
+
+## Sitio actual
+
+- **Aplicación:** Next.js 16 con Pages Router, React 19 y TypeScript.
+- **Presentación:** Tailwind CSS y estilos globales en styles/globals.css.
+- **Despliegue:** exportación estática (output: 'export') a GitHub Pages.
+  NEXT_PUBLIC_BASE_PATH=/index configura la ruta del proyecto; las rutas de
+  archivos públicos pasan por lib/basePath.ts.
+- **Rutas:** pages/index.tsx compone portada y secciones; las fichas de proyecto
+  se generan desde pages/proyectos/[slug].tsx y lib/projectCases.ts.
+- **Contenido:** data/projects.json contiene proyectos curados;
+  scripts/sync-github-projects.mjs actualiza la lista pública generada. Las
+  fotos industriales se enumeran en tiempo de build desde public/img/industrial.
+- **Interacción:** componentes de components/ implementan menú, búsqueda,
+  galería con diálogo nativo, laboratorio Morse, sonido ambiental y demos
+  opcionales. lib/ centraliza URL seguras, base path, datos y acceso opcional a
+  Supabase. La portada añade un halo CSS decorativo en las balizas existentes
+  de la torre; se oculta cuando cambia el recorte adaptable de la imagen.
+- **Assets:** archivos estáticos viven en public/; no se usa un servidor de
+  ejecución para renderizar las páginas exportadas.
+
+## Pruebas
+
+- Node.js ejecuta pruebas unitarias con su runner integrado; no se añadió una dependencia de test.
+- lib/projectSearch.mjs contiene la lógica pura de búsqueda y filtrado; tests/projectSearch.test.mjs cubre acentos, palabras combinadas y tipos.
+
+## Validación y publicación
+
+- .github/workflows/gh-pages.yml compila, revisa dependencias y seguridad, y
+  publica al recibir cambios en master.
+- Esta rama añade .github/workflows/ci.yml para repetir las comprobaciones en
+  los pull requests dirigidos a master, incluyendo npm test, sin publicar ni pedir permisos de Pages.
+- El CI usa GITHUB_TOKEN con permiso de lectura para descubrir los proyectos
+  públicos; deshabilita Supabase y la página administrativa durante la compilación.
+
+## Arquitectura prevista para el mundo interactivo
+
+Esta estructura es una propuesta, todavía no implementada:
+
+- Mantener pages/index.tsx como entrada y separar el exterior en una escena
+  modular, por ejemplo components/world/WorldScene.tsx.
+- Mantener configuración de ubicaciones e interacciones en datos, separada del
+  renderizado y del control del personaje.
+- Separar representación visual, estado de exploración, controles y detección
+  de colisiones para poder probarlos independientemente.
+- Usar una capa HTML accesible para etiquetas, diálogo e interacción; Canvas o
+  WebGL solo si el prototipo visual lo justifica.
+- Compartir ubicación y estado entre modos RPG y primera persona cuando ambos
+  existan, sin depender de un backend.
+- Mantener navegación HTML directa como alternativa, carga progresiva de assets,
+  soporte para teclado y toque, y la ruta /index de GitHub Pages.
+- No fijar proporciones, mapa ni arquitectura de sprites hasta que la referencia
+  principal esté disponible.

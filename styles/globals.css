@@ -285,6 +285,48 @@ a {
     linear-gradient(0deg, #060921, transparent 12%);
   z-index: -1;
 }
+.tower-lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.tower-light {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ff4255;
+  box-shadow:
+    0 0 4px 2px rgb(255 49 73 / 28%),
+    0 0 11px 3px rgb(255 49 73 / 14%);
+  animation: tower-beacon-pulse 2.8s ease-in-out infinite;
+}
+.tower-light--top {
+  top: 5.1%;
+  right: 6.55%;
+}
+.tower-light--middle-left {
+  top: 23.6%;
+  right: 8.55%;
+  animation-delay: -0.55s;
+}
+.tower-light--middle-right {
+  top: 23.6%;
+  right: 4.55%;
+  animation-delay: -0.55s;
+}
+.tower-light--lower-left {
+  top: 36.1%;
+  right: 8.6%;
+  animation-delay: -1.1s;
+}
+.tower-light--lower-right {
+  top: 36.1%;
+  right: 4.45%;
+  animation-delay: -1.1s;
+}
 .intro {
   padding-block: 76px 94px;
 }
@@ -360,6 +402,19 @@ a {
     transform: scaleY(0.3);
   }
 }
+@keyframes tower-beacon-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 3px 1px rgb(255 49 73 / 20%),
+      0 0 8px 2px rgb(255 49 73 / 10%);
+  }
+  50% {
+    box-shadow:
+      0 0 5px 2px rgb(255 49 73 / 42%),
+      0 0 14px 4px rgb(255 49 73 / 22%);
+  }
+}
 @media (max-width: 1023px) {
   .nav-item:last-child {
     margin: 0;
@@ -371,6 +426,9 @@ a {
   .landscape {
     object-fit: cover;
     object-position: 75%;
+  }
+  .tower-lights {
+    display: none;
   }
   .sky:after {
     background: linear-gradient(90deg, #050821 0%, #050821bd 43%, transparent 80%);

@@ -1,0 +1,69 @@
+# Registro de avance
+
+## 2026-12-18 — base de evolución y validación previa a PR
+
+- Verificado que origin es https://github.com/eddyomar1/index.git.
+- Consultado GitHub y obtenido el master actual (e53fde0, integración del PR #15).
+- Confirmado que el despliegue de ese commit terminó correctamente.
+- Revisado el sitio publicado en móvil: la portada identifica el perfil y enlaza
+  a proyectos y GitHub; el resto de secciones conserva catálogo, trabajos
+  industriales, laboratorio y contacto.
+- Probada la búsqueda “diseno 3d”: devuelve la ficha P3W aunque falte la tilde.
+- Probada la galería con 43 fotos: la flecha izquierda desde la primera lleva a
+  la última; Escape cierra el visor y devuelve el foco al botón de apertura.
+- La ruta solicitada docs/references/world-reference.webp no está en el árbol
+  actual de master ni en el checkout. No se usó otra imagen como sustituto.
+- No existían ROADMAP.md, PROGRESS.md, ART_DIRECTION.md ni ARCHITECTURE.md.
+- El workflow de Pages ejecutaba validaciones al desplegar desde master, pero
+  no había validación automática para los pull requests.
+- Este cambio crea los cuatro documentos de seguimiento y un workflow separado
+  de validación de pull requests. No modifica el sitio publicado.
+
+## Estado técnico observado
+
+- La página sigue siendo un portafolio de secciones, no un mundo explorable.
+- Hay una portada pixel art existente, sonido opcional, fichas estáticas, búsqueda
+  y filtro, galería con teclado, Morse y paneles de mascotas/Web3.
+- package.json no define un script de pruebas automatizadas.
+- El build de Pages usa NEXT_PUBLIC_BASE_PATH=/index y exportación estática.
+- La siguiente decisión visual depende de recuperar la referencia oficial.
+
+## Próximos pasos
+
+1. Añadir la referencia oficial al repositorio y registrar su proporción, detalle
+   y paleta antes de rediseñar el exterior.
+2. Prototipar una única escena exterior que preserve el contenido y tenga enlaces
+   accesibles como alternativa.
+3. Evaluar movimiento y colisiones en esa escena antes de ampliar el alcance a
+   interiores o primera persona.
+
+## Validación de esta rama
+
+- Instalación limpia con npm ci --ignore-scripts: correcta.
+- Sincronización pública: 38 repositorios revisados y 6 proyectos generados.
+- npm run lint, npm run format:check y npm run typecheck: correctos.
+- Auditoría con npm audit --audit-level=high: pasó el umbral configurado; npm
+  informó una vulnerabilidad moderada transitiva en semver.
+- Build estático con NEXT_PUBLIC_BASE_PATH=/index: correcto; se generaron la
+  portada y las tres fichas de proyecto.
+- npm run security:check: correcto.
+- Al inicio de esta rama no existía un script de pruebas; ahora se añade npm test.
+
+## 2026-12-18 — pruebas unitarias para el catálogo
+
+- Extraje la normalización y el filtrado a una función pura para probarlos sin renderizar React.
+- Añadí cuatro pruebas para tildes, palabras combinadas, filtros por tipo y búsqueda vacía.
+- El workflow de PR y el de Pages ejecutan npm test antes de compilar o publicar.
+- No se incorporaron dependencias de pruebas.
+- npm test: 4 de 4 pruebas pasaron.
+- npm run lint, npm run format:check, npm run typecheck, build con /index y npm run security:check: correctos.
+- npm audit --audit-level=high pasó el umbral configurado y reportó una vulnerabilidad moderada transitiva en semver.
+
+## 2026-12-18 — pulso ambiental de las balizas
+
+- Reinspeccioné el sitio publicado y confirmé que la portada usa la ilustración pixel art de cabaña, lago y torre; la referencia oficial docs/references/world-reference.webp sigue ausente.
+- Añadí cinco halos CSS con pulsos desfasados, alineados a las luces rojas ya dibujadas. No alteré el arte, su encuadre ni la torre; el efecto se desactiva en tabletas y móviles por el recorte cover.
+- La preferencia prefers-reduced-motion usa la regla global existente y deja el halo sin movimiento perceptible.
+- El primer git fetch origin falló por DNS; el reintento con acceso de red refrescó las ramas sin nuevos commits en master (e53fde0). GitHub confirmó que el PR #16 sigue abierto, mergeable y sin revisiones ni comentarios.
+- npm test, npm run lint, npm run format:check, npm run typecheck, el build estático con /index, npm run security:check y git diff --check: correctos.
+- Revisé la portada en escritorio y en móvil; el contenido y el catálogo siguen accesibles, y la consola no mostró errores ni advertencias.

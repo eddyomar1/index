@@ -2,16 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import ProjectCard from '@/components/ProjectCard';
 import { getLocalProjects, getProjects } from '@/lib/projects';
 import type { Project } from '@/types/project';
+import { filterProjects, normalizeSearch } from '@/lib/projectSearch.mjs';
 
 const initialProjectCount = 6;
-
-function normalizeSearch(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLocaleLowerCase('es')
-    .trim();
-}
 
 export default function ProjectsList() {
   const [projects, setProjects] = useState<Project[]>(getLocalProjects);
@@ -46,18 +39,9 @@ export default function ProjectsList() {
     a.localeCompare(b, 'es'),
   );
   const activeType = types.includes(type) ? type : '';
-  const searchTerms = normalizeSearch(search).split(/\s+/).filter(Boolean);
-  const isSearching = searchTerms.length > 0 || Boolean(activeType);
+  const isSearching = normalizeSearch(search).split(/\s+/).some(Boolean) || Boolean(activeType);
   const matchingProjects = isSearching
-    ? displayedProjects.filter((project) => {
-        const searchableText = normalizeSearch(
-          [project.title, project.project_type, project.description].join(' '),
-        );
-        return (
-          (!activeType || activeType === project.project_type) &&
-          searchTerms.every((term) => searchableText.includes(term))
-        );
-      })
+    ? filterProjects(displayedProjects, search, activeType)
     : displayedProjects;
   const visibleProjects =
     isSearching || showAllProjects

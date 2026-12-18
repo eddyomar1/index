@@ -47,4 +47,14 @@
 - Build estático con NEXT_PUBLIC_BASE_PATH=/index: correcto; se generaron la
   portada y las tres fichas de proyecto.
 - npm run security:check: correcto.
-- No existe un script de pruebas automatizadas en package.json.
+- Al inicio de esta rama no existía un script de pruebas; ahora se añade npm test.
+
+## 2026-12-18 — pruebas unitarias para el catálogo
+
+- Extraje la normalización y el filtrado a una función pura para probarlos sin renderizar React.
+- Añadí cuatro pruebas para tildes, palabras combinadas, filtros por tipo y búsqueda vacía.
+- El workflow de PR y el de Pages ejecutan npm test antes de compilar o publicar.
+- No se incorporaron dependencias de pruebas.
+- npm test: 4 de 4 pruebas pasaron.
+- npm run lint, npm run format:check, npm run typecheck, build con /index y npm run security:check: correctos.
+- npm audit --audit-level=high pasó el umbral configurado y reportó una vulnerabilidad moderada transitiva en semver.

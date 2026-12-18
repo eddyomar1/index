@@ -19,12 +19,17 @@
 - **Assets:** archivos estáticos viven en public/; no se usa un servidor de
   ejecución para renderizar las páginas exportadas.
 
+## Pruebas
+
+- Node.js ejecuta pruebas unitarias con su runner integrado; no se añadió una dependencia de test.
+- lib/projectSearch.mjs contiene la lógica pura de búsqueda y filtrado; tests/projectSearch.test.mjs cubre acentos, palabras combinadas y tipos.
+
 ## Validación y publicación
 
 - .github/workflows/gh-pages.yml compila, revisa dependencias y seguridad, y
   publica al recibir cambios en master.
 - Esta rama añade .github/workflows/ci.yml para repetir las comprobaciones en
-  los pull requests dirigidos a master, sin publicar ni pedir permisos de Pages.
+  los pull requests dirigidos a master, incluyendo npm test, sin publicar ni pedir permisos de Pages.
 - El CI usa GITHUB_TOKEN con permiso de lectura para descubrir los proyectos
   públicos; deshabilita Supabase y la página administrativa durante la compilación.
 

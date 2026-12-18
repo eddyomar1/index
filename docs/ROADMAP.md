@@ -19,6 +19,7 @@ primera persona.
 - [x] Confirmar compatibilidad con el subdirectorio /index de GitHub Pages.
 - [x] Registrar arquitectura, dirección artística y avance del proyecto.
 - [x] Añadir validaciones automáticas para los pull requests.
+- [x] Cubrir la búsqueda y los filtros del catálogo con pruebas unitarias.
 - [ ] Incorporar la imagen de referencia oficial y registrar sus dimensiones.
 - [ ] Definir una arquitectura modular para escenas, interacciones y controles.
 

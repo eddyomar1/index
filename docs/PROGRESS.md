@@ -76,3 +76,11 @@
 - npm ci --ignore-scripts y npm audit --audit-level=moderate: correctos; cero vulnerabilidades.
 - npm test, npm run lint, npm run format:check, npm run typecheck, build estático con /index y npm run security:check: correctos.
 - Revisé la página publicada: conserva la portada y muestra 6 de 15 proyectos; consola sin errores ni advertencias.
+
+## 2026-12-19 — umbral de auditoría en CI
+
+- PR #17 continúa abierto y mergeable; su corrección del lockfile dejó npm audit sin vulnerabilidades.
+- El workflow anterior auditaba con nivel high, por lo que no detenía futuras alertas moderadas como la que motivó el PR.
+- Cambié CI y Pages a npm audit --audit-level=moderate; la instrucción ahora cubre el nivel que se acaba de corregir.
+- El sitio publicado sigue disponible y conserva navegación, portada y catálogo; no modifiqué la interfaz.
+- La referencia docs/references/world-reference.webp sigue ausente; el trabajo de escena continúa pendiente de recibirla.

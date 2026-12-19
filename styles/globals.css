@@ -892,9 +892,20 @@ html:has(.horizon[open]) {
   mask-image: radial-gradient(ellipse, black 28%, transparent 71%);
   image-rendering: pixelated;
 }
+.horizon-view[data-paused='true'] .panorama * {
+  animation-play-state: paused;
+}
 .leave-horizon {
-  position: absolute;
   right: max(1rem, env(safe-area-inset-right));
+}
+.motion-control {
+  left: max(1rem, env(safe-area-inset-left));
+}
+.leave-horizon,
+.motion-control {
+  display: grid;
+  place-items: center;
+  position: absolute;
   top: max(1rem, env(safe-area-inset-top));
   width: 44px;
   height: 44px;
@@ -904,11 +915,14 @@ html:has(.horizon[open]) {
   font: 26px/1 sans-serif;
 }
 .leave-horizon:hover,
-.leave-horizon:focus-visible {
+.leave-horizon:focus-visible,
+.motion-control:hover,
+.motion-control:focus-visible {
   background: #352963;
   outline: 2px solid white;
 }
 @media (prefers-reduced-motion: reduce) {
+  .motion-control,
   .panorama .meteor,
   .panorama .lake {
     display: none;

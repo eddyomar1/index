@@ -100,3 +100,11 @@
 - «Vivir la experiencia» abre la ilustración existente con estrellas, meteoros, reflejos y balizas. Escape o la cruz devuelven al portafolio.
 - En vertical se puede recorrer el panorama horizontalmente. En escritorio la barra aparece al acercar el puntero al borde derecho.
 - Sigue pendiente la referencia oficial para comparar la composición.
+
+## 2026-12-19 — controles del paisaje inmersivo
+
+- Partí de master a277dac tras la integración del PR #20. La referencia oficial sigue pendiente. Documenté la propuesta de capas en ART_DIRECTION.md sin cambiar la ilustración.
+- Incorporé pausa y reanudación para el cielo, las balizas y el agua. Las flechas recorren el panorama cuando supera el ancho disponible.
+- En 1280 × 720, dos capturas en pausa coincidieron y las 22 animaciones CSS se reanudaron. En 390 × 844, cuatro pulsaciones desplazaron la vista de 1003 a 743 px. Pausar y reanudar conservó esa posición.
+- Escape y el botón de salida devolvieron el foco a «Vivir la experiencia». No hubo errores ni avisos en la consola.
+- Pasaron las cuatro pruebas del catálogo, ESLint, TypeScript, el control de seguridad y la exportación para /index. La auditoría de npm informó de cero vulnerabilidades.

@@ -31,7 +31,7 @@ primera persona.
 - [ ] Reproducir la composición de la referencia en el exterior principal.
 - [ ] Mantener la torre de telecomunicaciones con su celosía, antenas y luces rojas.
 - [ ] Definir capas de montañas, lago, bosque, rocas, cabaña y cielo nocturno.
-- [ ] Añadir movimiento ambiental moderado y una alternativa sin movimiento.
+- [x] Añadir movimiento ambiental moderado y una alternativa sin movimiento.
 
 ### 3. Exploración RPG — pendiente
 

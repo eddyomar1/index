@@ -84,3 +84,13 @@
 - Cambié CI y Pages a npm audit --audit-level=moderate; la instrucción ahora cubre el nivel que se acaba de corregir.
 - El sitio publicado sigue disponible y conserva navegación, portada y catálogo; no modifiqué la interfaz.
 - La referencia docs/references/world-reference.webp sigue ausente; el trabajo de escena continúa pendiente de recibirla.
+
+## 2026-12-19 — identidad profesional estructurada
+
+- El remoto correcto se actualizó a master d5711b2; el PR #17 ya está integrado y la auditoría moderada dejó de bloquear el flujo.
+- El PR #18 de puntos de interés fue cerrado sin fusionarse y sin comentarios ni revisiones; no lo reabrí ni dupliqué.
+- Añadí JSON-LD de tipo Person con nombre público, nombre usado en el sitio, perfil profesional, habilidades verificadas y perfil de GitHub. El HTML estático lo incluye sin dependencia ni JavaScript de cliente.
+- No añadí imagen personal ni credenciales que no estén confirmadas. La referencia oficial docs/references/world-reference.webp continúa ausente.
+- npm test: 4 de 4; lint, formato, typecheck, security:check y build estático /index: correctos. npm audit --audit-level=moderate: cero vulnerabilidades.
+- El HTML exportado contiene un único JSON-LD válido con identidad y perfil comprobados; el navegador local no mostró errores ni advertencias y las solicitudes de recursos respondieron 200.
+- PR #19 está abierto; las comprobaciones de GitHub Actions para su primer commit terminaron correctamente.

@@ -35,6 +35,20 @@ const skills = [
   'Linux',
 ];
 
+const personStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${portfolioUrl}#person`,
+  name: 'Eddy Omar Sanchez Balbuena',
+  alternateName: 'Eddy Omar SB',
+  url: portfolioUrl,
+  jobTitle: 'Desarrollador de software',
+  description:
+    'Portafolio profesional con proyectos de desarrollo web y software, programación de microcontroladores y experiencia en electrónica industrial.',
+  knowsAbout: skills,
+  sameAs: [portfolioGithub],
+};
+
 function SectionHeading({
   eyebrow,
   title,
@@ -100,6 +114,10 @@ export default function HomePage({ industrialImages }: HomePageProps) {
         <meta
           name="google-site-verification"
           content="LRicwNiMcixzT3wnVH-W334NMQEZGCmj2SqQWXjYgrA"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }}
         />
         <link rel="icon" href={withBasePath('/favicon.svg')} type="image/svg+xml" />
         <link rel="alternate icon" href={withBasePath('/img/alenn.png')} type="image/png" />

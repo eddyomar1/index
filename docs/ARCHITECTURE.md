@@ -12,6 +12,8 @@
 - **Contenido:** data/projects.json contiene proyectos curados;
   scripts/sync-github-projects.mjs actualiza la lista pública generada. Las
   fotos industriales se enumeran en tiempo de build desde public/img/industrial.
+  pages/index.tsx publica un nodo Person de JSON-LD con el nombre, perfil,
+  habilidades y GitHub ya mostrados en el sitio.
 - **Interacción:** componentes de components/ implementan menú, búsqueda,
   galería con diálogo nativo, laboratorio Morse, sonido ambiental y demos
   opcionales. lib/ centraliza URL seguras, base path, datos y acceso opcional a

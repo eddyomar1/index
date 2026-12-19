@@ -20,6 +20,7 @@ primera persona.
 - [x] Registrar arquitectura, dirección artística y avance del proyecto.
 - [x] Añadir validaciones automáticas para los pull requests.
 - [x] Cubrir la búsqueda y los filtros del catálogo con pruebas unitarias.
+- [x] Publicar datos estructurados de identidad profesional a partir de información verificada del sitio.
 - [x] Corregir las versiones transitivas vulnerables de semver con actualizaciones de parche.
 - [ ] Incorporar la imagen de referencia oficial y registrar sus dimensiones.
 - [ ] Definir una arquitectura modular para escenas, interacciones y controles.

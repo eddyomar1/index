@@ -93,3 +93,4 @@
 - No añadí imagen personal ni credenciales que no estén confirmadas. La referencia oficial docs/references/world-reference.webp continúa ausente.
 - npm test: 4 de 4; lint, formato, typecheck, security:check y build estático /index: correctos. npm audit --audit-level=moderate: cero vulnerabilidades.
 - El HTML exportado contiene un único JSON-LD válido con identidad y perfil comprobados; el navegador local no mostró errores ni advertencias y las solicitudes de recursos respondieron 200.
+- PR #19 está abierto; las comprobaciones de GitHub Actions para su primer commit terminaron correctamente.

@@ -5,7 +5,8 @@
 El sitio ya reúne proyectos de software, experiencia en electrónica industrial,
 habilidades, un laboratorio de interacciones y contacto en una exportación estática
 para GitHub Pages. La portada incluye una ilustración de horizonte pixel art y
-sonido ambiental opcional.
+sonido ambiental opcional. La vista inmersiva permite pausar el paisaje y
+recorrerlo cuando supera el ancho visible.
 
 La experiencia actual sigue siendo una página de portafolio convencional. Todavía
 no hay movimiento de personaje, colisiones, escenas conectadas ni exploración en
@@ -58,6 +59,7 @@ primera persona.
 ### 6. Pulido y expansión — continuo
 
 - [ ] Optimizar carga de escenas, imágenes y sonido.
+- [x] Pausar las animaciones de la vista inmersiva y recorrerla con las flechas.
 - [ ] Verificar contraste, teclado, lectores de pantalla y pantallas pequeñas.
 - [ ] Respetar las preferencias de movimiento y ofrecer controles para el audio.
 - [ ] Añadir descubrimientos solo cuando aporten información profesional.

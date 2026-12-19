@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/basePath';
 
 const stars = [
@@ -19,9 +19,11 @@ const stars = [
   [57, 31],
 ];
 
-function Lake() {
+function Lake({ paused }: { paused: boolean }) {
+  const elapsed = useRef(0);
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
+    if (paused) return;
     const surface = canvas.current;
     const ctx = surface?.getContext('2d');
     if (!surface || !ctx) return;
@@ -32,18 +34,21 @@ function Lake() {
     function draw(now: number) {
       if (!ctx) return;
       frame = requestAnimationFrame(draw);
-      if (now - last < 50) return;
+      if (last && now - last < 50) return;
+      if (last) elapsed.current += now - last;
+      const time = elapsed.current;
       last = now;
       // Shift narrow bands within the reflection, away from the shoreline.
       for (let row = 0; row < 84; row += 2) {
         const shift = Math.round(
-          2 * Math.sin(row * 0.44 + now * 0.0016) + Math.sin(row * 0.18 - now * 0.001),
+          2 * Math.sin(row * 0.44 + time * 0.0016) + Math.sin(row * 0.18 - time * 0.001),
         );
         ctx.drawImage(source, 1040 + shift, 615 + row, 300, 2, 0, row, 300, 2);
       }
     }
     function sync() {
       cancelAnimationFrame(frame);
+      last = 0;
       if (!still.matches && !document.hidden && source.naturalWidth)
         frame = requestAnimationFrame(draw);
     }
@@ -57,13 +62,20 @@ function Lake() {
       still.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, []);
+  }, [paused]);
   return <canvas className="lake" width="300" height="84" ref={canvas} />;
 }
 
 export default function Horizon() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const view = useRef<HTMLDivElement | null>(null);
+  // Position the cabin on first mount only. Pausing must keep the current view.
+  const mountView = useCallback((node: HTMLDivElement | null) => {
+    view.current = node;
+    if (node) node.scrollLeft = node.scrollWidth;
+  }, []);
   return (
     <>
       <button
@@ -93,14 +105,18 @@ export default function Horizon() {
         ref={dialog}
         aria-label="Atardecer animado junto al lago"
         onClose={() => setActive(false)}
+        onKeyDown={(event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          const node = view.current;
+          if (!node || node.scrollWidth <= node.clientWidth) return;
+          event.preventDefault();
+          const step = Math.round(node.clientWidth / 6);
+          node.scrollLeft += event.key === 'ArrowLeft' ? -step : step;
+        }}
       >
         {active && (
-          <div
-            className="horizon-view"
-            ref={(node) => {
-              if (node) node.scrollLeft = node.scrollWidth;
-            }}
-          >
+          <div className="horizon-view" ref={mountView} data-paused={paused}>
             <div
               className="panorama"
               style={{ backgroundImage: 'url(' + withBasePath('/img/horizonte.webp') + ')' }}
@@ -119,7 +135,7 @@ export default function Horizon() {
               ))}
               <span className="meteor" />
               <span className="meteor second" />
-              <Lake />
+              <Lake paused={paused} />
               <div className="tower-lights">
                 {['top', 'middle-left', 'middle-right', 'lower-left', 'lower-right'].map((id) => (
                   <span key={id} className={'tower-light tower-light--' + id} />
@@ -135,6 +151,17 @@ export default function Horizon() {
           onClick={() => dialog.current?.close()}
         >
           ×
+        </button>
+        <button
+          type="button"
+          className="motion-control"
+          aria-label={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+          title={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+          onClick={() => setPaused((current) => !current)}
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path d={paused ? 'M4 2L16 9L4 16Z' : 'M4 3h3v12H4zM11 3h3v12h-3z'} />
+          </svg>
         </button>
       </dialog>
     </>

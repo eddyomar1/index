@@ -60,3 +60,8 @@ Esta estructura es una propuesta, todavía no implementada:
 ## Vista inmersiva
 
 Horizon.tsx abre un diálogo nativo con la imagen de portada. CSS anima el cielo y la torre. Un canvas de 300 × 84 desplaza franjas del lago a un máximo de 20 fps. Se detiene al cerrar, ocultar la pestaña o solicitar movimiento reducido.
+
+El diálogo usa las flechas izquierda y derecha cuando el paisaje desborda la ventana.
+La pausa conserva el encuadre y el tiempo de animación del agua. CSS congela el cielo
+y las balizas. Con movimiento reducido, la escena es estática y el control se oculta.
+El sonido ambiental es independiente.

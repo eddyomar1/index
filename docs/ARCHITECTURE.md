@@ -29,6 +29,8 @@
 
 - .github/workflows/gh-pages.yml compila, revisa dependencias y seguridad, y
   publica al recibir cambios en master.
+- Los workflows de PR y Pages usan npm audit --audit-level=moderate para bloquear
+  alertas moderadas o superiores antes de validar o publicar.
 - Esta rama añade .github/workflows/ci.yml para repetir las comprobaciones en
   los pull requests dirigidos a master, incluyendo npm test, sin publicar ni pedir permisos de Pages.
 - El CI usa GITHUB_TOKEN con permiso de lectura para descubrir los proyectos

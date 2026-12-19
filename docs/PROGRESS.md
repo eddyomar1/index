@@ -67,3 +67,20 @@
 - El primer git fetch origin falló por DNS; el reintento con acceso de red refrescó las ramas sin nuevos commits en master (e53fde0). GitHub confirmó que el PR #16 sigue abierto, mergeable y sin revisiones ni comentarios.
 - npm test, npm run lint, npm run format:check, npm run typecheck, el build estático con /index, npm run security:check y git diff --check: correctos.
 - Revisé la portada en escritorio y en móvil; el contenido y el catálogo siguen accesibles, y la consola no mostró errores ni advertencias.
+
+## 2026-12-18 — remediación de semver transitivo
+
+- Verifiqué el remoto de index y actualicé las referencias; master está en 8b9f048, el PR #16 fue integrado y el despliegue de Pages pasó.
+- Confirmé que docs/references/world-reference.webp continúa ausente. La portada publicada conserva su ilustración actual; no se trató como sustituto de la referencia oficial.
+- npm audit identificó una alerta moderada de ReDoS en semver 6.3.1 y 7.8.5. El arreglo disponible cambió solo esas entradas del lockfile a 6.3.2 y 7.8.6; package.json no cambió.
+- npm ci --ignore-scripts y npm audit --audit-level=moderate: correctos; cero vulnerabilidades.
+- npm test, npm run lint, npm run format:check, npm run typecheck, build estático con /index y npm run security:check: correctos.
+- Revisé la página publicada: conserva la portada y muestra 6 de 15 proyectos; consola sin errores ni advertencias.
+
+## 2026-12-19 — umbral de auditoría en CI
+
+- PR #17 continúa abierto y mergeable; su corrección del lockfile dejó npm audit sin vulnerabilidades.
+- El workflow anterior auditaba con nivel high, por lo que no detenía futuras alertas moderadas como la que motivó el PR.
+- Cambié CI y Pages a npm audit --audit-level=moderate; la instrucción ahora cubre el nivel que se acaba de corregir.
+- El sitio publicado sigue disponible y conserva navegación, portada y catálogo; no modifiqué la interfaz.
+- La referencia docs/references/world-reference.webp sigue ausente; el trabajo de escena continúa pendiente de recibirla.

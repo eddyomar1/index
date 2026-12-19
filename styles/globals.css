@@ -744,3 +744,176 @@ a {
 body:has(.viewer[open]) {
   overflow: hidden;
 }
+
+.scroll-edge {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  html:has(.scroll-edge) {
+    scrollbar-width: none;
+  }
+  .scroll-edge:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: 14px;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.24s;
+    touch-action: none;
+    background: #080a2140;
+  }
+  .scroll-edge:hover,
+  .scroll-edge:active {
+    opacity: 1;
+  }
+  .scroll-edge span {
+    display: block;
+    margin: auto;
+    width: 8px;
+    height: var(--size);
+    transform: translateY(var(--offset));
+    background: #bcaaff;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px #080a2199;
+  }
+}
+.horizon-start {
+  background: #100f32bd;
+  border-color: #bcabff88;
+  color: #e8deff;
+}
+html:has(.horizon[open]) {
+  overflow: hidden;
+}
+.horizon {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #050822;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+.horizon[open] {
+  opacity: 1;
+}
+.horizon::backdrop {
+  background: transparent;
+}
+@starting-style {
+  .horizon[open] {
+    opacity: 0;
+  }
+}
+.horizon-view {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.panorama {
+  position: relative;
+  height: 100%;
+  width: max(100%, 165dvh);
+  background-size: 100% 100%;
+}
+@media (max-width: 760px) {
+  .intro .horizon-start {
+    min-height: 46px;
+    font-size: 0.88rem;
+    padding: 0.7rem 3vw;
+  }
+}
+.panorama .tower-lights {
+  display: block;
+}
+.panorama i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  box-shadow: 0 0 5px 1px #aaaaff;
+  animation: glimmer 4s ease-in-out infinite alternate;
+}
+@keyframes glimmer {
+  from {
+    opacity: 0.08;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+.meteor {
+  position: absolute;
+  left: 87%;
+  top: 3%;
+  width: 7%;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #fff, #ffb29988, transparent);
+  animation: shoot 11s linear infinite;
+}
+.meteor.second {
+  left: 72%;
+  top: 10%;
+  animation-delay: 4s;
+  animation-duration: 13s;
+  opacity: 0;
+}
+@keyframes shoot {
+  0%,
+  12%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-30deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  21%,
+  99% {
+    opacity: 0;
+    transform: translate(-220%, 12dvh) rotate(-30deg);
+  }
+}
+.lake {
+  position: absolute;
+  left: 52.446%;
+  top: 77.554%;
+  width: 15.129%;
+  height: 10.593%;
+  mask-image: radial-gradient(ellipse, black 28%, transparent 71%);
+  image-rendering: pixelated;
+}
+.leave-horizon {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  top: max(1rem, env(safe-area-inset-top));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #05082299;
+  border: 1px solid #ffffff59;
+  font: 26px/1 sans-serif;
+}
+.leave-horizon:hover,
+.leave-horizon:focus-visible {
+  background: #352963;
+  outline: 2px solid white;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panorama .meteor,
+  .panorama .lake {
+    display: none;
+  }
+  .panorama * {
+    animation: none !important;
+  }
+}

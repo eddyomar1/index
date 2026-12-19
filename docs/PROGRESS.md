@@ -94,3 +94,9 @@
 - npm test: 4 de 4; lint, formato, typecheck, security:check y build estático /index: correctos. npm audit --audit-level=moderate: cero vulnerabilidades.
 - El HTML exportado contiene un único JSON-LD válido con identidad y perfil comprobados; el navegador local no mostró errores ni advertencias y las solicitudes de recursos respondieron 200.
 - PR #19 está abierto; las comprobaciones de GitHub Actions para su primer commit terminaron correctamente.
+
+## 2026-12-19 — paisaje inmersivo
+
+- «Vivir la experiencia» abre la ilustración existente con estrellas, meteoros, reflejos y balizas. Escape o la cruz devuelven al portafolio.
+- En vertical se puede recorrer el panorama horizontalmente. En escritorio la barra aparece al acercar el puntero al borde derecho.
+- Sigue pendiente la referencia oficial para comparar la composición.

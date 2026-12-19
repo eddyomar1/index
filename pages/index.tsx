@@ -4,6 +4,7 @@ import type { GetStaticProps } from 'next';
 import Head from 'next/head';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
+import Horizon, { ScrollEdge } from '@/components/Horizon';
 import Ambience from '@/components/Ambience';
 import PortfolioLab from '@/components/PortfolioLab';
 import FeaturedProjects from '@/components/FeaturedProjects';
@@ -127,6 +128,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
         Saltar al contenido
       </a>
       <Header />
+      <ScrollEdge />
 
       <main id="contenido">
         <section id="inicio" className="sky">
@@ -180,6 +182,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               >
                 GitHub <span aria-hidden="true">↗</span>
               </a>
+              <Horizon />
             </div>
           </div>
           <div className="frame sound-row">

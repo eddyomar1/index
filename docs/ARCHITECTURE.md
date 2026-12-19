@@ -56,3 +56,7 @@ Esta estructura es una propuesta, todavía no implementada:
   soporte para teclado y toque, y la ruta /index de GitHub Pages.
 - No fijar proporciones, mapa ni arquitectura de sprites hasta que la referencia
   principal esté disponible.
+
+## Vista inmersiva
+
+Horizon.tsx abre un diálogo nativo con la imagen de portada. CSS anima el cielo y la torre. Un canvas de 300 × 84 desplaza franjas del lago a un máximo de 20 fps. Se detiene al cerrar, ocultar la pestaña o solicitar movimiento reducido.

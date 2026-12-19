@@ -327,6 +327,91 @@ a {
   right: 4.45%;
   animation-delay: -1.1s;
 }
+.scene-landmarks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.scene-landmark {
+  position: absolute;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.scene-landmark__label {
+  position: absolute;
+  top: 50%;
+  display: block;
+  width: max-content;
+  max-width: min(15rem, 60vw);
+  border: 1px solid rgb(222 213 255 / 48%);
+  border-radius: 999px;
+  background: rgb(7 10 34 / 92%);
+  padding: 0.65rem 0.85rem;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 4px 18px rgb(3 5 21 / 36%);
+  transform: translateY(-50%);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+.scene-landmark:hover .scene-landmark__label {
+  transform: translateY(calc(-50% - 2px));
+  border-color: #e5b4ff;
+  background: #211749;
+}
+.scene-landmark:focus-visible .scene-landmark__marker {
+  outline: 3px solid #ffc86a;
+  outline-offset: 4px;
+}
+.scene-landmark:focus-visible .scene-landmark__label {
+  border-color: #ffc86a;
+}
+.scene-landmark--cabin {
+  top: 70%;
+  left: 68%;
+}
+.scene-landmark--cabin .scene-landmark__label {
+  left: calc(100% + 0.35rem);
+}
+.scene-landmark--tower {
+  top: 22%;
+  right: 5%;
+}
+.scene-landmark--tower .scene-landmark__label {
+  right: calc(100% + 0.35rem);
+}
+.scene-landmark__marker {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid #f8dcff;
+  border-radius: 50%;
+  background: #bf7aff;
+  box-shadow:
+    0 0 0 4px rgb(191 122 255 / 25%),
+    0 0 12px 3px rgb(191 122 255 / 40%);
+  transition: transform 160ms ease;
+}
+.scene-landmark:hover .scene-landmark__marker {
+  transform: scale(1.18);
+}
+.scene-landmark--tower .scene-landmark__marker {
+  border-color: #ffe0e2;
+  background: #ff5968;
+  box-shadow:
+    0 0 0 4px rgb(255 89 104 / 25%),
+    0 0 12px 3px rgb(255 89 104 / 40%);
+}
 .intro {
   padding-block: 76px 94px;
 }
@@ -427,7 +512,8 @@ a {
     object-fit: cover;
     object-position: 75%;
   }
-  .tower-lights {
+  .tower-lights,
+  .scene-landmarks {
     display: none;
   }
   .sky:after {

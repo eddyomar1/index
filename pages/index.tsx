@@ -127,6 +127,16 @@ export default function HomePage({ industrialImages }: HomePageProps) {
             <span className="tower-light tower-light--lower-left" />
             <span className="tower-light tower-light--lower-right" />
           </div>
+          <nav className="scene-landmarks" aria-label="Puntos de interés de la portada">
+            <a className="scene-landmark scene-landmark--cabin" href="#habilidades">
+              <span className="scene-landmark__marker" aria-hidden="true" />
+              <span className="scene-landmark__label">Perfil técnico</span>
+            </a>
+            <a className="scene-landmark scene-landmark--tower" href="#electronica">
+              <span className="scene-landmark__marker" aria-hidden="true" />
+              <span className="scene-landmark__label">Experiencia industrial</span>
+            </a>
+          </nav>
           <div className="frame intro">
             <p className="prompt">
               <span aria-hidden="true">&gt;_ </span> Hola, soy

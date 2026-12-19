@@ -36,6 +36,7 @@ primera persona.
 - [ ] Crear un personaje con estados de reposo y movimiento.
 - [ ] Añadir movimiento por teclado, ratón y toque con colisiones simples.
 - [ ] Añadir indicadores de interacción accesibles.
+- [x] Añadir puntos de interés HTML en la portada para saltar al perfil técnico y la experiencia industrial.
 - [ ] Mantener enlaces HTML directos a la información profesional.
 - [ ] Conectar ubicaciones conservando el contexto de exploración.
 

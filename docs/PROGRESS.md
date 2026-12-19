@@ -67,3 +67,13 @@
 - El primer git fetch origin falló por DNS; el reintento con acceso de red refrescó las ramas sin nuevos commits en master (e53fde0). GitHub confirmó que el PR #16 sigue abierto, mergeable y sin revisiones ni comentarios.
 - npm test, npm run lint, npm run format:check, npm run typecheck, el build estático con /index, npm run security:check y git diff --check: correctos.
 - Revisé la portada en escritorio y en móvil; el contenido y el catálogo siguen accesibles, y la consola no mostró errores ni advertencias.
+
+## 2026-12-19 — puntos de interés de la escena
+
+- Añadí dos accesos HTML sobre la portada de escritorio: “Perfil técnico” lleva a habilidades y “Experiencia industrial” lleva a electrónica industrial.
+- Cada punto tiene etiqueta visible, objetivo de al menos 48 px y foco de teclado perceptible; el contenido sigue siendo enlaces convencionales que funcionan sin JavaScript.
+- Los puntos y las luces de torre se ocultan en anchos de tableta y móvil, donde el encuadre de la ilustración cambia; la navegación del encabezado mantiene acceso a las secciones.
+- No alteré la ilustración ni su composición. La referencia oficial docs/references/world-reference.webp continúa ausente.
+- npm test: 4 de 4 pruebas pasaron; lint, formato, comprobación de seguridad y build estático con /index: correctos.
+- En el navegador local comprobé escritorio y móvil; en escritorio probé ambos enlaces, y los archivos del sitio respondieron 200 en la ruta /index.
+- npm audit --audit-level=high pasó el umbral configurado, pero conserva una vulnerabilidad moderada transitiva de semver mientras el PR #17 siga pendiente.

@@ -15,8 +15,9 @@
 - **Interacción:** componentes de components/ implementan menú, búsqueda,
   galería con diálogo nativo, laboratorio Morse, sonido ambiental y demos
   opcionales. lib/ centraliza URL seguras, base path, datos y acceso opcional a
-  Supabase. La portada añade un halo CSS decorativo en las balizas existentes
-  de la torre; se oculta cuando cambia el recorte adaptable de la imagen.
+  Supabase. La portada superpone marcadores HTML enlazados a secciones reales
+  y halos CSS decorativos sobre las balizas existentes; ambos se ocultan en el
+  diseño adaptable cuando el recorte de la imagen deja de coincidir.
 - **Assets:** archivos estáticos viven en public/; no se usa un servidor de
   ejecución para renderizar las páginas exportadas.
 

@@ -161,7 +161,7 @@ export default function Horizon() {
           </div>
         )}
         {active && scene !== 'lake' && (
-          <Trail key={scene} paused={paused} workshop={workshop} onFinish={finish} />
+          <Trail paused={paused} workshop={workshop} onFinish={finish} />
         )}
         <div className="trail-actions">
           <button type="button" onClick={() => setScene(workshop ? 'lake' : 'workshop')}>

@@ -114,3 +114,10 @@
 - En el borrador #27, la torre completa y el detalle 3× comparten el mismo grupo SVG. Ajusté la máscara del halo y la continuidad del mástil apagado. La imagen original y la portada siguen intactas.
 - Comprobé clic y teclado en 1280 × 720 y 390 × 844 sin avisos ni errores de consola. Pasaron npm test, ESLint, el control de seguridad y la exportación para /index.
 - Sigue pendiente la referencia oficial. Antes de extender el ensayo a las otras seis luces, revisar cómo reconstruir los tramos de celosía bajo sus halos.
+
+## 2026-12-20 — acceso al taller y repetición del paseo
+
+- Los PR #27 y #28 ya están en master a661294. La referencia docs/references/world-reference.webp sigue pendiente.
+- Añadí acceso estático al taller desde el lago y el sendero, repetición desde el taller y pausa de los efectos del panorama mientras está cubierto.
+- Probé la exportación local para /index en 1024 × 640 y 390 × 844. Verifiqué el acceso directo, llegada automática, repetición con teclado, pausa al volver al lago y retorno del foco con Escape. La consola no mostró errores ni avisos.
+- Pasaron npm test, ESLint, la compilación con TypeScript y el control de seguridad. Falta vincular los objetos del taller con contenido profesional y habilitar el movimiento libre.

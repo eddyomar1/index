@@ -70,4 +70,10 @@ El sonido ambiental es independiente.
 
 Al abrir «Vivir la experiencia», `components/Trail.tsx` superpone al panorama un canvas que usa un reloj local. La pausa, el cambio de pestaña y el cambio de tamaño conservan el tiempo. Al cerrar el diálogo se desmonta el paseo. «Saltar al panorama» recupera las flechas y el desplazamiento del lago. Con movimiento reducido se abre directamente el panorama y «Recorrer el sendero» permite iniciar el paseo de forma explícita.
 
-`lib/trail.ts` proyecta el sendero, las luces y los pinos según la posición de la cámara. `lib/cabin.ts` dibuja la fachada, el interior, el gato y la hoja de la puerta. El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. El interior permanece visible hasta volver al lago o cerrar.
+`lib/trail.ts` proyecta el sendero, las luces y los pinos según la posición de la cámara. `lib/cabin.ts` dibuja la fachada, el interior, el gato y la hoja de la puerta. El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. El interior permanece visible hasta volver al lago, repetir el paseo o cerrar.
+
+Horizon distingue tres escenas. Desde el lago o el sendero, «Ver taller» muestra
+el fotograma final sin iniciar un bucle de animación. La llegada automática
+activa la misma vista. «Repetir paseo» monta un nuevo reloj desde cero.
+Mientras el canvas cubre el panorama, se suspenden los efectos del lago y el
+cielo. El control de pausa solo aparece en las escenas con movimiento.

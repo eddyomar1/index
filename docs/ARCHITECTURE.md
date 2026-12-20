@@ -65,3 +65,9 @@ El diálogo usa las flechas izquierda y derecha cuando el paisaje desborda la ve
 La pausa conserva el encuadre y el tiempo de animación del agua. CSS congela el cielo
 y las balizas. Con movimiento reducido, la escena es estática y el control se oculta.
 El sonido ambiental es independiente.
+
+### Paseo a la cabaña
+
+Al abrir «Vivir la experiencia», `components/Trail.tsx` superpone al panorama un canvas que usa un reloj local. La pausa, el cambio de pestaña y el cambio de tamaño conservan el tiempo. Al cerrar el diálogo se desmonta el paseo. «Saltar al panorama» recupera las flechas y el desplazamiento del lago. Con movimiento reducido se abre directamente el panorama y «Recorrer el sendero» permite iniciar el paseo de forma explícita.
+
+`lib/trail.ts` proyecta el sendero, las luces y los pinos según la posición de la cámara. `lib/cabin.ts` dibuja la fachada, el interior, el gato y la hoja de la puerta. El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. El interior permanece visible hasta volver al lago o cerrar.

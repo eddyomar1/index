@@ -8,9 +8,9 @@ para GitHub Pages. La portada incluye una ilustración de horizonte pixel art y
 sonido ambiental opcional. La vista inmersiva permite pausar el paisaje y
 recorrerlo cuando supera el ancho visible.
 
-La experiencia actual sigue siendo una página de portafolio convencional. Todavía
-no hay movimiento de personaje, colisiones, escenas conectadas ni exploración en
-primera persona.
+El paseo guiado en primera persona conecta el bosque con la cabaña. Se puede
+ver el taller directamente, repetir el paseo o volver al lago. El movimiento
+libre y las colisiones siguen pendientes.
 
 ## Fases
 
@@ -51,11 +51,13 @@ primera persona.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.
 
-### 5. Exploración en primera persona — pendiente
+### 5. Exploración en primera persona — en curso
 
-- [ ] Evaluar un modo en primera persona después de que el modo RPG funcione.
+- [x] Conectar el paisaje con el taller mediante un recorrido guiado.
+- [x] Permitir el acceso al taller sin movimiento y la repetición del paseo.
+- [ ] Permitir que el visitante elija su dirección y velocidad.
 - [ ] Compartir ubicación e interacciones entre ambos modos.
-- [ ] Conservar una opción de navegación convencional.
+- [x] Conservar una opción de navegación convencional.
 
 ### 6. Pulido y expansión — continuo
 

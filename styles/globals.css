@@ -938,15 +938,29 @@ html:has(.horizon[open]) {
   height: 100%;
   image-rendering: pixelated;
 }
-.trail-action {
+.trail-actions {
   position: absolute;
   bottom: max(1rem, env(safe-area-inset-bottom));
-  right: 1rem;
+  right: max(1rem, env(safe-area-inset-right));
+  left: max(1rem, env(safe-area-inset-left));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.trail-actions button {
+  pointer-events: auto;
+  min-height: 44px;
   background: #060921d9;
   border: 1px solid #ffffff59;
   border-radius: 2rem;
   padding: 0.7rem 1rem;
   font-size: 0.85rem;
+}
+.trail-actions button:is(:hover, :focus-visible) {
+  background: #352963;
+  outline: 2px solid white;
 }
 .motion-control.touring {
   display: grid;

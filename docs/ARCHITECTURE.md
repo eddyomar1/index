@@ -74,4 +74,10 @@ El diálogo importa `lib/world.ts` bajo demanda. Three.js proyecta una escena 2.
 
 Las cinco texturas de `public/world/` son ilustraciones originales generadas con la imagen de portada como referencia. Las coordenadas de los atlas se expresan en píxeles. Al sustituir una textura hay que revisar las regiones de `tile` en `lib/world.ts`. Se reutiliza `public/img/horizonte.webp` para las montañas y el cielo.
 
-El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. El interior permanece visible hasta volver al lago o cerrar.
+El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. El interior permanece visible hasta volver al lago, repetir el paseo o cerrar.
+
+Horizon distingue tres escenas. Desde el lago o el sendero, «Ver taller» muestra
+el fotograma final sin iniciar un bucle de animación. La llegada automática
+activa la misma vista. «Repetir paseo» reinicia el reloj sin recargar la escena.
+Mientras el canvas cubre el panorama, se suspenden los efectos del lago y el
+cielo. El control de pausa solo aparece en las escenas con movimiento.

@@ -3,7 +3,7 @@
 ## Referencia principal
 
 La referencia oficial de este proyecto debe ser
-docs/references/world-reference.webp. Esa ruta no existe en master al 19 de
+docs/references/world-reference.webp. Esa ruta no existe en master al 20 de
 diciembre de 2026. La imagen del encabezado actual, public/img/horizonte.webp,
 es parte del sitio publicado, pero no se tratará como reemplazo de la referencia
 solicitada.
@@ -15,15 +15,17 @@ imagen que no está disponible.
 
 ## Interacción visual actual
 
-La portada usa public/img/horizonte.webp. Un halo CSS acompaña cinco
+La portada usa public/img/horizonte.webp. Un halo CSS acompaña las siete
 luces rojas que ya están dibujadas en la torre, sin cambiar el archivo ni su
 composición. En la portada se oculta en tabletas y móviles por el recorte.
 En la vista inmersiva, los halos comparten el plano del panorama. Con movimiento
 reducido se muestra la ilustración sin destellos animados ni ondulación del agua.
 
-La ilustración actual contiene siete balizas y dos estelas pintadas. Los cinco
-halos y las estelas CSS son superposiciones temporales. La separación artística
-de estos elementos permanece en evaluación.
+La ilustración actual contiene siete balizas y dos estelas pintadas. TowerLights.tsx
+comparte sus coordenadas entre portada y panorama. Cada halo pulsa por nivel
+sin tapar el centro original. La baliza central inferior está 4,5 píxeles más
+arriba que las laterales en la imagen de 1983 × 793. Las luces pintadas siguen
+visibles al detener los halos. El apagado real sigue en evaluación.
 
 ## Evaluación de capas para el exterior
 

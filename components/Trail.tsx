@@ -3,10 +3,21 @@ import { renderTrail } from '@/lib/trail';
 import type { createWorld } from '@/lib/world';
 import { end } from '@/lib/cabin';
 
-export default function Trail({ paused, onBack }: { paused: boolean; onBack: () => void }) {
+export default function Trail({
+  paused,
+  workshop,
+  onFinish,
+}: {
+  paused: boolean;
+  workshop: boolean;
+  onFinish: () => void;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const elapsed = useRef(0);
-  const [finished, setFinished] = useState(false);
+  useEffect(() => {
+    elapsed.current = workshop ? end : 0;
+  }, [workshop]);
+
   const [fallback, setFallback] = useState(false);
   const [world, setWorld] = useState<Awaited<ReturnType<typeof createWorld>> | null>(null);
   useEffect(() => {
@@ -43,11 +54,13 @@ export default function Trail({ paused, onBack }: { paused: boolean; onBack: () 
     let last = 0,
       frame = 0;
     function draw(now: number) {
-      if (last) elapsed.current = Math.min(end, elapsed.current + Math.min(now - last, 100) / 1000);
+      if (!workshop && last)
+        elapsed.current = Math.min(end, elapsed.current + Math.min(now - last, 100) / 1000);
       last = now;
       if (c) renderTrail(c, elapsed.current);
       else world?.draw(elapsed.current);
-      if (elapsed.current >= end) setFinished(true);
+      if (workshop) return;
+      if (elapsed.current >= end) onFinish();
       else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
     function sync() {
@@ -68,19 +81,18 @@ export default function Trail({ paused, onBack }: { paused: boolean; onBack: () 
       window.removeEventListener('resize', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [paused, world, fallback]);
+  }, [paused, workshop, onFinish, world, fallback]);
   return (
-    <>
-      <canvas
-        key={String(fallback)}
-        className="trail"
-        ref={canvas}
-        role="img"
-        aria-label="Descenso entre pinos hasta la cabaña. Un gato se despierta y corre antes de que se abra la puerta del taller."
-      />
-      <button className="trail-action" onClick={onBack}>
-        {finished ? 'Volver al lago' : 'Saltar al panorama'}
-      </button>
-    </>
+    <canvas
+      key={String(fallback)}
+      className="trail"
+      ref={canvas}
+      role="img"
+      aria-label={
+        workshop
+          ? 'Puerta abierta al taller de la cabaña.'
+          : 'Descenso entre pinos hasta la cabaña. Un gato se despierta y corre antes de que se abra la puerta del taller.'
+      }
+    />
   );
 }

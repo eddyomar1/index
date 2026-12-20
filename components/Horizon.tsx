@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/basePath';
 
+import TowerLights from '@/components/TowerLights';
 import Trail from './Trail';
 
 const stars = [
@@ -70,7 +71,10 @@ function Lake({ paused }: { paused: boolean }) {
 
 export default function Horizon() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [tour, setTour] = useState(false);
+  const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
+  const tour = scene === 'trail';
+  const workshop = scene === 'workshop';
+  const finish = useCallback(() => setScene('workshop'), []);
   const [active, setActive] = useState(false);
   const [paused, setPaused] = useState(false);
   const view = useRef<HTMLDivElement | null>(null);
@@ -88,7 +92,9 @@ export default function Horizon() {
         onClick={() => {
           setActive(true);
           setPaused(false);
-          setTour(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+          setScene(
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'lake' : 'trail',
+          );
           dialog.current?.showModal();
         }}
       >
@@ -108,10 +114,17 @@ export default function Horizon() {
       <dialog
         className="horizon"
         ref={dialog}
-        aria-label="Atardecer animado junto al lago"
+        aria-label={
+          workshop
+            ? 'Taller de la cabaña'
+            : tour
+              ? 'Sendero a la cabaña'
+              : 'Atardecer junto al lago'
+        }
         onClose={() => setActive(false)}
         onKeyDown={(event) => {
-          if (tour || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          if (scene !== 'lake' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+            return;
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
           const node = view.current;
           if (!node || node.scrollWidth <= node.clientWidth) return;
@@ -121,7 +134,7 @@ export default function Horizon() {
         }}
       >
         {active && (
-          <div className="horizon-view" ref={mountView} data-paused={paused}>
+          <div className="horizon-view" ref={mountView} data-paused={paused || scene !== 'lake'}>
             <div
               className="panorama"
               style={{ backgroundImage: 'url(' + withBasePath('/img/horizonte.webp') + ')' }}
@@ -140,35 +153,30 @@ export default function Horizon() {
               ))}
               <span className="meteor" />
               <span className="meteor second" />
-              <Lake paused={paused || tour} />
+              <Lake paused={paused || scene !== 'lake'} />
               <div className="tower-lights">
-                {['top', 'middle-left', 'middle-right', 'lower-left', 'lower-right'].map((id) => (
-                  <span key={id} className={'tower-light tower-light--' + id} />
-                ))}
+                <TowerLights />
               </div>
             </div>
           </div>
         )}
-        {active &&
-          (tour ? (
-            <Trail
-              paused={paused}
-              onBack={() => {
-                setTour(false);
-                setPaused(false);
-              }}
-            />
-          ) : (
-            <button
-              className="trail-action"
-              onClick={() => {
-                setPaused(false);
-                setTour(true);
-              }}
-            >
-              Recorrer el sendero
-            </button>
-          ))}
+        {active && scene !== 'lake' && (
+          <Trail paused={paused} workshop={workshop} onFinish={finish} />
+        )}
+        <div className="trail-actions">
+          <button type="button" onClick={() => setScene(workshop ? 'lake' : 'workshop')}>
+            {workshop ? 'Volver al lago' : 'Ver taller'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (!tour) setPaused(false);
+              setScene(tour ? 'lake' : 'trail');
+            }}
+          >
+            {tour ? 'Saltar al panorama' : workshop ? 'Repetir paseo' : 'Recorrer el sendero'}
+          </button>
+        </div>
         <button
           type="button"
           className="leave-horizon"
@@ -177,17 +185,19 @@ export default function Horizon() {
         >
           ×
         </button>
-        <button
-          type="button"
-          className={tour ? 'motion-control touring' : 'motion-control'}
-          aria-label={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
-          title={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
-          onClick={() => setPaused((current) => !current)}
-        >
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-            <path d={paused ? 'M4 2L16 9L4 16Z' : 'M4 3h3v12H4zM11 3h3v12h-3z'} />
-          </svg>
-        </button>
+        {!workshop && (
+          <button
+            type="button"
+            className={tour ? 'motion-control touring' : 'motion-control'}
+            aria-label={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+            title={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+            onClick={() => setPaused((current) => !current)}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+              <path d={paused ? 'M4 2L16 9L4 16Z' : 'M4 3h3v12H4zM11 3h3v12h-3z'} />
+            </svg>
+          </button>
+        )}
       </dialog>
     </>
   );

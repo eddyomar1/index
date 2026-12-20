@@ -74,10 +74,14 @@ El diálogo importa `lib/world.ts` bajo demanda. Three.js proyecta una escena 2.
 
 Las cinco texturas de `public/world/` son ilustraciones originales generadas con la imagen de portada como referencia. Las coordenadas de los atlas se expresan en píxeles. Al sustituir una textura hay que revisar las regiones de `tile` en `lib/world.ts`. Se reutiliza `public/img/horizonte.webp` para las montañas y el cielo.
 
-El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. El interior permanece visible hasta volver al lago, repetir el paseo o cerrar.
+El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. Al entrar, el gato duerme en la silla. El interior permanece visible hasta volver al lago, repetir el paseo o cerrar.
 
 Horizon distingue tres escenas. Desde el lago o el sendero, «Ver taller» muestra
-el fotograma final sin iniciar un bucle de animación. La llegada automática
+el interior sin recorrer el bosque. La llegada automática
 activa la misma vista. «Repetir paseo» reinicia el reloj sin recargar la escena.
 Mientras el canvas cubre el panorama, se suspenden los efectos del lago y el
-cielo. El control de pausa solo aparece en las escenas con movimiento.
+cielo. El control de pausa también detiene el taller.
+
+La vegetación próxima combina troncos cilíndricos y capas curvas radiales. El shader flexiona las puntas en función de la distancia a la cámara. Las rocas usan mallas cerradas. El segundo tramo de cielo excluye el disco solar. La persiana del taller sube en la aproximación final, después de dejar atrás el horizonte.
+
+La puerta tiene cuatro cristales sobre dos paneles. Las ventanas laterales muestran estantes y equipos detrás del vidrio. En WebGL, `lib/workshop.ts` actualiza la textura interior hasta 18 veces por segundo. La luz reflejada en el lago, las señales y las dos columnas de vapor usan el mismo reloj. Con movimiento reducido, el taller conserva una vista estática. En vertical se puede arrastrar o usar las flechas para explorar la mesa. El recorrido alternativo Canvas 2D conserva su ilustración simplificada.

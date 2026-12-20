@@ -13,8 +13,10 @@ export default function Trail({
   onFinish: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const pan = useRef(0);
   const elapsed = useRef(0);
   useEffect(() => {
+    pan.current = 0;
     elapsed.current = workshop ? end : 0;
   }, [workshop]);
 
@@ -51,16 +53,22 @@ export default function Trail({
     const surface = canvas.current;
     const c = fallback ? surface?.getContext('2d') : null;
     if (!surface || (!c && !world)) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let last = 0,
       frame = 0;
     function draw(now: number) {
-      if (!workshop && last)
+      if (workshop && last && now - last < 1000 / 24) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
+      if (workshop && last) elapsed.current += Math.min(now - last, 100) / 1000;
+      else if (last)
         elapsed.current = Math.min(end, elapsed.current + Math.min(now - last, 100) / 1000);
       last = now;
       if (c) renderTrail(c, elapsed.current);
-      else world?.draw(elapsed.current);
-      if (workshop) return;
-      if (elapsed.current >= end) onFinish();
+      else world?.draw(elapsed.current, pan.current);
+      if (workshop && (c || reduced.matches)) return;
+      if (!workshop && elapsed.current >= end) onFinish();
       else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
     function sync() {
@@ -73,11 +81,42 @@ export default function Trail({
       if (!c) world?.resize();
       draw(performance.now());
     }
+    let drag: number | undefined;
+    function slide(distance: number) {
+      pan.current = Math.max(-1, Math.min(1, pan.current + distance));
+      world?.draw(elapsed.current, pan.current);
+    }
+    function start(event: PointerEvent) {
+      drag = event.clientX;
+      surface?.setPointerCapture(event.pointerId);
+    }
+    function move(event: PointerEvent) {
+      if (drag === undefined || !surface?.hasPointerCapture(event.pointerId)) return;
+      slide((2 * (drag - event.clientX)) / surface.clientWidth);
+      drag = event.clientX;
+    }
+    function key(event: KeyboardEvent) {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        slide(event.key === 'ArrowLeft' ? -0.35 : 0.35);
+      }
+    }
+    if (workshop && !c) {
+      surface.addEventListener('pointerdown', start);
+      surface.addEventListener('pointermove', move);
+      window.addEventListener('keydown', key);
+    }
     sync();
+    reduced.addEventListener('change', sync);
     window.addEventListener('resize', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
       cancelAnimationFrame(frame);
+      surface.removeEventListener('pointerdown', start);
+      surface.removeEventListener('pointermove', move);
+      window.removeEventListener('keydown', key);
+      reduced.removeEventListener('change', sync);
       window.removeEventListener('resize', sync);
       document.removeEventListener('visibilitychange', sync);
     };
@@ -85,12 +124,13 @@ export default function Trail({
   return (
     <canvas
       key={String(fallback)}
+      style={workshop ? { touchAction: 'none' } : undefined}
       className="trail"
       ref={canvas}
       role="img"
       aria-label={
         workshop
-          ? 'Puerta abierta al taller de la cabaña.'
+          ? 'Taller de la cabaña. En pantallas estrechas, arrastra o usa las flechas para explorar la mesa.'
           : 'Descenso entre pinos hasta la cabaña. Un gato se despierta y corre antes de que se abra la puerta del taller.'
       }
     />

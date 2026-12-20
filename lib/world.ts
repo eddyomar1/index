@@ -1,3 +1,4 @@
+import { workshopSurface } from './workshop';
 import * as T from 'three';
 import { withBasePath } from './basePath';
 import { arrival, opening, ease } from './cabin';
@@ -36,7 +37,15 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   }
   // Atlas bounds in source pixels. Geometry carries UVs so repeated plants share textures.
   function tile(map: T.Texture, [x, y, w, h]: Region) {
-    const g = keep(new T.PlaneGeometry(1, 1));
+    const g = keep(map === forest ? new T.PlaneGeometry(1, 1, 10, 16) : new T.PlaneGeometry(1, 1));
+    if (map === forest) {
+      const pos = g.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i),
+          y = pos.getY(i);
+        pos.setZ(i, (0.5 - Math.abs(x)) * (0.18 + 0.09 * Math.cos(y * 37)));
+      }
+    }
     const uv = g.getAttribute('uv');
     for (let i = 0; i < uv.count; i++)
       uv.setXY(
@@ -81,7 +90,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   const skyPaint = paint(sky);
   skyPaint.fog = false;
   put(tile(sky, [538, 5, 826, 750]), skyPaint, -14, 27, 72, 173, 108);
-  put(tile(sky, [4, 5, 1358, 750]), skyPaint, 207.5, 27, 72, -270, 108);
+  put(tile(sky, [4, 5, 1020, 750]), skyPaint, 207.5, 27, 72, -270, 108);
   const floor = paint(null, 0x110d29);
   box(floor, 0, -1.25, 23, 160, 0.1, 60);
   // Continuous terrain strips share the same centreline as the camera.
@@ -115,8 +124,68 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     put(g, lane ? soil : trailPaint, 0, 0, 0, 1, 1);
   }
   const trees = [tile(forest, [12, 4, 639, 1240]), tile(forest, [728, 9, 449, 476])];
-  const rock = tile(forest, [670, 502, 579, 364]),
-    fern = tile(forest, [670, 920, 558, 300]);
+  const fern = tile(forest, [670, 920, 558, 300]);
+  // Closed, faceted stones sample the opaque centre of the rock atlas.
+  const rock = keep(new T.DodecahedronGeometry(0.55, 0));
+  const stoneUV = rock.attributes.uv;
+  const pos = rock.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i),
+      y = pos.getY(i),
+      z = pos.getZ(i);
+    const normal = rock.attributes.normal;
+    const top = Math.abs(normal.getY(i)) > 0.62;
+    const u = Math.abs(normal.getX(i)) > 0.65 ? z : x;
+    stoneUV.setXY(i, (953 + u * 264) / 1254, 1 - (737 - (top ? z : y) * 160) / 1254);
+    pos.setY(i, y + 0.09 * x + 0.05 * z);
+  }
+  const trunk = keep(new T.CylinderGeometry(0.03, 0.16, 1, 7));
+  const bark = paint(null, 0x21132e);
+  const clock = { value: 0 };
+  const needles = paint(forest);
+  // Bend individual branch tips away from the eye, leaving the trunk anchored.
+  needles.onBeforeCompile = (shader) => {
+    shader.uniforms.walkTime = clock;
+    shader.vertexShader =
+      'uniform float walkTime;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `
+      #include <begin_vertex>
+      vec3 branch=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
+      float reach=1.-smoothstep(.25,2.1,distance(branch,cameraPosition));
+      float phase=walkTime*6.+branch.y*4.+branch.z;
+      float tip=smoothstep(.04,.34,abs(position.x));
+      transformed.y+=tip*(.003*sin(phase*.26)+reach*(.022*sin(phase)-.036));
+      transformed.z-=tip*reach*(.075+.03*cos(phase));
+    `,
+      );
+  };
+  function crown(
+    g: T.BufferGeometry,
+    m: Surface,
+    x: number,
+    y: number,
+    d: number,
+    w: number,
+    h: number,
+  ) {
+    const count = g === fern ? 3 : 4;
+    for (let j = 0; j < count; j++) {
+      const plane = put(g, m, x, y, d, w, h);
+      plane.scale.z = w;
+      plane.rotation.y = (j * Math.PI) / count + random(d) * 0.53;
+    }
+  }
+  const canopy = paint(forest, 0x514472);
+  // Descend through the canopy before reaching the path.
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 5; i++) {
+      const d = -2.7 + i * 0.85;
+      const x = curve(d) + side * (1.9 + random(i) * 0.65);
+      crown(trees[0], canopy, x, 5.9, d, 5.3, 8.5);
+    }
+  }
   const leaves = [0x443964, 0x76629d, 0xba98c9, 0xffffff].map((color) => paint(forest, color));
   for (let i = 0; i < 122; i++) {
     const d = -5 + i * 0.24;
@@ -128,15 +197,27 @@ export async function createWorld(canvas: HTMLCanvasElement) {
         const h = 5 + random(k) * 8,
           kind = i % 12 ? 0 : 1;
         const gap = 2.35 + random(k + 3) * 3 + Math.max(0, d - 16) * 0.45;
-        put(trees[kind], leaves[i % 3], x + s * gap, y + h * 0.47, d, h * (kind ? 0.8 : 0.53), h);
+        const base = x + s * gap;
+        put(trunk, bark, base, y + h * 0.45, d, 1, h);
+        crown(
+          trees[kind],
+          leaves[i % 3],
+          base,
+          y + h * 0.47,
+          d,
+          Math.min((gap - 0.45) * 2, h * (kind ? 0.8 : 0.53)),
+          h,
+        );
         put(trees[0], leaves[0], x + s * (6 + random(k) * 6), y + h * 0.43, d, h * 0.7, h);
       }
       if (i % 5 === 0) {
         const w = 1.3 + random(k) * 2.4;
-        put(rock, leaves[2], x + s * (1.58 + w * 0.46), y + w * 0.25, d, w, w * 0.62);
+        const stone = put(rock, leaves[2], x + s * (1.46 + w * 0.51), y + w * 0.14, d, w, w * 0.62);
+        stone.scale.z = w * 0.78;
+        stone.rotation.y = random(k) * 3;
       }
       const w = 0.36 + random(k + 1) * 0.95;
-      put(
+      crown(
         fern,
         leaves[2 + (i % 2)],
         x + s * (1.36 + w * 0.22 + random(k) * 0.48),
@@ -148,16 +229,22 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     }
   }
   // Batch repeated foliage by texture region to keep draw calls low.
-  for (const geometry of [...trees, rock, fern]) {
+  for (const geometry of [...trees, rock, fern, trunk]) {
     const plants = scene.children.filter(
       (child): child is T.Mesh<T.BufferGeometry, Surface> =>
         child instanceof T.Mesh && child.geometry === geometry,
     );
-    const batch = keep(new T.InstancedMesh(geometry, leaves[3], plants.length));
+    const batch = keep(
+      new T.InstancedMesh(
+        geometry,
+        geometry === rock ? leaves[3] : geometry === trunk ? bark : needles,
+        plants.length,
+      ),
+    );
     plants.forEach((plant, i) => {
       plant.updateMatrix();
       batch.setMatrixAt(i, plant.matrix);
-      batch.setColorAt(i, plant.material.color);
+      if (geometry !== trunk) batch.setColorAt(i, plant.material.color);
       scene.remove(plant);
     });
     scene.add(batch);
@@ -237,8 +324,12 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     unit = 2.32 / 338;
   for (const region of [
     [0, 0, 1774, 549],
-    [0, 549, 794, 338],
-    [982, 549, 792, 338],
+    [0, 549, 369, 338],
+    [680, 549, 114, 338],
+    [369, 738, 311, 149],
+    [982, 549, 113, 338],
+    [1406, 549, 368, 338],
+    [1095, 738, 311, 149],
   ] as Region[]) {
     const [x, y, w, h] = region;
     put(
@@ -252,29 +343,33 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     );
   }
   lamp(0, 2.72, 25.9, 1.65);
-  for (const s of [-1, 1]) lamp(s * 2.5, 1.6, 25.88, 3.4);
+  for (const s of [-1, 1]) lamp(s * 2.5, 1.6, 25.88, 1.65);
   const wood = keep(materials.clone());
   wood.offset.x = 0.51;
   wood.repeat.x = 0.48;
   const timber = paint(wood),
     brass = paint(null, 0xe69b52);
+  const pivot = new T.Group();
+  pivot.position.set(0.65, 0, -25.96);
   const hinge = new T.Group();
-  hinge.position.set(-0.65, 0, -25.96);
-  scene.add(hinge);
+  hinge.position.x = -1.3;
+  pivot.add(hinge);
+  scene.add(pivot);
   function plank(x: number, y: number, w: number, h: number) {
     box(timber, x, y, 0, w, h, 0.085, hinge);
     box(brass, x, y + h / 2 - 0.008, -0.046, w, 0.009, 0.008, hinge);
   }
-  plank(0.65, 0.32, 1.3, 0.64);
-  plank(0.65, 2.23, 1.3, 0.2);
-  for (const x of [0.065, 1.235]) plank(x, 1.38, 0.13, 1.5);
-  plank(0.65, 1.76, 1.08, 0.052);
-  plank(0.65, 1.96, 0.05, 0.36);
-  box(iron, 1.22, 1.08, -0.055, 0.105, 0.31, 0.035, hinge);
+  // Four small upper panes, solid twin recessed panels below.
+  plank(0.65, 0.62, 1.3, 1.24);
+  plank(0.65, 2.245, 1.3, 0.17);
+  for (const x of [0.18, 1.12]) plank(x, 1.7, 0.36, 0.92);
+  plank(0.65, 1.7, 0.59, 0.048);
+  plank(0.65, 1.7, 0.046, 0.92);
+  box(iron, 0.16, 1.08, -0.055, 0.105, 0.31, 0.035, hinge);
   const handle = put(
     keep(new T.SphereGeometry(0.061, 12, 8)),
     brass,
-    1.22,
+    0.16,
     1.11,
     -0.115,
     1,
@@ -289,19 +384,69 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   const porch = new T.PointLight(0xffcd8a, 7, 5);
   porch.position.set(0, 2.7, -25.3);
   scene.add(porch, new T.AmbientLight(0xad84ff, 0.8));
-  box(timber, 0.65, 0.33, -0.052, 1.09, 0.48, 0.035, hinge);
-  for (const edge of [0.128, 1.17]) box(iron, edge, 0.33, -0.075, 0.024, 0.47, 0.013, hinge);
-  for (const edge of [0.1, 0.56]) box(iron, 0.65, edge, -0.075, 1.06, 0.025, 0.013, hinge);
-
+  for (const x of [0.405, 0.895]) {
+    box(iron, x, 0.6, -0.053, 0.412, 0.95, 0.025, hinge);
+    box(timber, x, 0.6, -0.07, 0.356, 0.88, 0.026, hinge);
+  }
   const glass = paint(null, 0xffae82);
   glass.transparent = true;
   glass.opacity = 0.09;
   glass.alphaTest = 0;
   glass.depthWrite = false;
-  put(square, glass, 0.65, 1.38, 0, 1.04, 1.48, hinge);
-  // The cat rests on the inner sill, which swings away with the door.
-  box(timber, 0.65, 0.67, 0.115, 1.25, 0.09, 0.28, hinge);
-  put(square, paint(studio), 0, 1.35, 28.3, 4.65, 4.65);
+  put(square, glass, 0.65, 1.7, 0, 0.58, 0.92, hinge);
+  // Separate panes and mullions look onto real shelving behind the facade.
+  const amber = paint(null, 0xff8b36);
+  const teal = paint(null, 0x62ffdd);
+  box(timber, 0, 1.5, 29, 12, 4, 0.16);
+  for (const side of [-1, 1]) {
+    const cx = side * 2.49;
+    put(square, glass, cx, 1.67, 26, 2.15, 1.32);
+    for (let i = -1; i <= 1; i++) {
+      box(timber, cx + i * 0.535, 1.67, 25.98, 0.055, 1.31, 0.09);
+    }
+    for (const y of [1.43, 1.9]) box(timber, cx, y, 25.98, 2.15, 0.055, 0.09);
+    const shelf = side * 3.14;
+    put(
+      tile(studio, side === 1 ? [1034, 142, 211, 616] : [0, 126, 205, 618]),
+      paint(studio),
+      shelf,
+      1.62,
+      28.48,
+      1.7,
+      2.6,
+    );
+    for (let i = 0; i < 3; i++) {
+      const y = 0.92 + i * 0.47;
+      box(timber, shelf, y, 26.84, 2.55, 0.07, 0.66);
+      box(iron, shelf - side * 0.38, y + 0.19, 26.73, 0.69, 0.3, 0.25);
+      box(i === 0 ? teal : amber, shelf - side * 0.49, y + 0.23, 26.59, 0.31, 0.096, 0.023);
+      for (let j = 0; j < 5; j++) {
+        box(brass, shelf - side * 0.62 + j * side * 0.098, y + 0.12, 26.59, 0.044, 0.045, 0.03);
+        const h = 0.19 + 0.21 * random(i * 9 + j);
+        box(
+          [brass, timber, iron][j % 3],
+          shelf + side * (0.1 + 0.11 * j),
+          y + h / 2 + 0.03,
+          26.68,
+          0.096,
+          h,
+          0.21,
+        );
+      }
+    }
+    lamp(shelf, 2.15, 26.44, 1.4);
+  }
+  // The interior sill swings clear of the camera with the door.
+  box(timber, 0.65, 1.18, 0.32, 1.26, 0.095, 0.55, hinge);
+  // A roller shade hides the distant window while the exterior sun is in view.
+  const shade = box(timber, 0, 2.3, 28.27, 2.62, 1.6, 0.02);
+  const surface = workshopSurface(studio.image);
+  const interior = keep(new T.CanvasTexture(surface.canvas));
+  interior.colorSpace = T.SRGBColorSpace;
+  interior.magFilter = T.NearestFilter;
+  interior.generateMipmaps = false;
+  interior.minFilter = T.LinearFilter;
+  put(square, paint(interior), 0, 1.35, 28.3, 4.65, 4.65);
   lamp(-0.99, 1.73, 28.2, 0.68);
   lamp(0, 3.0, 28.21, 0.82);
   box(timber, 0, -0.075, 26.3, 12, 0.14, 2);
@@ -319,7 +464,13 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   const motes = Array.from({ length: 90 }, (_, i) =>
     put(square, light, curve(i * 0.27) + (random(i) - 0.5) * 6, 0, i * 0.27, 0.014, 0.014),
   );
-  function draw(t: number) {
+  function draw(t: number, pan = 0) {
+    clock.value = t;
+    const raised = ease((t - 13) / 1.8);
+    shade.visible = raised < 1;
+    shade.scale.y = 1.6 * (1 - raised);
+    shade.position.y = 2.3 + 0.8 * raised;
+    if (surface.draw(t < 12 ? 0 : t)) interior.needsUpdate = true;
     const p = T.MathUtils.clamp((t - 4) / (arrival - 4), 0, 1);
     const walk = p < 0.8 ? p / 0.9 : 1 - (1 - p) ** 2 / 0.36;
     const drop = ease((t - 1) / 3),
@@ -336,13 +487,33 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     );
     camera.aspect = canvas.clientWidth / canvas.clientHeight;
     camera.fov = T.MathUtils.clamp(68 / camera.aspect, 60, 81);
+    // Frame the desk after crossing the threshold.
+    const framing = Math.max(2.5, Math.min(4.3, 4.52 / camera.aspect));
+    camera.fov = T.MathUtils.lerp(
+      camera.fov,
+      (2 * Math.atan(framing / (2 * (28.3 - 26.35))) * 180) / Math.PI,
+      enter,
+    );
+    // Slide the workshop framing on narrow displays without changing perspective.
+    const width = framing * camera.aspect;
+    const extra = Math.max(0, 4.52 - width);
+    if (enter === 1 && extra > 0) {
+      camera.setViewOffset(
+        canvas.width,
+        canvas.height,
+        ((pan * extra * 0.5) / width) * canvas.width,
+        0,
+        canvas.width,
+        canvas.height,
+      );
+    } else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     const fog = scene.fog as T.FogExp2;
     fog.density = 0.028 + 0.13 * (1 - ease((t - 4) / 5));
     fog.color.set(0x080a23).lerp(new T.Color(0x543369), ease((t - 4) / 5));
-    canvas.style.opacity = String(ease((t - 1.35) / 1.65));
-    canvas.style.filter = 'brightness(' + (1 - 0.72 * Math.sin(Math.PI * ease((t - 1) / 7))) + ')';
-    hinge.rotation.y = 2.15 * ease((t - opening) / 1.6);
+    canvas.style.opacity = String(ease((t - 0.8) / 1.15));
+    canvas.style.filter = 'brightness(' + (1 - 0.84 * Math.sin(Math.PI * ease((t - 1) / 7))) + ')';
+    pivot.rotation.y = -2.15 * ease((t - opening) / 1.6);
     const age = t - arrival,
       run = Math.max(0, age - 2);
     cat.visible = age < 3;
@@ -357,13 +528,20 @@ export async function createWorld(canvas: HTMLCanvasElement) {
               ? 3
               : 4 + (Math.floor(run * 9) % 2);
     cat.geometry = poses[pose];
-    const h = [0.37, 0.4, 0.6, 0.46, 0.36, 0.36][pose];
-    cat.scale.set([0.65, 0.71, 0.51, 0.67, 0.75, 0.72][pose], h + 0.007 * Math.sin(t * 4), 1);
+    const h = [0.33, 0.36, 0.51, 0.42, 0.36, 0.36][pose];
+    cat.scale.set([0.59, 0.64, 0.45, 0.61, 0.75, 0.72][pose], h + 0.007 * Math.sin(t * 4), 1);
     cat.position.set(
-      -0.03 + 0.99 * run ** 1.4,
-      0.71 + h / 2 + 0.08 * Math.abs(Math.sin(run * 14)),
-      -26.16,
+      (pose === 0 ? -0.29 : -0.238) + 0.98 * run ** 1.4,
+      1.23 + h / 2 + 0.08 * Math.abs(Math.sin(run * 14)),
+      -26.55,
     );
+    if (t >= opening) {
+      // After darting out of sight the tabby settles on the chair.
+      cat.visible = true;
+      cat.geometry = poses[0];
+      cat.scale.set(0.67, 0.38 + 0.009 * Math.sin(t * 3), 1);
+      cat.position.set(-0.32, 0.61, -28.1);
+    }
     motes.forEach((m, i) => {
       m.position.y = hill(i * 0.27) + 0.7 + random(i + 14) * 2 + 0.24 * Math.sin(t + i);
       m.scale.setScalar(0.016 * (1 + Math.sin(t * 2 + i)));

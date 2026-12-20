@@ -29,6 +29,7 @@ libre y las colisiones siguen pendientes.
 ### 2. Entorno visual — pendiente de la referencia
 
 - [x] Añadir un pulso tenue a las luces rojas de navegación ya dibujadas en la portada de escritorio.
+- [x] Alinear los siete halos de la torre en la portada de escritorio y el panorama.
 - [ ] Reproducir la composición de la referencia en el exterior principal.
 - [x] Comparar la baliza superior a escala 1× y 3× en el [ensayo local](baliza.html).
 - [ ] Mantener la torre de telecomunicaciones con su celosía, antenas y luces rojas.

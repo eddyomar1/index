@@ -10,6 +10,7 @@ import PortfolioLab from '@/components/PortfolioLab';
 import FeaturedProjects from '@/components/FeaturedProjects';
 import { featuredProjects } from '@/lib/projectCases';
 import { portfolioGithub, portfolioEmail, portfolioUrl } from '@/lib/portfolio';
+import TowerLights from '@/components/TowerLights';
 import Header from '@/components/Header';
 import IndustrialProjects from '@/components/IndustrialProjects';
 import ProjectsList from '@/components/ProjectsList';
@@ -141,11 +142,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
             fetchPriority="high"
           />
           <div className="tower-lights" aria-hidden="true">
-            <span className="tower-light tower-light--top" />
-            <span className="tower-light tower-light--middle-left" />
-            <span className="tower-light tower-light--middle-right" />
-            <span className="tower-light tower-light--lower-left" />
-            <span className="tower-light tower-light--lower-right" />
+            <TowerLights />
           </div>
           <div className="frame intro">
             <p className="prompt">

@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-20 — siete balizas del panorama
+
+- Medí los centros luminosos de horizonte.webp y compartí las siete posiciones entre la portada y el panorama. Los halos cambian de opacidad por nivel sin cubrir las luces pintadas.
+- Comprobé el panorama en 1280 × 720 y 390 × 844. Las siete posiciones coinciden al redondear a píxeles de la ilustración. La pausa detuvo los siete pulsos. Escape y el salto al panorama funcionaron sin errores ni avisos en la consola.
+- Pasaron npm test, ESLint y la compilación para /index. La referencia oficial sigue ausente. Queda pendiente reconstruir la celosía para apagar por completo las luces de los dos niveles inferiores.
+
 ## 2026-12-18 — base de evolución y validación previa a PR
 
 - Verificado que origin es https://github.com/eddyomar1/index.git.

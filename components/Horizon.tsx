@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/basePath';
 
+import TowerLights from '@/components/TowerLights';
 import Trail from './Trail';
 
 const stars = [
@@ -142,9 +143,7 @@ export default function Horizon() {
               <span className="meteor second" />
               <Lake paused={paused || tour} />
               <div className="tower-lights">
-                {['top', 'middle-left', 'middle-right', 'lower-left', 'lower-right'].map((id) => (
-                  <span key={id} className={'tower-light tower-light--' + id} />
-                ))}
+                <TowerLights />
               </div>
             </div>
           </div>

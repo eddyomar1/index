@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/basePath';
 
+import Trail from './Trail';
+
 const stars = [
   [12, 14],
   [25, 9],
@@ -68,6 +70,7 @@ function Lake({ paused }: { paused: boolean }) {
 
 export default function Horizon() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [tour, setTour] = useState(false);
   const [active, setActive] = useState(false);
   const [paused, setPaused] = useState(false);
   const view = useRef<HTMLDivElement | null>(null);
@@ -84,6 +87,8 @@ export default function Horizon() {
         aria-haspopup="dialog"
         onClick={() => {
           setActive(true);
+          setPaused(false);
+          setTour(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
           dialog.current?.showModal();
         }}
       >
@@ -106,7 +111,7 @@ export default function Horizon() {
         aria-label="Atardecer animado junto al lago"
         onClose={() => setActive(false)}
         onKeyDown={(event) => {
-          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          if (tour || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
           const node = view.current;
           if (!node || node.scrollWidth <= node.clientWidth) return;
@@ -135,7 +140,7 @@ export default function Horizon() {
               ))}
               <span className="meteor" />
               <span className="meteor second" />
-              <Lake paused={paused} />
+              <Lake paused={paused || tour} />
               <div className="tower-lights">
                 {['top', 'middle-left', 'middle-right', 'lower-left', 'lower-right'].map((id) => (
                   <span key={id} className={'tower-light tower-light--' + id} />
@@ -144,6 +149,26 @@ export default function Horizon() {
             </div>
           </div>
         )}
+        {active &&
+          (tour ? (
+            <Trail
+              paused={paused}
+              onBack={() => {
+                setTour(false);
+                setPaused(false);
+              }}
+            />
+          ) : (
+            <button
+              className="trail-action"
+              onClick={() => {
+                setPaused(false);
+                setTour(true);
+              }}
+            >
+              Recorrer el sendero
+            </button>
+          ))}
         <button
           type="button"
           className="leave-horizon"
@@ -154,7 +179,7 @@ export default function Horizon() {
         </button>
         <button
           type="button"
-          className="motion-control"
+          className={tour ? 'motion-control touring' : 'motion-control'}
           aria-label={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
           title={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
           onClick={() => setPaused((current) => !current)}

@@ -24,7 +24,9 @@
 
 ## Pruebas
 
-- Node.js ejecuta pruebas unitarias con su runner integrado; no se añadió una dependencia de test.
+- Node.js ejecuta las pruebas con su módulo integrado. Las pruebas de texturas usan Sharp como dependencia de desarrollo. No se incluye en el navegador.
+- El motor y las pruebas leen las rutas y las seis poses del gato de `data/world-atlas.json`. Cada región indica la esquina superior izquierda, el ancho y el alto en píxeles. Al sustituir imágenes, revisar las dimensiones y los recortes antes de actualizar el archivo.
+- `npm test` decodifica los seis WebP, verifica sus dimensiones y comprueba la transparencia del bosque, la fachada y el gato. Cada pose debe contener píxeles visibles y transparentes según el umbral del material. Al terminar `npm run build`, el paso postbuild compara cada textura de `out` con su original en `public` byte por byte.
 - lib/projectSearch.mjs contiene la lógica pura de búsqueda y filtrado; tests/projectSearch.test.mjs cubre acentos, palabras combinadas y tipos.
 
 ## Validación y publicación

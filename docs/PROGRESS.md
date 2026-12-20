@@ -127,3 +127,10 @@
 - Añadí acceso estático al taller desde el lago y el sendero, repetición desde el taller y pausa de los efectos del panorama mientras está cubierto.
 - Probé la exportación local para /index en 1024 × 640 y 390 × 844. Verifiqué el acceso directo, llegada automática, repetición con teclado, pausa al volver al lago y retorno del foco con Escape. La consola no mostró errores ni avisos.
 - Pasaron npm test, ESLint, la compilación con TypeScript y el control de seguridad. Falta vincular los objetos del taller con contenido profesional y habilitar el movimiento libre.
+
+## 2026-12-20 — validación de las texturas del mundo
+
+- Actualicé la rama sobre master 6059c9e tras la integración del PR #32. El motor y las pruebas comparten las rutas de las seis texturas y los recortes del gato. La referencia oficial sigue pendiente.
+- Las pruebas verifican formato, dimensiones, transparencia y las seis poses. La exportación compara las texturas con sus originales. En dos ensayos temporales rechazó un archivo ausente y otro modificado.
+- Pasaron npm test, ESLint y la compilación para /index. Comprobé el bosque en 1024 × 640 y el taller en 390 × 844, el regreso al lago y Escape. La consola quedó sin errores ni avisos.
+- Queda pendiente extender la comprobación de recortes a la cabaña y la vegetación.

@@ -164,7 +164,13 @@ export default function Horizon() {
           <Trail paused={paused} workshop={workshop} onFinish={finish} />
         )}
         <div className="trail-actions">
-          <button type="button" onClick={() => setScene(workshop ? 'lake' : 'workshop')}>
+          <button
+            type="button"
+            onClick={() => {
+              setPaused(false);
+              setScene(workshop ? 'lake' : 'workshop');
+            }}
+          >
             {workshop ? 'Volver al lago' : 'Ver taller'}
           </button>
           <button
@@ -185,19 +191,17 @@ export default function Horizon() {
         >
           ×
         </button>
-        {!workshop && (
-          <button
-            type="button"
-            className={tour ? 'motion-control touring' : 'motion-control'}
-            aria-label={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
-            title={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
-            onClick={() => setPaused((current) => !current)}
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-              <path d={paused ? 'M4 2L16 9L4 16Z' : 'M4 3h3v12H4zM11 3h3v12h-3z'} />
-            </svg>
-          </button>
-        )}
+        <button
+          type="button"
+          className={tour ? 'motion-control touring' : 'motion-control'}
+          aria-label={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+          title={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+          onClick={() => setPaused((current) => !current)}
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path d={paused ? 'M4 2L16 9L4 16Z' : 'M4 3h3v12H4zM11 3h3v12h-3z'} />
+          </svg>
+        </button>
       </dialog>
     </>
   );

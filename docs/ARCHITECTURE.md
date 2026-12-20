@@ -70,4 +70,8 @@ El sonido ambiental es independiente.
 
 Al abrir «Vivir la experiencia», `components/Trail.tsx` superpone al panorama un canvas que usa un reloj local. La pausa, el cambio de pestaña y el cambio de tamaño conservan el tiempo. Al cerrar el diálogo se desmonta el paseo. «Saltar al panorama» recupera las flechas y el desplazamiento del lago. Con movimiento reducido se abre directamente el panorama y «Recorrer el sendero» permite iniciar el paseo de forma explícita.
 
-`lib/trail.ts` proyecta el sendero, las luces y los pinos según la posición de la cámara. `lib/cabin.ts` dibuja la fachada, el interior, el gato y la hoja de la puerta. El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. El interior permanece visible hasta volver al lago o cerrar.
+El diálogo importa `lib/world.ts` bajo demanda. Three.js proyecta una escena 2.5D con terreno curvo, vegetación instanciada, cables, luces y una puerta con bisagra. La fachada y el taller son planos ilustrados a diferentes profundidades. El gato usa seis poses. La cámara sigue una trayectoria fija. Si falla WebGL o la carga de recursos, `lib/trail.ts` y `lib/cabin.ts` mantienen el recorrido en Canvas 2D.
+
+Las cinco texturas de `public/world/` son ilustraciones originales generadas con la imagen de portada como referencia. Las coordenadas de los atlas se expresan en píxeles. Al sustituir una textura hay que revisar las regiones de `tile` en `lib/world.ts`. Se reutiliza `public/img/horizonte.webp` para las montañas y el cielo.
+
+El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. El interior permanece visible hasta volver al lago o cerrar.

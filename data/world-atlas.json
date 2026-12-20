@@ -1,0 +1,18 @@
+{
+  "textures": {
+    "forest": { "path": "/world/forest.webp", "width": 1254, "height": 1254 },
+    "materials": { "path": "/world/materials.webp", "width": 1254, "height": 1254 },
+    "cabin": { "path": "/world/cabin.webp", "width": 1774, "height": 887 },
+    "studio": { "path": "/world/studio.webp", "width": 1254, "height": 1254 },
+    "tabby": { "path": "/world/tabby.webp", "width": 1024, "height": 1536 },
+    "sky": { "path": "/img/horizonte.webp", "width": 1983, "height": 793 }
+  },
+  "catPoses": [
+    [66, 157, 411, 236],
+    [535, 128, 470, 265],
+    [88, 540, 348, 407],
+    [532, 602, 469, 321],
+    [12, 1150, 495, 245],
+    [526, 1150, 475, 245]
+  ]
+}

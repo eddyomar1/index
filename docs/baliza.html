@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baliza superior · Estudio de iluminación</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #070b20;
+        color: #f8f5ff;
+        font: 1rem/1.55 system-ui;
+      }
+      main {
+        width: min(1024px, 92%);
+        margin: 5vh auto;
+        display: grid;
+        grid-template-columns: 1fr 240px 288px;
+        gap: 32px;
+        align-items: center;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.05;
+        letter-spacing: -0.05em;
+        margin: 0.4em 0;
+      }
+      p {
+        color: #c5c9de;
+      }
+      small {
+        color: #bca9ff;
+        letter-spacing: 0.12em;
+        font: bold 0.8rem monospace;
+      }
+      figure {
+        margin: 0;
+        align-self: start;
+        justify-self: center;
+      }
+      figcaption {
+        color: #c5c9de;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+      svg {
+        display: block;
+        max-width: 100%;
+        border-radius: 16px;
+        background: #080e36;
+        image-rendering: pixelated;
+      }
+      input {
+        position: absolute;
+        opacity: 0;
+      }
+      label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #c2afff;
+        color: #0a0f25;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 10px;
+        min-height: 48px;
+        padding: 0 20px;
+      }
+      input:focus-visible + label {
+        outline: 3px solid white;
+        outline-offset: 4px;
+      }
+      input:not(:checked) + label .on,
+      input:checked + label .off {
+        display: none;
+      }
+      main:has(input:checked) {
+        --capa: none;
+      }
+      #apagada {
+        display: var(--capa, inline);
+      }
+      @media (max-width: 960px) {
+        main {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+          max-width: 600px;
+          margin: 24px auto;
+        }
+        section {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 640px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        figure:last-child {
+          grid-row: 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <small>TORRE / 01</small>
+        <h1>Baliza superior</h1>
+        <p>
+          Compara el brillo original con una propuesta para la lámpara apagada. Ambas vistas cambian
+          a la vez.
+        </p>
+        <input
+          id="luz"
+          type="checkbox"
+          role="switch"
+          aria-label="Luz de la baliza superior"
+          checked
+        />
+        <label for="luz"
+          ><span class="on">Apagar baliza</span><span class="off">Encender baliza</span></label
+        >
+        <p>
+          Al apagar la luz, revisa la unión con el mástil y el borde del halo. El cielo y el soporte
+          son provisionales. Al encenderla vuelve la imagen original.
+        </p>
+        <small>1983 × 793 PX · X 1853 / Y 42</small>
+      </section>
+      <figure>
+        <figcaption>Torre completa · 1×</figcaption>
+        <svg
+          width="240"
+          height="420"
+          viewBox="1733 0 240 420"
+          role="img"
+          aria-label="Torre con sus siete balizas y el tejado de la cabaña"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="cielo">
+              <stop offset=".68" stop-color="#090d35" />
+              <stop offset="1" stop-color="#090d35" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g id="torre">
+            <image href="../public/img/horizonte.webp" width="1983" height="793" />
+            <g id="apagada">
+              <ellipse cx="1853" cy="42" rx="35" ry="34" fill="url(#cielo)" />
+              <g shape-rendering="crispEdges">
+                <path fill="#090720" d="M1850 39h7v7h-1v23h-6z" />
+                <path fill="#49243d" d="M1851 39h5v5h-5z" />
+                <path fill="#8d5567" d="M1851 39h3v1h-3zM1851 40h1v2h-1z" />
+                <path fill="#211432" d="M1849 44h9v2h-9zM1851 46h3v22h-3z" />
+                <path
+                  fill="#665077"
+                  d="M1850 44h4v1h-4zM1851 47h1v6h-1zM1851 56h1v6h-1zM1852 63h1v6h-1z"
+                />
+                <path fill="#100b26" d="M1850 53h6v2h-6z" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </figure>
+      <figure>
+        <figcaption>Baliza y mástil · 3×</figcaption>
+        <svg
+          width="288"
+          height="288"
+          viewBox="1805 0 96 96"
+          role="img"
+          aria-label="Ampliación de la baliza superior"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <use href="#torre" />
+        </svg>
+      </figure>
+    </main>
+  </body>
+</html>

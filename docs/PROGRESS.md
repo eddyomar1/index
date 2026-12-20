@@ -108,3 +108,9 @@
 - En 1280 × 720, dos capturas en pausa coincidieron y las 22 animaciones CSS se reanudaron. En 390 × 844, cuatro pulsaciones desplazaron la vista de 1003 a 743 px. Pausar y reanudar conservó esa posición.
 - Escape y el botón de salida devolvieron el foco a «Vivir la experiencia». No hubo errores ni avisos en la consola.
 - Pasaron las cuatro pruebas del catálogo, ESLint, TypeScript, el control de seguridad y la exportación para /index. La auditoría de npm informó de cero vulnerabilidades.
+
+## 2026-12-19 — baliza superior en dos escalas
+
+- En el borrador #27, la torre completa y el detalle 3× comparten el mismo grupo SVG. Ajusté la máscara del halo y la continuidad del mástil apagado. La imagen original y la portada siguen intactas.
+- Comprobé clic y teclado en 1280 × 720 y 390 × 844 sin avisos ni errores de consola. Pasaron npm test, ESLint, el control de seguridad y la exportación para /index.
+- Sigue pendiente la referencia oficial. Antes de extender el ensayo a las otras seis luces, revisar cómo reconstruir los tramos de celosía bajo sus halos.

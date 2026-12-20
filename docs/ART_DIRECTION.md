@@ -44,7 +44,7 @@ solo contiene los píxeles visibles.
   Separar el reflejo del sol y las pequeñas ondulaciones. Al pausar, ambas
   capas deben conservar su posición.
 
-El primer ensayo recomendado es una sola baliza con su halo. Al encenderla,
+El [ensayo local](baliza.html) muestra la baliza superior a escala 1× y 3×. Al encenderla,
 comparar el recorte recompuesto con el original a escala 1:1. Al apagarla,
 revisar la continuidad del metal del mástil y comprobar que ningún píxel fuera
 de la máscara cambió. Las zonas ocultas bajo el brillo requerirán interpretación

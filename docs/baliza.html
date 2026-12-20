@@ -15,11 +15,11 @@
         font: 1rem/1.55 system-ui;
       }
       main {
-        width: min(900px, 90%);
+        width: min(1024px, 92%);
         margin: 5vh auto;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: clamp(22px, 5vw, 64px);
+        grid-template-columns: 1fr 240px 288px;
+        gap: 32px;
         align-items: center;
       }
       h1 {
@@ -36,9 +36,19 @@
         letter-spacing: 0.12em;
         font: bold 0.8rem monospace;
       }
+      figure {
+        margin: 0;
+        align-self: start;
+        justify-self: center;
+      }
+      figcaption {
+        color: #c5c9de;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
       svg {
         display: block;
-        width: 100%;
+        max-width: 100%;
         border-radius: 16px;
         background: #080e36;
         image-rendering: pixelated;
@@ -64,18 +74,32 @@
         outline-offset: 4px;
       }
       input:not(:checked) + label .on,
-      input:checked + label .off,
-      main:has(input:checked) #apagada {
+      input:checked + label .off {
         display: none;
       }
-      @media (max-width: 680px) {
+      main:has(input:checked) {
+        --capa: none;
+      }
+      #apagada {
+        display: var(--capa, inline);
+      }
+      @media (max-width: 960px) {
         main {
-          grid-template-columns: 1fr;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+          max-width: 600px;
           margin: 24px auto;
         }
-        svg {
-          max-width: 340px;
-          justify-self: center;
+        section {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 640px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        figure:last-child {
+          grid-row: 2;
         }
       }
     </style>
@@ -86,8 +110,8 @@
         <small>TORRE / 01</small>
         <h1>Baliza superior</h1>
         <p>
-          Compara el brillo original con una propuesta para la lámpara apagada. Fíjate en el borde
-          del halo y en la unión con el mástil.
+          Compara el brillo original con una propuesta para la lámpara apagada. Ambas vistas cambian
+          a la vez.
         </p>
         <input
           id="luz"
@@ -100,36 +124,59 @@
           ><span class="on">Apagar baliza</span><span class="off">Encender baliza</span></label
         >
         <p>
-          El estado encendido muestra el WebP original. Al apagar la luz, una capa provisional
-          reconstruye el cielo y el soporte bajo el destello.
+          Al apagar la luz, revisa la unión con el mástil y el borde del halo. El cielo y el soporte
+          son provisionales. Al encenderla vuelve la imagen original.
         </p>
         <small>1983 × 793 PX · X 1853 / Y 42</small>
       </section>
-      <svg
-        viewBox="1773 0 160 192"
-        role="img"
-        aria-label="Detalle de la parte superior de la torre"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <radialGradient id="cielo">
-            <stop offset=".48" stop-color="#090d35" />
-            <stop offset="1" stop-color="#090d35" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <image href="../public/img/horizonte.webp" width="1983" height="793" />
-        <g id="apagada">
-          <ellipse cx="1853" cy="42" rx="35" ry="34" fill="url(#cielo)" />
-          <g shape-rendering="crispEdges">
-            <path fill="#090720" d="M1850 39h7v7h-1v15h-6z" />
-            <path fill="#49243d" d="M1851 39h5v5h-5z" />
-            <path fill="#8d5567" d="M1851 39h3v1h-3zM1851 40h1v2h-1z" />
-            <path fill="#211432" d="M1849 44h9v2h-9zM1851 46h3v15h-3z" />
-            <path fill="#665077" d="M1850 44h4v1h-4zM1851 47h1v6h-1zM1851 56h1v5h-1z" />
-            <path fill="#100b26" d="M1850 53h6v2h-6z" />
+      <figure>
+        <figcaption>Torre completa · 1×</figcaption>
+        <svg
+          width="240"
+          height="420"
+          viewBox="1733 0 240 420"
+          role="img"
+          aria-label="Torre con sus siete balizas y el tejado de la cabaña"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="cielo">
+              <stop offset=".68" stop-color="#090d35" />
+              <stop offset="1" stop-color="#090d35" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g id="torre">
+            <image href="../public/img/horizonte.webp" width="1983" height="793" />
+            <g id="apagada">
+              <ellipse cx="1853" cy="42" rx="35" ry="34" fill="url(#cielo)" />
+              <g shape-rendering="crispEdges">
+                <path fill="#090720" d="M1850 39h7v7h-1v23h-6z" />
+                <path fill="#49243d" d="M1851 39h5v5h-5z" />
+                <path fill="#8d5567" d="M1851 39h3v1h-3zM1851 40h1v2h-1z" />
+                <path fill="#211432" d="M1849 44h9v2h-9zM1851 46h3v22h-3z" />
+                <path
+                  fill="#665077"
+                  d="M1850 44h4v1h-4zM1851 47h1v6h-1zM1851 56h1v6h-1zM1852 63h1v6h-1z"
+                />
+                <path fill="#100b26" d="M1850 53h6v2h-6z" />
+              </g>
+            </g>
           </g>
-        </g>
-      </svg>
+        </svg>
+      </figure>
+      <figure>
+        <figcaption>Baliza y mástil · 3×</figcaption>
+        <svg
+          width="288"
+          height="288"
+          viewBox="1805 0 96 96"
+          role="img"
+          aria-label="Ampliación de la baliza superior"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <use href="#torre" />
+        </svg>
+      </figure>
     </main>
   </body>
 </html>

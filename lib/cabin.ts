@@ -12,12 +12,10 @@ type Ink = CanvasRenderingContext2D;
 
 // Doorway coordinates are in centimetres, with the floor at y=0.
 function cat(c: Ink, t: number) {
-  if (t >= gone) return;
-  const wake = ease((t - arrival - 0.6) / 0.6),
-    run = Math.max(0, t - (gone - 1)) ** 1.4;
-  const stride = Math.sin(t * 26);
+  if (t < arrival || t >= gone) return;
   c.save();
-  c.translate(-2 + run * 94, -77 - Math.abs(stride) * 5 * run);
+  const lift = ease(Math.min(t - arrival, gone - t) / 0.65);
+  c.translate(-37, -12 - 148 * lift);
   const fur = '#dd6127',
     shade = '#923121',
     cream = '#ffe8b0';
@@ -32,13 +30,13 @@ function cat(c: Ink, t: number) {
   c.lineCap = 'round';
   c.beginPath();
   c.moveTo(-14, -10);
-  c.bezierCurveTo(-34, -16, -32, 5 - 40 * wake, 1 - run * 42, -3 - 45 * wake);
+  c.bezierCurveTo(-34, -16, -32, -35, 1, -48);
   c.stroke();
   c.strokeStyle = cream;
   c.lineWidth = 4;
   c.stroke();
   for (const side of [-1, 1]) {
-    const foot = side * (12 + 11 * stride * Math.min(1, run * 6));
+    const foot = side * 12;
     c.strokeStyle = shade;
     c.lineWidth = 5;
     c.beginPath();
@@ -47,10 +45,9 @@ function cat(c: Ink, t: number) {
     c.stroke();
     oval(foot, 0, 5, 2.5, cream);
   }
-  oval(-4, -9, 19 + run * 4, 10 + Math.sin(t * 4) * 0.65, fur);
+  oval(-4, -9, 19, 10 + Math.sin(t * 4) * 0.65, fur);
   for (let i = 0; i < 3; i++) oval(-16 + i * 6, -15, 1.6, 4, shade);
-  c.translate(9 + run * 12, -10 - wake * 12);
-  c.rotate((1 - wake) * 0.25);
+  c.translate(9, -22);
   for (const s of [-1, 1]) {
     c.fillStyle = fur;
     c.beginPath();
@@ -63,8 +60,8 @@ function cat(c: Ink, t: number) {
   oval(0, 0, 13, 10, fur);
   oval(0, 5, 8, 5, cream);
   for (const s of [-1, 1]) {
-    oval(s * 5, 0, 2.8, 0.65 + 2.8 * wake, '#28182e');
-    if (wake > 0.7) oval(s * 5 + 1, -1, 0.85, 0.9, 'white');
+    oval(s * 5, 0, 2.8, 3.45, '#28182e');
+    oval(s * 5 + 1, -1, 0.85, 0.9, 'white');
   }
   oval(0, 3, 1.6, 1, '#602235');
   c.restore();

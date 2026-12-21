@@ -443,7 +443,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     lamp(shelf, 2.15, 26.44, 1.4);
   }
   // The interior sill swings clear of the camera with the door.
-  box(timber, 0.65, 1.18, 0.32, 1.26, 0.095, 0.55, hinge);
+  box(timber, 0.65, 0.93, 0.32, 1.26, 0.095, 0.55, hinge);
   // A roller shade hides the distant window while the exterior sun is in view.
   const shade = box(timber, 0, 2.3, 28.27, 2.62, 1.6, 0.02);
   const surface = workshopSurface(studio.image);
@@ -456,6 +456,51 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   lamp(-0.99, 1.73, 28.2, 0.68);
   lamp(0, 3.0, 28.21, 0.82);
   box(timber, 0, -0.075, 26.3, 12, 0.14, 2);
+  // Trace the backrest in workshop coordinates. Sample the same live texture
+  // so the wood occludes the cat while gaps between the spindles stay open.
+  const back = new T.Shape();
+  const points = [
+    [190, 400],
+    [194, 389],
+    [201, 387],
+    [291, 387],
+    [299, 393],
+    [298, 414],
+    [293, 419],
+    [280, 421],
+    [275, 480],
+    [266, 480],
+    [270, 422],
+    [260, 423],
+    [258, 474],
+    [255, 474],
+    [257, 423],
+    [244, 423],
+    [244, 473],
+    [241, 473],
+    [241, 423],
+    [227, 422],
+    [231, 473],
+    [228, 473],
+    [224, 422],
+    [207, 420],
+    [219, 469],
+    [211, 469],
+    [199, 418],
+    [193, 415],
+  ];
+  for (const [i, [x, y]] of points.entries()) {
+    const u = x / 630 - 0.5,
+      v = 0.5 - y / 630;
+    if (i === 0) back.moveTo(u, v);
+    else back.lineTo(u, v);
+  }
+  const rail = keep(new T.ShapeGeometry(back));
+  const uv = rail.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + 0.5, uv.getY(i) + 0.5);
+  const backrest = put(rail, paint(interior), 0, 1.35, 28.294, 4.65, 4.65);
+  // Warm privacy blind between the door and the bench.
+  const blind = box(paint(null, 0x753d50), 0, 1.7, 26.75, 1.28, 1.64, 0.02);
   const poses = (atlas.catPoses as Region[]).map((region) => tile(tabby, region));
   const cat = put(poses[0], paint(tabby), 0, 0.93, 26.16, 0.67, 0.39);
   // Articulate the alert pose around the neck while keeping paws fixed.
@@ -467,6 +512,10 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     const chairTime = t - greeting;
     const windowVisit = windowTime >= 0 && windowTime < 3;
     const chairVisit = chairTime >= -0.75 && chairTime < duration + 1.8;
+    const reveal = ease((t - 19) / 1.6);
+    blind.visible = reveal < 1;
+    blind.position.y = 1.7 + 1.65 * reveal;
+    backrest.visible = chairVisit && chairTime < duration + 0.55;
     mouth.visible = false;
     cat.visible = windowVisit || chairVisit;
     if (!cat.visible) return;
@@ -491,24 +540,32 @@ export async function createWorld(canvas: HTMLCanvasElement) {
       }
       head.needsUpdate = true;
     }
-    const pose = watching ? 2 : run > 0 ? 4 + (Math.floor(run * 11) % 2) : 3;
+    const jumping = !windowVisit && !watching && !run;
+    const pose = jumping ? 4 : run > 0 ? 4 + (Math.floor(run * 11) % 2) : 2;
     cat.geometry = poses[pose];
-    const h = watching ? (windowVisit ? 0.5 : 0.71) : 0.41;
-    const w = watching ? h * 0.855 : run > 0 ? 0.81 : 0.64;
-    const lift = up < 1 ? 1 - (1 - up) ** 2 : 1 - Math.min(1, Math.max(0, down)) ** 2;
+    const h = pose === 2 ? (windowVisit ? 0.74 : 0.98) : 0.39;
+    const w = pose === 2 ? h * 0.855 : 0.79;
+    const ascent = Math.min(1, up);
+    const descent = Math.max(0, Math.min(1, down));
+    const lift = 1 - (1 - ascent) ** 2 - descent ** 2;
+    const travel = 1 - ascent + descent;
     const feet = windowVisit
-      ? 0.04 + 1.19 * lift
-      : 0.09 + 0.3 * lift + 0.145 * Math.sin(lift * Math.PI) + 0.064 * Math.abs(Math.sin(run * 17));
-    const x = windowVisit ? -0.245 + 0.38 * (1 - lift) : -0.48 + 0.52 * (1 - lift) + run * 2.7;
-    cat.scale.set(w, h, 1);
-    cat.position.set(x, feet + h / 2, windowVisit ? -26.55 : -28.1);
+      ? 0.04 + 0.94 * lift
+      : -0.09 +
+        0.44 * lift +
+        0.12 * Math.sin(Math.PI * travel) +
+        0.048 * Math.abs(Math.sin(run * 17));
+    const x = windowVisit ? -0.31 : -0.54 + 1.03 * travel + run * 2.7;
+    cat.scale.set(jumping && up < 1 ? -w : w, h, 1);
+    cat.rotation.z = jumping ? -0.74 * Math.sin(Math.PI * travel) : 0;
+    cat.position.set(x, feet + h / 2, windowVisit ? -26.15 : -28.297);
     if (speaking) {
       mouth.visible = true;
       mouth.scale.set(0.021, 0.005 + 0.019 * Math.sin((Math.PI * chairTime) / duration), 1);
       mouth.position.set(
         x + w * (0.19 + 0.063 * cos - 0.148 * sin),
         feet + h * (0.5 + 0.063 * sin + 0.148 * cos),
-        -28.09,
+        -28.296,
       );
     }
   }

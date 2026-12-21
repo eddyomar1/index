@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
+    "postbuild": "node scripts/check-world-export.mjs",
     "projects:sync": "node scripts/sync-github-projects.mjs",
     "security:check": "bash scripts/security-check.sh",
     "lint": "eslint . --max-warnings=0",
@@ -36,6 +37,7 @@
     "eslint-config-prettier": "10.1.8",
     "postcss": "8.5.35",
     "prettier": "3.9.6",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   }

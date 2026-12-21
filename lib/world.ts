@@ -1,5 +1,6 @@
 import { workshopSurface } from './workshop';
 import * as T from 'three';
+import atlas from '../data/world-atlas.json';
 import { withBasePath } from './basePath';
 import { arrival, opening, ease } from './cabin';
 
@@ -12,22 +13,20 @@ type Surface = T.MeshBasicMaterial;
 export async function createWorld(canvas: HTMLCanvasElement) {
   const loader = new T.TextureLoader();
   const textures = await Promise.all(
-    ['forest', 'materials', 'cabin', 'studio', 'tabby', 'sky'].map(async (name) => {
-      const map = await loader.loadAsync(
-        withBasePath(name === 'sky' ? '/img/horizonte.webp' : '/world/' + name + '.webp'),
-      );
+    Object.entries(atlas.textures).map(async ([name, { path }]) => {
+      const map = await loader.loadAsync(withBasePath(path));
       map.colorSpace = T.SRGBColorSpace;
       map.magFilter = T.NearestFilter;
-      return map;
+      return [name, map] as const;
     }),
   );
-  const [forest, materials, house, studio, tabby, sky] = textures;
+  const { forest, materials, cabin: house, studio, tabby, sky } = Object.fromEntries(textures);
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: false });
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(60, 1, 0.03, 160);
   scene.background = new T.Color(0x160e34);
   scene.fog = new T.FogExp2(0x352255, 0.037);
-  const resources = new Set<{ dispose: () => void }>(textures);
+  const resources = new Set<{ dispose: () => void }>(textures.map(([, map]) => map));
   function keep<A extends { dispose: () => void }>(a: A) {
     resources.add(a);
     return a;
@@ -450,16 +449,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   lamp(-0.99, 1.73, 28.2, 0.68);
   lamp(0, 3.0, 28.21, 0.82);
   box(timber, 0, -0.075, 26.3, 12, 0.14, 2);
-  const poses = (
-    [
-      [66, 157, 411, 236],
-      [535, 128, 470, 265],
-      [88, 540, 348, 407],
-      [532, 602, 469, 321],
-      [12, 1150, 495, 245],
-      [526, 1150, 475, 245],
-    ] as Region[]
-  ).map((region) => tile(tabby, region));
+  const poses = (atlas.catPoses as Region[]).map((region) => tile(tabby, region));
   const cat = put(poses[0], paint(tabby), 0, 0.93, 26.16, 0.67, 0.39);
   const motes = Array.from({ length: 90 }, (_, i) =>
     put(square, light, curve(i * 0.27) + (random(i) - 0.5) * 6, 0, i * 0.27, 0.014, 0.014),

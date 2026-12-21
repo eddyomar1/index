@@ -961,6 +961,17 @@ html:has(.horizon[open]) {
 .motion-control.touring {
   display: grid;
 }
+.panorama-hint {
+  display: none;
+  pointer-events: none;
+  margin: 0;
+}
+@media (orientation: portrait) {
+  .panorama-hint {
+    display: block;
+  }
+}
+.panorama-hint,
 .meow-toggle {
   position: absolute;
   top: max(1rem, env(safe-area-inset-top));

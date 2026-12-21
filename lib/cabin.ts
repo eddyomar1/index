@@ -8,6 +8,15 @@ export function ease(value: number) {
   return t * t * (3 - 2 * t);
 }
 
+// Two-second cycle, shared by the WebGL and Canvas towers.
+// The illustrated panorama uses the same timing in tower-beacon-pulse.
+export function beaconLevel(time: number, tier: number, reduced: boolean) {
+  if (reduced) return 1;
+  const phase = (time + tier * 0.55) % 2;
+  const pulse = ease((phase - 1.2) / 0.1) * (1 - ease((phase - 1.7) / 0.3));
+  return tier === 0 ? pulse : 0.32 + 0.68 * pulse;
+}
+
 type Ink = CanvasRenderingContext2D;
 
 // Doorway coordinates are in centimetres, with the floor at y=0.
@@ -67,7 +76,7 @@ function cat(c: Ink, t: number) {
   c.restore();
 }
 
-export function cabin(c: Ink, t: number) {
+export function cabin(c: Ink, t: number, reduced = false) {
   const night = '#150f29',
     wood = '#512634',
     edge = '#b2583e',
@@ -100,8 +109,11 @@ export function cabin(c: Ink, t: number) {
     }
     if (i % 3 === 0) {
       box(315 - w, y, 20 + 2 * w, 7, night);
+      c.save();
+      c.globalAlpha *= beaconLevel(t, i / 3, reduced);
       box(319, y - 12, 12, 12, '#ff5357');
       glow(325, y - 6, 42);
+      c.restore();
     }
   }
   // Gable, weatherboards and porch.

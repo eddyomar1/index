@@ -14,6 +14,10 @@ export function workshopSurface(image: HTMLImageElement) {
     phase: number,
     square = false,
   ) {
+    c.save();
+    c.beginPath();
+    c.rect(x, y, w, h);
+    c.clip();
     c.fillStyle = '#08132c';
     c.fillRect(x, y, w, h);
     c.fillStyle = '#163348';
@@ -27,19 +31,25 @@ export function workshopSurface(image: HTMLImageElement) {
       c.lineTo(x + i, y + h * (0.5 + 0.31 * (square ? Math.sign(signal) : signal)));
     }
     c.stroke();
+    c.restore();
   }
   function plume(x: number, y: number, h: number, time: number, color: string) {
     c.save();
     c.globalCompositeOperation = 'screen';
-    c.strokeStyle = color;
+    const fade = c.createLinearGradient(x, y, x, y - h);
+    fade.addColorStop(0, color);
+    fade.addColorStop(1, color + '00');
+    c.strokeStyle = fade;
     for (let i = 0; i < 3; i++) {
       c.beginPath();
+      c.globalAlpha = 0.43 - i * 0.09;
+      c.lineWidth = 1.4 + i * 0.85;
       for (let j = 0; j <= h; j++) {
         const v = j / h;
-        c.globalAlpha = 0.13;
-        c.lineWidth = 1 + i;
         c.lineTo(
-          x + v * (Math.sin(v * 8 - time * 2 + i * 0.65) * 6 + Math.sin(v * 15 - time * 3) * 3),
+          x +
+            Math.sqrt(v) *
+              (4 * Math.sin(v * 10 - time * 2 + i * 0.45) + 1.4 * Math.sin(v * 16 - time * 3)),
           y - j,
         );
       }
@@ -62,8 +72,8 @@ export function workshopSurface(image: HTMLImageElement) {
       const color = positive ? '#ed3545' : '#201d33';
       const lead = new Path2D(
         positive
-          ? 'M408 329 C438 332 408 357 451 349 Q470 350 456 359'
-          : 'M408 336 C443 344 362 347 395 365',
+          ? 'M383 358 C395 358 395 368 415 367 S444 350 456 359'
+          : 'M376 359 C392 359 377 369 395 365',
       );
       line(lead, 4.6, '#100b23');
       line(lead, 2.9, color);
@@ -84,22 +94,67 @@ export function workshopSurface(image: HTMLImageElement) {
       c.font = 'bold 9px monospace';
       c.fillText(positive ? '+' : '−', x - 2, y + 8);
     }
-    // Ceramic collar, steel barrel and tinned tip extend past the spring stand.
-    const shaft = new Path2D('M550 361 L529 381');
-    line(shaft, 6, '#251733');
-    line(shaft, 4, '#9689a3');
-    line(shaft, 1.5, '#ffe0a2');
-    line(new Path2D('M548 363 L545 366'), 7, '#4e3252');
-    line(new Path2D('M529 381 L519 387'), 3, '#241728');
-    line(new Path2D('M529 381 L519 387'), 1.5, '#ffe1ab');
+    // Work along the axis of the illustrated handle. The spring sits in
+    // front of the grip and the steel shaft emerges from its lower end.
+    c.translate(577.6, 337.4);
+    c.rotate(Math.PI * 0.75);
+    function band(from: number, to: number, width: number, color: string) {
+      c.fillStyle = color;
+      c.fillRect(from, -width / 2, to - from, width);
+    }
+    band(1, 35, 10, '#160f25');
+    band(2, 35, 8, '#6b303d');
+    band(3, 34, 6, '#332037');
+    c.fillStyle = '#ff9756';
+    c.fillRect(3, 2, 32, 1);
+    band(34, 40, 8, '#201629');
+    band(35, 39, 6, '#c58b76');
+    band(39, 62, 5, '#19132a');
+    band(40, 61, 3.4, '#72637f');
+    c.fillStyle = '#ffe1bc';
+    c.fillRect(40, 0.4, 21, 1);
+    band(43, 45, 5, '#483851');
+    c.fillStyle = '#22152a';
+    c.fill(new Path2D('M61 -2.5L73 0L61 2.5Z'));
+    c.fillStyle = '#ffcb92';
+    c.fill(new Path2D('M61 -1L73 0L61 1.5Z'));
+    for (let x = 16; x <= 36; x += 4) {
+      const loop = new Path2D();
+      loop.moveTo(x - 2, -6);
+      loop.bezierCurveTo(x - 4, -4, x + 3, 7, x + 2, 6);
+      line(loop, 3.3, '#211025');
+      line(loop, 1.9, '#b65843');
+      line(loop, 0.7, '#ffdf91');
+      if (x < 36) line(new Path2D('M' + (x + 2) + ' 6q2 -1 1 -2'), 1.5, '#9c4739');
+    }
     c.restore();
   }
+
+  // Rebuild the small area under the painted steam just once. The new
+  // vapour blends over the display without moving any of its pixels.
+  c.drawImage(image, 0, 0, 630, 630);
+  c.save();
+  c.beginPath();
+  c.rect(291, 308, 16, 41);
+  c.clip();
+  const screen = c.createLinearGradient(0, 308, 0, 339);
+  screen.addColorStop(0, '#000f3f');
+  screen.addColorStop(0.5, '#0b1542');
+  screen.addColorStop(1, '#201d46');
+  c.fillStyle = screen;
+  c.fillRect(291, 308, 16, 31);
+  c.drawImage(image, 277 * unit, 339 * unit, 13 * unit, 10 * unit, 291, 339, 16, 10);
+  c.restore();
+  tools();
+  const bench = document.createElement('canvas');
+  bench.width = bench.height = canvas.width;
+  bench.getContext('2d')!.drawImage(canvas, 0, 0);
   let previous = -1;
   function draw(t: number) {
     const tick = Math.floor(t * 18);
     if (tick === previous) return false;
     previous = tick;
-    c.drawImage(image, 0, 0, 630, 630);
+    c.drawImage(bench, 0, 0, 630, 630);
     // Keep the mullions fixed while only the lake's reflections move.
     for (let y = 240; y < 276; y++) {
       for (const [x, w] of [
@@ -112,15 +167,13 @@ export function workshopSurface(image: HTMLImageElement) {
     }
     wave(328, 287, 74, 30, '#57eded', t * 4);
     wave(328, 318, 74, 18, '#72ed80', t * 3, true);
-    wave(9, 254, 34, 27, '#78ff87', t * 5);
-    // The original cup already contains a painted curl. Advect it above the rim.
-    for (let y = 305; y < 350; y++) {
-      const dx = ((350 - y) / 8) * Math.sin(y * 0.21 + t * 2);
-      c.drawImage(image, 281 * unit, y * unit, 31 * unit, unit, 281 + dx, y, 31, 1.25);
-    }
-    plume(298, 350, 44, t, '#ffd2aa');
-    tools();
-    plume(519, 387, 62, t * 0.83, '#b9dcff');
+    // Map the shelf signal to the inset glass, including its slight slope.
+    c.save();
+    c.transform(1, 0.038, 0, 1, 17.8, 256.7);
+    wave(0, 0, 24.2, 22.5, '#78ff87', t * 5);
+    c.restore();
+    plume(298, 351, 43, t, '#ffd2aa');
+    plume(526, 389, 49, t * 0.83, '#b9dcff');
     return true;
   }
   return { canvas, draw };

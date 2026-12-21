@@ -99,7 +99,7 @@ export default function Horizon() {
     view.current = node;
     if (node)
       node.scrollLeft =
-        (node.scrollWidth - node.clientWidth) * (node.clientHeight > node.clientWidth ? 0.955 : 1);
+        (node.scrollWidth - node.clientWidth) * (node.clientHeight > node.clientWidth ? 0.97 : 1);
   }, []);
   useEffect(() => {
     const node = view.current;

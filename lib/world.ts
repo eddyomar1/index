@@ -1,4 +1,5 @@
 import { workshopSurface } from './workshop';
+import { greeting, duration } from './meow';
 import * as T from 'three';
 import { withBasePath } from './basePath';
 import { arrival, opening, ease } from './cabin';
@@ -37,7 +38,13 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   }
   // Atlas bounds in source pixels. Geometry carries UVs so repeated plants share textures.
   function tile(map: T.Texture, [x, y, w, h]: Region) {
-    const g = keep(map === forest ? new T.PlaneGeometry(1, 1, 10, 16) : new T.PlaneGeometry(1, 1));
+    const g = keep(
+      map === tabby && x === 88
+        ? new T.PlaneGeometry(1, 1, 24, 32)
+        : map === forest
+          ? new T.PlaneGeometry(1, 1, 10, 16)
+          : new T.PlaneGeometry(1, 1),
+    );
     if (map === forest) {
       const pos = g.attributes.position;
       for (let i = 0; i < pos.count; i++) {
@@ -461,6 +468,60 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     ] as Region[]
   ).map((region) => tile(tabby, region));
   const cat = put(poses[0], paint(tabby), 0, 0.93, 26.16, 0.67, 0.39);
+  // Articulate the alert pose around the neck while keeping paws fixed.
+  const head = poses[2].attributes.position;
+  const rest = head.clone();
+  const mouth = put(keep(new T.CircleGeometry(1, 14)), paint(null, 0x451427), 0, 0, 0, 1, 1);
+  function animateCat(t: number) {
+    const windowTime = t - arrival;
+    const chairTime = t - greeting;
+    const windowVisit = windowTime >= 0 && windowTime < 3;
+    const chairVisit = chairTime >= -0.75 && chairTime < duration + 1.8;
+    mouth.visible = false;
+    cat.visible = windowVisit || chairVisit;
+    if (!cat.visible) return;
+    const up = windowVisit ? windowTime / 0.68 : (chairTime + 0.75) / 0.75;
+    const down = windowVisit ? (windowTime - 2.32) / 0.68 : (chairTime - duration) / 0.55;
+    const run = Math.max(0, chairTime - duration - 0.55);
+    const watching = up >= 1 && down < 0;
+    const speaking = watching && chairVisit;
+    const tilt = speaking ? -0.32 * Math.sin((Math.PI * chairTime) / duration) : 0;
+    const cos = Math.cos(tilt),
+      sin = Math.sin(tilt);
+    if (watching) {
+      for (let i = 0; i < head.count; i++) {
+        const x = rest.getX(i),
+          y = rest.getY(i),
+          weight = ease((y + 0.055) / 0.19);
+        head.setXY(
+          i,
+          x + weight * ((x - 0.19) * (cos - 1) - y * sin),
+          y + weight * ((x - 0.19) * sin + y * (cos - 1)),
+        );
+      }
+      head.needsUpdate = true;
+    }
+    const pose = watching ? 2 : run > 0 ? 4 + (Math.floor(run * 11) % 2) : 3;
+    cat.geometry = poses[pose];
+    const h = watching ? (windowVisit ? 0.5 : 0.71) : 0.41;
+    const w = watching ? h * 0.855 : run > 0 ? 0.81 : 0.64;
+    const lift = up < 1 ? 1 - (1 - up) ** 2 : 1 - Math.min(1, Math.max(0, down)) ** 2;
+    const feet = windowVisit
+      ? 0.04 + 1.19 * lift
+      : 0.09 + 0.3 * lift + 0.145 * Math.sin(lift * Math.PI) + 0.064 * Math.abs(Math.sin(run * 17));
+    const x = windowVisit ? -0.245 + 0.38 * (1 - lift) : -0.48 + 0.52 * (1 - lift) + run * 2.7;
+    cat.scale.set(w, h, 1);
+    cat.position.set(x, feet + h / 2, windowVisit ? -26.55 : -28.1);
+    if (speaking) {
+      mouth.visible = true;
+      mouth.scale.set(0.021, 0.005 + 0.019 * Math.sin((Math.PI * chairTime) / duration), 1);
+      mouth.position.set(
+        x + w * (0.19 + 0.063 * cos - 0.148 * sin),
+        feet + h * (0.5 + 0.063 * sin + 0.148 * cos),
+        -28.09,
+      );
+    }
+  }
   const motes = Array.from({ length: 90 }, (_, i) =>
     put(square, light, curve(i * 0.27) + (random(i) - 0.5) * 6, 0, i * 0.27, 0.014, 0.014),
   );
@@ -514,34 +575,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     canvas.style.opacity = String(ease((t - 0.8) / 1.15));
     canvas.style.filter = 'brightness(' + (1 - 0.84 * Math.sin(Math.PI * ease((t - 1) / 7))) + ')';
     pivot.rotation.y = -2.15 * ease((t - opening) / 1.6);
-    const age = t - arrival,
-      run = Math.max(0, age - 2);
-    cat.visible = age < 3;
-    const pose =
-      age < 0.55
-        ? 0
-        : age < 0.93
-          ? 1
-          : age < 1.78
-            ? 2
-            : age < 2
-              ? 3
-              : 4 + (Math.floor(run * 9) % 2);
-    cat.geometry = poses[pose];
-    const h = [0.33, 0.36, 0.51, 0.42, 0.36, 0.36][pose];
-    cat.scale.set([0.59, 0.64, 0.45, 0.61, 0.75, 0.72][pose], h + 0.007 * Math.sin(t * 4), 1);
-    cat.position.set(
-      (pose === 0 ? -0.29 : -0.238) + 0.98 * run ** 1.4,
-      1.23 + h / 2 + 0.08 * Math.abs(Math.sin(run * 14)),
-      -26.55,
-    );
-    if (t >= opening) {
-      // After darting out of sight the tabby settles on the chair.
-      cat.visible = true;
-      cat.geometry = poses[0];
-      cat.scale.set(0.67, 0.38 + 0.009 * Math.sin(t * 3), 1);
-      cat.position.set(-0.32, 0.61, -28.1);
-    }
+    animateCat(t);
     motes.forEach((m, i) => {
       m.position.y = hill(i * 0.27) + 0.7 + random(i + 14) * 2 + 0.24 * Math.sin(t + i);
       m.scale.setScalar(0.016 * (1 + Math.sin(t * 2 + i)));

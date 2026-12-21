@@ -47,6 +47,53 @@ export function workshopSurface(image: HTMLImageElement) {
     }
     c.restore();
   }
+  // Bench coordinates match the 630-unit illustration. Leads disappear behind the display.
+  function tools() {
+    c.save();
+    c.lineCap = 'round';
+    function line(path: Path2D, width: number, color: string) {
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.stroke(path);
+    }
+    for (const positive of [false, true]) {
+      const x = positive ? 444 : 408;
+      const y = positive ? 370 : 374;
+      const color = positive ? '#ed3545' : '#201d33';
+      const lead = new Path2D(
+        positive
+          ? 'M408 329 C438 332 408 357 451 349 Q470 350 456 359'
+          : 'M408 336 C443 344 362 347 395 365',
+      );
+      line(lead, 4.6, '#100b23');
+      line(lead, 2.9, color);
+      line(lead, 0.7, positive ? '#ff9b74' : '#838199');
+      c.save();
+      c.translate(x, y);
+      c.rotate(positive ? 2.4 : 0.65);
+      const jaws = new Path2D('M-7 -2 L1 0 L-7 2');
+      line(jaws, 3, '#221631');
+      line(jaws, 1.6, '#ffd6a3');
+      line(new Path2D('M-17 0 H-6'), 7, '#100d21');
+      line(new Path2D('M-17 0 H-6'), 5.5, color);
+      line(new Path2D('M-15 -1 H-8'), 0.8, positive ? '#ff9586' : '#737289');
+      c.fillStyle = '#ffe5a9';
+      c.fillRect(-7, -1, 1.6, 1.6);
+      c.restore();
+      c.fillStyle = '#fff5c2';
+      c.font = 'bold 9px monospace';
+      c.fillText(positive ? '+' : '−', x - 2, y + 8);
+    }
+    // Ceramic collar, steel barrel and tinned tip extend past the spring stand.
+    const shaft = new Path2D('M550 361 L529 381');
+    line(shaft, 6, '#251733');
+    line(shaft, 4, '#9689a3');
+    line(shaft, 1.5, '#ffe0a2');
+    line(new Path2D('M548 363 L545 366'), 7, '#4e3252');
+    line(new Path2D('M529 381 L519 387'), 3, '#241728');
+    line(new Path2D('M529 381 L519 387'), 1.5, '#ffe1ab');
+    c.restore();
+  }
   let previous = -1;
   function draw(t: number) {
     const tick = Math.floor(t * 18);
@@ -72,7 +119,8 @@ export function workshopSurface(image: HTMLImageElement) {
       c.drawImage(image, 281 * unit, y * unit, 31 * unit, unit, 281 + dx, y, 31, 1.25);
     }
     plume(298, 350, 44, t, '#ffd2aa');
-    plume(539, 373, 62, t * 0.83, '#b9dcff');
+    tools();
+    plume(519, 387, 62, t * 0.83, '#b9dcff');
     return true;
   }
   return { canvas, draw };

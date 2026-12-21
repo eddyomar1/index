@@ -790,16 +790,27 @@ html:has(.horizon[open]) {
   }
 }
 .horizon-view {
+  display: flex;
+  align-items: center;
+  background: #050822;
   position: absolute;
   inset: 0;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
 }
 .panorama {
   position: relative;
-  height: 100%;
-  width: max(100%, 165dvh);
+  overflow: hidden;
+  width: max(100%, min(270vw, 250.063dvh));
+  aspect-ratio: 1983/793;
+  flex: none;
   background-size: 100% 100%;
+}
+@media (max-aspect-ratio: 3/4) {
+  .panorama {
+    mask-image: linear-gradient(transparent, black 5%, black 96%, transparent);
+  }
 }
 @media (max-width: 760px) {
   .intro .horizon-start {
@@ -829,35 +840,26 @@ html:has(.horizon[open]) {
 }
 .meteor {
   position: absolute;
-  left: 87%;
-  top: 3%;
-  width: 7%;
-  height: 2px;
-  transform-origin: left;
-  background: linear-gradient(90deg, #fff, #ffb29988, transparent);
-  animation: shoot 11s linear infinite;
-}
-.meteor.second {
-  left: 72%;
-  top: 10%;
-  animation-delay: 4s;
-  animation-duration: 13s;
   opacity: 0;
+  aspect-ratio: 180/16;
+  transform-origin: left center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 3px #ff7373);
+  animation: shoot 22s linear infinite;
 }
 @keyframes shoot {
-  0%,
-  12%,
-  100% {
+  0% {
     opacity: 0;
-    transform: translate(0, 0) rotate(-30deg);
+    transform: rotate(-25deg);
   }
-  14% {
+  1% {
     opacity: 1;
   }
-  21%,
-  99% {
+  5%,
+  100% {
     opacity: 0;
-    transform: translate(-220%, 12dvh) rotate(-30deg);
+    transform: rotate(-25deg) translateX(-165%);
   }
 }
 .lake {
@@ -941,4 +943,16 @@ html:has(.horizon[open]) {
 }
 .motion-control.touring {
   display: grid;
+}
+.meow-toggle {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #ffffff59;
+  border-radius: 2rem;
+  background: #050822bb;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
 }

@@ -95,8 +95,8 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   }
   const skyPaint = paint(sky);
   skyPaint.fog = false;
-  put(tile(sky, [538, 5, 826, 750]), skyPaint, -14, 27, 72, 173, 108);
-  put(tile(sky, [4, 5, 1020, 750]), skyPaint, 207.5, 27, 72, -270, 108);
+  put(tile(sky, atlas.regions.sky[0] as Region), skyPaint, -14, 27, 72, 173, 108);
+  put(tile(sky, atlas.regions.sky[1] as Region), skyPaint, 207.5, 27, 72, -270, 108);
   const floor = paint(null, 0x110d29);
   box(floor, 0, -1.25, 23, 160, 0.1, 60);
   // Continuous terrain strips share the same centreline as the camera.
@@ -129,8 +129,8 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     g.setIndex(indices);
     put(g, lane ? soil : trailPaint, 0, 0, 0, 1, 1);
   }
-  const trees = [tile(forest, [12, 4, 639, 1240]), tile(forest, [728, 9, 449, 476])];
-  const fern = tile(forest, [670, 920, 558, 300]);
+  const [pine, shrub, fern] = (atlas.regions.forest as Region[]).map((rect) => tile(forest, rect));
+  const trees = [pine, shrub];
   // Closed, faceted stones sample the opaque centre of the rock atlas.
   const rock = keep(new T.DodecahedronGeometry(0.55, 0));
   const stoneUV = rock.attributes.uv;
@@ -328,15 +328,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   // Preserve the illustrated silhouette while leaving the doorway physically open.
   const exterior = paint(house),
     unit = 2.32 / 338;
-  for (const region of [
-    [0, 0, 1774, 549],
-    [0, 549, 369, 338],
-    [680, 549, 114, 338],
-    [369, 738, 311, 149],
-    [982, 549, 113, 338],
-    [1406, 549, 368, 338],
-    [1095, 738, 311, 149],
-  ] as Region[]) {
+  for (const region of atlas.regions.cabin as Region[]) {
     const [x, y, w, h] = region;
     put(
       tile(house, region),
@@ -413,7 +405,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     for (const y of [1.43, 1.9]) box(timber, cx, y, 25.98, 2.15, 0.055, 0.09);
     const shelf = side * 3.14;
     put(
-      tile(studio, side === 1 ? [1034, 142, 211, 616] : [0, 126, 205, 618]),
+      tile(studio, atlas.regions.studio[side === 1 ? 1 : 0] as Region),
       paint(studio),
       shelf,
       1.62,

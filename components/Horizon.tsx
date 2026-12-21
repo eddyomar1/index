@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
 
 import TowerLights from '@/components/TowerLights';
@@ -58,7 +59,7 @@ function Lake({ paused }: { paused: boolean }) {
         frame = requestAnimationFrame(draw);
     }
     source.onload = sync;
-    source.src = withBasePath('/world/lake.webp');
+    source.src = withBasePath(panorama.lake.path);
     still.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
@@ -184,7 +185,7 @@ export default function Horizon() {
           <div className="horizon-view" ref={mountView} data-paused={paused || scene !== 'lake'}>
             <div
               className="panorama"
-              style={{ backgroundImage: 'url(' + withBasePath('/world/lake.webp') + ')' }}
+              style={{ backgroundImage: 'url(' + withBasePath(panorama.lake.path) + ')' }}
               aria-hidden="true"
             >
               {stars.map(([x, y], i) => (

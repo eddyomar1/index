@@ -1,0 +1,4 @@
+{
+  "lake": { "path": "/world/lake.webp", "width": 1983, "height": 793 },
+  "meteor": { "path": "/world/meteor.svg", "width": 180, "height": 16 }
+}

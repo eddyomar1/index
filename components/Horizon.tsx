@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/basePath';
 
 import TowerLights from '@/components/TowerLights';
+import { createMeow } from '@/lib/meow';
+import Meteors from './Meteors';
 import Trail from './Trail';
 
 const stars = [
@@ -56,7 +58,7 @@ function Lake({ paused }: { paused: boolean }) {
         frame = requestAnimationFrame(draw);
     }
     source.onload = sync;
-    source.src = withBasePath('/img/horizonte.webp');
+    source.src = withBasePath('/world/lake.webp');
     still.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
@@ -72,6 +74,19 @@ function Lake({ paused }: { paused: boolean }) {
 export default function Horizon() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
+  const audio = useRef<ReturnType<typeof createMeow> | null>(null);
+  const [sound, setSound] = useState<ReturnType<typeof createMeow> | null>(null);
+  const [muted, setMuted] = useState(false);
+  const closeAudio = () => {
+    audio.current?.close();
+    audio.current = null;
+  };
+  useEffect(
+    () => () => {
+      audio.current?.close();
+    },
+    [],
+  );
   const tour = scene === 'trail';
   const workshop = scene === 'workshop';
   const finish = useCallback(() => setScene('workshop'), []);
@@ -81,8 +96,31 @@ export default function Horizon() {
   // Position the cabin on first mount only. Pausing must keep the current view.
   const mountView = useCallback((node: HTMLDivElement | null) => {
     view.current = node;
-    if (node) node.scrollLeft = node.scrollWidth;
+    if (node)
+      node.scrollLeft =
+        (node.scrollWidth - node.clientWidth) * (node.clientHeight > node.clientWidth ? 0.955 : 1);
   }, []);
+  useEffect(() => {
+    const node = view.current;
+    if (!node || !active) return;
+    let previous = node.scrollWidth - node.clientWidth;
+    let fraction = previous ? node.scrollLeft / previous : 1;
+    const record = () => {
+      if (previous > 0 && previous === node.scrollWidth - node.clientWidth)
+        fraction = node.scrollLeft / previous;
+    };
+    const observer = new ResizeObserver(() => {
+      previous = node.scrollWidth - node.clientWidth;
+      node.scrollLeft = previous * fraction;
+    });
+    node.addEventListener('scroll', record);
+    observer.observe(node);
+    if (node.firstElementChild) observer.observe(node.firstElementChild);
+    return () => {
+      observer.disconnect();
+      node.removeEventListener('scroll', record);
+    };
+  }, [active]);
   return (
     <>
       <button
@@ -90,6 +128,12 @@ export default function Horizon() {
         className="button-secondary-dark horizon-start"
         aria-haspopup="dialog"
         onClick={() => {
+          try {
+            audio.current = createMeow();
+          } catch {
+            audio.current = null;
+          }
+          setSound(audio.current);
           setActive(true);
           setPaused(false);
           setScene(
@@ -121,7 +165,10 @@ export default function Horizon() {
               ? 'Sendero a la cabaña'
               : 'Atardecer junto al lago'
         }
-        onClose={() => setActive(false)}
+        onClose={() => {
+          closeAudio();
+          setActive(false);
+        }}
         onKeyDown={(event) => {
           if (scene !== 'lake' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
             return;
@@ -137,7 +184,7 @@ export default function Horizon() {
           <div className="horizon-view" ref={mountView} data-paused={paused || scene !== 'lake'}>
             <div
               className="panorama"
-              style={{ backgroundImage: 'url(' + withBasePath('/img/horizonte.webp') + ')' }}
+              style={{ backgroundImage: 'url(' + withBasePath('/world/lake.webp') + ')' }}
               aria-hidden="true"
             >
               {stars.map(([x, y], i) => (
@@ -151,8 +198,7 @@ export default function Horizon() {
                   }}
                 />
               ))}
-              <span className="meteor" />
-              <span className="meteor second" />
+              <Meteors />
               <Lake paused={paused || scene !== 'lake'} />
               <div className="tower-lights">
                 <TowerLights />
@@ -161,7 +207,23 @@ export default function Horizon() {
           </div>
         )}
         {active && scene !== 'lake' && (
-          <Trail paused={paused} workshop={workshop} onFinish={finish} />
+          <Trail
+            audio={muted ? null : sound}
+            paused={paused}
+            workshop={workshop}
+            onFinish={finish}
+          />
+        )}
+        {active && scene !== 'lake' && sound && (
+          <button
+            type="button"
+            className="meow-toggle"
+            aria-pressed={!muted}
+            aria-label="Maullido"
+            onClick={() => setMuted(!muted)}
+          >
+            {muted ? 'Activar maullido' : 'Silenciar maullido'}
+          </button>
         )}
         <div className="trail-actions">
           <button

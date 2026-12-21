@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { renderTrail } from '@/lib/trail';
+import type { createMeow } from '@/lib/meow';
 import type { createWorld } from '@/lib/world';
 import { end } from '@/lib/cabin';
 
 export default function Trail({
+  audio,
   paused,
   workshop,
   onFinish,
 }: {
+  audio: ReturnType<typeof createMeow> | null;
   paused: boolean;
   workshop: boolean;
   onFinish: () => void;
@@ -68,11 +71,13 @@ export default function Trail({
       if (c) renderTrail(c, elapsed.current);
       else world?.draw(elapsed.current, pan.current);
       if (workshop && (c || reduced.matches)) return;
+      if (!paused && !document.hidden && !c) audio?.sync(elapsed.current);
       if (!workshop && elapsed.current >= end) onFinish();
       else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
     function sync() {
       if (!surface) return;
+      audio?.stop();
       cancelAnimationFrame(frame);
       last = 0;
       const ratio = Math.min(1, 1280 / surface.clientWidth, 800 / surface.clientHeight);
@@ -112,6 +117,7 @@ export default function Trail({
     window.addEventListener('resize', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
+      audio?.stop();
       cancelAnimationFrame(frame);
       surface.removeEventListener('pointerdown', start);
       surface.removeEventListener('pointermove', move);
@@ -120,7 +126,7 @@ export default function Trail({
       window.removeEventListener('resize', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [paused, workshop, onFinish, world, fallback]);
+  }, [audio, paused, workshop, onFinish, world, fallback]);
   return (
     <canvas
       key={String(fallback)}
@@ -131,7 +137,7 @@ export default function Trail({
       aria-label={
         workshop
           ? 'Taller de la cabaña. En pantallas estrechas, arrastra o usa las flechas para explorar la mesa.'
-          : 'Descenso entre pinos hasta la cabaña. Un gato se despierta y corre antes de que se abra la puerta del taller.'
+          : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
       }
     />
   );

@@ -74,9 +74,11 @@ Al abrir «Vivir la experiencia», `components/Trail.tsx` superpone al panorama 
 
 El diálogo importa `lib/world.ts` bajo demanda. Three.js proyecta una escena 2.5D con terreno curvo, vegetación instanciada, cables, luces y una puerta con bisagra. La fachada y el taller son planos ilustrados a diferentes profundidades. El gato usa seis poses. La cámara sigue una trayectoria fija. Si falla WebGL o la carga de recursos, `lib/trail.ts` y `lib/cabin.ts` mantienen el recorrido en Canvas 2D.
 
-Las cinco texturas de `public/world/` son ilustraciones originales generadas con la imagen de portada como referencia. Las coordenadas de los atlas se expresan en píxeles. Al sustituir una textura hay que revisar las regiones de `tile` en `lib/world.ts`. Se reutiliza `public/img/horizonte.webp` para las montañas y el cielo.
+Las texturas de `public/world/` son ilustraciones originales generadas con la imagen de portada como referencia. Las coordenadas de los atlas se expresan en píxeles. Al sustituir una textura hay que revisar las regiones de `tile` en `lib/world.ts`. Se reutiliza `public/img/horizonte.webp` para las montañas y el cielo.
 
-El reloj marca la llegada a los 16 s. El gato se despierta y corre hasta desaparecer a los 19 s. La puerta empieza a girar a los 22 s y la cámara termina de acercarse a los 24 s. Al entrar, el gato duerme en la silla. El interior permanece visible hasta volver al lago, repetir el paseo o cerrar.
+En la vista del lago, `lake.webp` mantiene la proporción 1983 × 793 y permite desplazamiento horizontal. `Meteors.tsx` anima el mismo SVG en siete trayectorias sobre el cielo. Con movimiento reducido se ocultan las estrellas fugaces.
+
+En Three.js, el gato salta a la ventana a los 16 s y baja antes de que la puerta se abra a los 22 s. Al entrar, salta a la silla, ladea la cabeza y maúlla durante dos segundos antes de bajar y salir corriendo. El gesto y el sonido sintetizado comparten los tiempos de `lib/meow.ts`. El interior permanece visible hasta volver al lago, repetir el paseo o cerrar.
 
 Horizon distingue tres escenas. Desde el lago o el sendero, «Ver taller» muestra
 el interior sin recorrer el bosque. La llegada automática

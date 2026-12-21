@@ -102,7 +102,6 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
   const finish = useCallback(() => setScene('workshop'), []);
   const [active, setActive] = useState(false);
   const [paused, setPaused] = useState(false);
-  const view = useRef<HTMLDivElement | null>(null);
   useImperativeHandle(ref, () => ({
     openWorkshop() {
       startAudio();
@@ -112,6 +111,7 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
       dialog.current?.showModal();
     },
   }));
+  const view = useRef<HTMLDivElement | null>(null);
   // Position the cabin on first mount only. Pausing must keep the current view.
   const mountView = useCallback((node: HTMLDivElement | null) => {
     view.current = node;

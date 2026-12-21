@@ -68,8 +68,8 @@ export default function Trail({
       else if (last)
         elapsed.current = Math.min(end, elapsed.current + Math.min(now - last, 100) / 1000);
       last = now;
-      if (c) renderTrail(c, elapsed.current);
-      else world?.draw(elapsed.current, pan.current);
+      if (c) renderTrail(c, elapsed.current, reduced.matches);
+      else world?.draw(elapsed.current, pan.current, reduced.matches);
       if (workshop && (c || reduced.matches)) return;
       if (!paused && !document.hidden && !c) audio?.sync(elapsed.current);
       if (!workshop && elapsed.current >= end) onFinish();
@@ -89,7 +89,7 @@ export default function Trail({
     let drag: number | undefined;
     function slide(distance: number) {
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
-      world?.draw(elapsed.current, pan.current);
+      world?.draw(elapsed.current, pan.current, reduced.matches);
     }
     function start(event: PointerEvent) {
       drag = event.clientX;

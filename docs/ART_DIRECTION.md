@@ -15,17 +15,9 @@ imagen que no está disponible.
 
 ## Interacción visual actual
 
-La portada usa public/img/horizonte.webp. Un halo CSS acompaña las siete
-luces rojas que ya están dibujadas en la torre, sin cambiar el archivo ni su
-composición. En la portada se oculta en tabletas y móviles por el recorte.
-En la vista inmersiva, los halos comparten el plano del panorama. Con movimiento
-reducido se muestra la ilustración sin destellos animados ni ondulación del agua.
+La portada y el lago usan un SVG con las mismas coordenadas que las ilustraciones de 1983 × 793. En la fase oscura se cubre la luz pintada de la cima y se reconstruye la punta del mástil. Las seis balizas inferiores conservan su brillo de fondo y pulsan por nivel. El recorte adaptable de portada se aplica también a la capa SVG.
 
-La ilustración actual contiene siete balizas y dos estelas pintadas. TowerLights.tsx
-comparte sus coordenadas entre portada y panorama. Cada halo pulsa por nivel
-sin tapar el centro original. La baliza central inferior está 4,5 píxeles más
-arriba que las laterales en la imagen de 1983 × 793. Las luces pintadas siguen
-visibles al detener los halos. El apagado real sigue en evaluación.
+La baliza principal se apaga durante 1,2 s, se enciende en 0,1 s, brilla durante 0,4 s y se atenúa en 0,3 s. El recorrido Three.js y su alternativa Canvas siguen el mismo ritmo. Con movimiento reducido, las luces permanecen encendidas.
 
 ## Evaluación de capas para el exterior
 

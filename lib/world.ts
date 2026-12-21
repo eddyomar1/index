@@ -1,9 +1,9 @@
 import { workshopSurface } from './workshop';
-import { greeting, duration } from './meow';
+import { greeting, duration, lookDuration, voiceEnvelope } from './meow';
 import * as T from 'three';
 import atlas from '../data/world-atlas.json';
 import { withBasePath } from './basePath';
-import { arrival, opening, ease } from './cabin';
+import { arrival, opening, ease, beaconLevel } from './cabin';
 
 const curve = (d: number) => 2.25 * Math.sin((d - 2) * 0.29) * ease((23 - d) / 8);
 const hill = (d: number) => 0.55 * Math.cos(d * 0.33) * ease((24 - d) / 8);
@@ -273,8 +273,8 @@ export async function createWorld(canvas: HTMLCanvasElement) {
       transparent: true,
     }),
   );
-  function lamp(x: number, y: number, d: number, size: number) {
-    const light = new T.Sprite(glow);
+  function lamp(x: number, y: number, d: number, size: number, material = glow) {
+    const light = new T.Sprite(material);
     light.position.set(x, y, -d);
     light.scale.setScalar(size);
     scene.add(light);
@@ -315,16 +315,29 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     }
     previous = pole;
   }
-  const beacon = paint(null, 0xff2440);
+  const beacons = Array.from({ length: 4 }, () => {
+    const core = paint(null, 0xff2440);
+    const halo = keep(glow.clone());
+    halo.color.set(0xff3050);
+    return { core, halo };
+  });
+  const unlit = new T.Color(0x40132c),
+    lit = new T.Color(0xff4354);
   for (let i = 0; i < 10; i++) {
     const y = 3 + i * 0.8;
     for (const sign of [-1, 1]) {
       box(iron, 4.2 + sign * 0.38, y, 28, 0.08, 0.82, 0.08);
       box(iron, 4.2, y, 28, 0.045, 1.1, 0.05).rotation.z = sign * 0.76;
-      if (i % 3 === 0) box(beacon, 4.2 + sign * 0.38, y + 0.37, 27.95, 0.12, 0.13, 0.12);
+      if (i % 3 === 0 && i !== 9) {
+        const { core, halo } = beacons[3 - i / 3];
+        box(core, 4.2 + sign * 0.38, y + 0.37, 27.95, 0.12, 0.13, 0.12);
+        lamp(4.2 + sign * 0.38, y + 0.37, 27.86, 0.62, halo);
+      }
     }
   }
-  lamp(4.2, 10.58, 27.82, 0.83);
+  box(iron, 4.2, 10.65, 28, 0.07, 0.8, 0.07);
+  box(beacons[0].core, 4.2, 11.08, 28, 0.18, 0.18, 0.18);
+  lamp(4.2, 11.08, 27.86, 1.35, beacons[0].halo);
   // Preserve the illustrated silhouette while leaving the doorway physically open.
   const exterior = paint(house),
     unit = 2.32 / 338;
@@ -435,7 +448,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     lamp(shelf, 2.15, 26.44, 1.4);
   }
   // The interior sill swings clear of the camera with the door.
-  box(timber, 0.65, 0.93, 0.32, 1.26, 0.095, 0.55, hinge);
+  box(timber, 0.65, 0.81, 0.32, 1.26, 0.095, 0.55, hinge);
   // A roller shade hides the distant window while the exterior sun is in view.
   const shade = box(timber, 0, 2.3, 28.27, 2.62, 1.6, 0.02);
   const surface = workshopSurface(studio.image);
@@ -491,8 +504,13 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   const uv = rail.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + 0.5, uv.getY(i) + 0.5);
   const backrest = put(rail, paint(interior), 0, 1.35, 28.294, 4.65, 4.65);
-  // Warm privacy blind between the door and the bench.
-  const blind = box(paint(null, 0x753d50), 0, 1.7, 26.75, 1.28, 1.64, 0.02);
+  // The head spans about 160 atlas pixels when seated and 123 in profile.
+  // Scale each full pose by that landmark, independent of camera distance.
+  const headWidth = 0.35;
+  const catSizes = atlas.catPoses.map(([, , w, h], i) => {
+    const unit = headWidth / (i >= 4 ? 123 : 160);
+    return { w: w * unit, h: h * unit };
+  });
   const poses = (atlas.catPoses as Region[]).map((region) => tile(tabby, region));
   const cat = put(poses[0], paint(tabby), 0, 0.93, 26.16, 0.67, 0.39);
   // Articulate the alert pose around the neck while keeping paws fixed.
@@ -503,23 +521,21 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     const windowTime = t - arrival;
     const chairTime = t - greeting;
     const windowVisit = windowTime >= 0 && windowTime < 3;
-    const chairVisit = chairTime >= -0.75 && chairTime < duration + 1.8;
-    const reveal = ease((t - 19) / 1.6);
-    blind.visible = reveal < 1;
-    blind.position.y = 1.7 + 1.65 * reveal;
-    backrest.visible = chairVisit && chairTime < duration + 0.55;
+    const chairVisit = chairTime >= -1.15 && chairTime < lookDuration + 1.8;
+    backrest.visible = chairVisit && chairTime < lookDuration + 0.55;
     mouth.visible = false;
     cat.visible = windowVisit || chairVisit;
     if (!cat.visible) return;
     const up = windowVisit ? windowTime / 0.68 : (chairTime + 0.75) / 0.75;
-    const down = windowVisit ? (windowTime - 2.32) / 0.68 : (chairTime - duration) / 0.55;
-    const run = Math.max(0, chairTime - duration - 0.55);
+    const down = windowVisit ? (windowTime - 2.32) / 0.68 : (chairTime - lookDuration) / 0.55;
+    const run = Math.max(0, chairTime - lookDuration - 0.55);
     const watching = up >= 1 && down < 0;
-    const speaking = watching && chairVisit;
-    const tilt = speaking ? -0.32 * Math.sin((Math.PI * chairTime) / duration) : 0;
+    const speaking = watching && chairVisit && chairTime < duration;
+    const tilt =
+      watching && chairVisit ? -0.32 * Math.sin((Math.PI * chairTime) / lookDuration) : 0;
     const cos = Math.cos(tilt),
       sin = Math.sin(tilt);
-    if (watching) {
+    if (watching || windowVisit) {
       for (let i = 0; i < head.count; i++) {
         const x = rest.getX(i),
           y = rest.getY(i),
@@ -532,28 +548,38 @@ export async function createWorld(canvas: HTMLCanvasElement) {
       }
       head.needsUpdate = true;
     }
-    const jumping = !windowVisit && !watching && !run;
-    const pose = jumping ? 4 : run > 0 ? 4 + (Math.floor(run * 11) % 2) : 2;
+    const approach = windowVisit ? 0 : Math.max(0, -chairTime - 0.75);
+    const jumping = !windowVisit && !watching && !run && !approach;
+    const stride = run + approach;
+    const pose = jumping ? 4 : stride > 0 ? 4 + (Math.floor(stride * 11) % 2) : 2;
     cat.geometry = poses[pose];
-    const h = pose === 2 ? (windowVisit ? 0.74 : 0.98) : 0.39;
-    const w = pose === 2 ? h * 0.855 : 0.79;
-    const ascent = Math.min(1, up);
+    const { w, h } = catSizes[pose];
+    const ascent = T.MathUtils.clamp(up, 0, 1);
     const descent = Math.max(0, Math.min(1, down));
     const lift = 1 - (1 - ascent) ** 2 - descent ** 2;
     const travel = 1 - ascent + descent;
     const feet = windowVisit
-      ? 0.04 + 0.94 * lift
+      ? 0.04 + 0.82 * lift
       : -0.09 +
         0.44 * lift +
         0.12 * Math.sin(Math.PI * travel) +
-        0.048 * Math.abs(Math.sin(run * 17));
-    const x = windowVisit ? -0.31 : -0.54 + 1.03 * travel + run * 2.7;
-    cat.scale.set(jumping && up < 1 ? -w : w, h, 1);
+        0.048 * Math.abs(Math.sin(stride * 17));
+    // Keep the head above the same side of the cushion when changing
+    // between a side profile and the seated, front-facing pose.
+    const seat = -0.52;
+    const x = windowVisit
+      ? -0.34
+      : watching
+        ? seat
+        : up < 1
+          ? 0.12 + 1.11 * travel + approach * 5
+          : -0.77 + 1.74 * travel + run * 2.95;
+    cat.scale.set(!windowVisit && up < 1 ? -w : w, h, 1);
     cat.rotation.z = jumping ? -0.74 * Math.sin(Math.PI * travel) : 0;
     cat.position.set(x, feet + h / 2, windowVisit ? -26.15 : -28.297);
     if (speaking) {
       mouth.visible = true;
-      mouth.scale.set(0.021, 0.005 + 0.019 * Math.sin((Math.PI * chairTime) / duration), 1);
+      mouth.scale.set(0.021, 0.023 * voiceEnvelope(chairTime / duration), 1);
       mouth.position.set(
         x + w * (0.19 + 0.063 * cos - 0.148 * sin),
         feet + h * (0.5 + 0.063 * sin + 0.148 * cos),
@@ -564,7 +590,12 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   const motes = Array.from({ length: 90 }, (_, i) =>
     put(square, light, curve(i * 0.27) + (random(i) - 0.5) * 6, 0, i * 0.27, 0.014, 0.014),
   );
-  function draw(t: number, pan = 0) {
+  function draw(t: number, pan = 0, reduced = false) {
+    beacons.forEach(({ core, halo }, tier) => {
+      const value = beaconLevel(t, tier, reduced);
+      core.color.copy(unlit).lerp(lit, value);
+      halo.opacity = value;
+    });
     clock.value = t;
     const raised = ease((t - 13) / 1.8);
     shade.visible = raised < 1;

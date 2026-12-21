@@ -17,8 +17,7 @@
 - **Interacción:** componentes de components/ implementan menú, búsqueda,
   galería con diálogo nativo, laboratorio Morse, sonido ambiental y demos
   opcionales. lib/ centraliza URL seguras, base path, datos y acceso opcional a
-  Supabase. La portada añade un halo CSS decorativo en las balizas existentes
-  de la torre; se oculta cuando cambia el recorte adaptable de la imagen.
+  Supabase. La portada y el lago comparten las balizas SVG de la torre en todos los tamaños de pantalla.
 - **Assets:** archivos estáticos viven en public/; no se usa un servidor de
   ejecución para renderizar las páginas exportadas.
 
@@ -74,13 +73,13 @@ El sonido ambiental es independiente.
 
 Al abrir «Vivir la experiencia», `components/Trail.tsx` superpone al panorama un canvas que usa un reloj local. La pausa, el cambio de pestaña y el cambio de tamaño conservan el tiempo. Al cerrar el diálogo se desmonta el paseo. «Saltar al panorama» recupera las flechas y el desplazamiento del lago. Con movimiento reducido se abre directamente el panorama y «Recorrer el sendero» permite iniciar el paseo de forma explícita.
 
-El diálogo importa `lib/world.ts` bajo demanda. Three.js proyecta una escena 2.5D con terreno curvo, vegetación instanciada, cables, luces y una puerta con bisagra. La fachada y el taller son planos ilustrados a diferentes profundidades. El gato usa seis poses. La cámara sigue una trayectoria fija. Si falla WebGL o la carga de recursos, `lib/trail.ts` y `lib/cabin.ts` mantienen el recorrido en Canvas 2D.
+El diálogo importa `lib/world.ts` bajo demanda. Three.js proyecta una escena 2.5D con terreno curvo, vegetación instanciada, cables, luces y una puerta con bisagra. La fachada y el taller son planos ilustrados a diferentes profundidades. El atlas del gato incluye seis poses. Las poses activas se escalan según la anchura de la cabeza. La cámara sigue una trayectoria fija. Si falla WebGL o la carga de recursos, `lib/trail.ts` y `lib/cabin.ts` mantienen el recorrido en Canvas 2D.
 
 Las texturas de `public/world/` son ilustraciones originales generadas con la imagen de portada como referencia. Las coordenadas de los atlas se expresan en píxeles. Al sustituir una textura hay que revisar las regiones en `data/world-atlas.json`. Se reutiliza `public/img/horizonte.webp` para las montañas y el cielo.
 
 En la vista del lago, `lake.webp` mantiene la proporción 1983 × 793 y permite desplazamiento horizontal. `Meteors.tsx` anima el mismo SVG en siete trayectorias sobre el cielo. Con movimiento reducido se ocultan las estrellas fugaces.
 
-En Three.js, el gato salta a la ventana a los 16 s y baja antes de que la puerta se abra a los 22 s. Al entrar, salta a la silla, ladea la cabeza y maúlla durante dos segundos antes de bajar y salir corriendo. El gesto y el sonido sintetizado comparten los tiempos de `lib/meow.ts`. El interior permanece visible hasta volver al lago, repetir el paseo o cerrar.
+En Three.js, el gato salta a la ventana a los 16 s y baja antes de que la puerta se abra a los 22 s. Al entrar, salta a la silla, ladea la cabeza durante 1,5 s y maúlla durante los primeros 0,8 s antes de bajar y salir corriendo. El gesto y el sonido sintetizado comparten los tiempos de `lib/meow.ts`. El interior permanece visible hasta volver al lago, repetir el paseo o cerrar.
 
 Horizon distingue tres escenas. Desde el lago o el sendero, «Ver taller» muestra
 el interior sin recorrer el bosque. La llegada automática
@@ -90,4 +89,4 @@ cielo. El control de pausa también detiene el taller.
 
 La vegetación próxima combina troncos cilíndricos y capas curvas radiales. El shader flexiona las puntas en función de la distancia a la cámara. Las rocas usan mallas cerradas. El segundo tramo de cielo excluye el disco solar. La persiana del taller sube en la aproximación final, después de dejar atrás el horizonte.
 
-La puerta tiene cuatro cristales sobre dos paneles. Las ventanas laterales muestran estantes y equipos detrás del vidrio. En WebGL, `lib/workshop.ts` actualiza la textura interior hasta 18 veces por segundo. La luz reflejada en el lago, las señales y las dos columnas de vapor usan el mismo reloj. Con movimiento reducido, el taller conserva una vista estática. En vertical se puede arrastrar o usar las flechas para explorar la mesa. El recorrido alternativo Canvas 2D conserva su ilustración simplificada.
+La puerta tiene cuatro cristales sobre dos paneles. Las ventanas laterales muestran estantes y equipos detrás del vidrio. En WebGL, `lib/workshop.ts` actualiza la textura interior hasta 18 veces por segundo. El cautín, los cables y la mesa se componen una vez. Las señales se recortan dentro de cada pantalla y el vapor se superpone sin desplazar el fondo. Los cuatro cristales de la puerta dejan ver el taller detrás del gato. Con movimiento reducido, el taller conserva una vista estática. En vertical se puede arrastrar o usar las flechas para explorar la mesa. El recorrido alternativo Canvas 2D conserva su ilustración simplificada.

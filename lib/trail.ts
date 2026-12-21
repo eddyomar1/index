@@ -22,7 +22,7 @@ function pine(c: CanvasRenderingContext2D, x: number, y: number, h: number, shad
   c.fill();
 }
 
-export function renderTrail(c: CanvasRenderingContext2D, t: number) {
+export function renderTrail(c: CanvasRenderingContext2D, t: number, reduced = false) {
   const { width: w, height: h } = c.canvas;
   c.clearRect(0, 0, w, h);
   const drop = ease((t - 1) / 3);
@@ -84,7 +84,7 @@ export function renderTrail(c: CanvasRenderingContext2D, t: number) {
     c.save();
     c.translate(center - x * size, horizon + eye * size);
     c.scale(size / 100, size / 100);
-    cabin(c, t);
+    cabin(c, t, reduced);
     c.restore();
     for (let i = 48; i >= -4; i--) {
       const d = i * 0.5;

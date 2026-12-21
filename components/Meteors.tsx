@@ -1,3 +1,4 @@
+import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
 
 // Percentages are relative to the sky, so trajectories stay clear of the ridges.
@@ -22,7 +23,7 @@ export default function Meteors() {
             top: top + '%',
             width: width + '%',
             animationDelay: delay + 's',
-            backgroundImage: 'url(' + withBasePath('/world/meteor.svg') + ')',
+            backgroundImage: 'url(' + withBasePath(panorama.meteor.path) + ')',
           }}
         />
       ))}

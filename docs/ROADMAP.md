@@ -20,7 +20,7 @@ libre y las colisiones siguen pendientes.
 - [x] Confirmar compatibilidad con el subdirectorio /index de GitHub Pages.
 - [x] Registrar arquitectura, dirección artística y avance del proyecto.
 - [x] Añadir validaciones automáticas para los pull requests.
-- [x] Verificar texturas, recortes del gato y archivos exportados del paseo.
+- [x] Verificar los ocho recursos exportados, los 20 recortes y los huecos de la fachada.
 - [x] Cubrir la búsqueda y los filtros del catálogo con pruebas unitarias.
 - [x] Publicar datos estructurados de identidad profesional a partir de información verificada del sitio.
 - [x] Corregir las versiones transitivas vulnerables de semver con actualizaciones de parche.

@@ -25,9 +25,11 @@
 ## Pruebas
 
 - Node.js ejecuta las pruebas con su módulo integrado. Las pruebas de texturas usan Sharp como dependencia de desarrollo. No se incluye en el navegador.
-- El motor y las pruebas leen las rutas y las seis poses del gato de `data/world-atlas.json`. Cada región indica la esquina superior izquierda, el ancho y el alto en píxeles. Al sustituir imágenes, revisar las dimensiones y los recortes antes de actualizar el archivo.
-- `npm test` decodifica los seis WebP, verifica sus dimensiones y comprueba la transparencia del bosque, la fachada y el gato. Cada pose debe contener píxeles visibles y transparentes según el umbral del material. Al terminar `npm run build`, el paso postbuild compara cada textura de `out` con su original en `public` byte por byte.
+- El motor y las pruebas leen las rutas de Three.js y los 20 recortes del cielo, la vegetación, la fachada, el taller y el gato de `data/world-atlas.json`. Cada región indica la esquina superior izquierda, el ancho y el alto en píxeles. Al sustituir imágenes, revisar las dimensiones y los recortes antes de actualizar el archivo.
+- `npm test` decodifica los siete WebP y el SVG del meteoro, verifica sus dimensiones y comprueba la transparencia del bosque, la fachada y el gato. Cada recorte de vegetación y cada pose del gato deben contener píxeles visibles y transparentes según el umbral del material. Al terminar `npm run build`, el paso postbuild compara cada textura de `out` con su original en `public` byte por byte.
 - lib/projectSearch.mjs contiene la lógica pura de búsqueda y filtrado; tests/projectSearch.test.mjs cubre acentos, palabras combinadas y tipos.
+
+Las rutas del lago y el meteoro se mantienen en `data/panorama.json` para que el cargador de Three.js no las solicite al iniciar el paseo. El control de exportación incluye ambos recursos. La prueba de fachada comprueba que cada píxel pertenezca a un único panel o a uno de los tres huecos de la puerta y las ventanas.
 
 ## Validación y publicación
 
@@ -74,7 +76,7 @@ Al abrir «Vivir la experiencia», `components/Trail.tsx` superpone al panorama 
 
 El diálogo importa `lib/world.ts` bajo demanda. Three.js proyecta una escena 2.5D con terreno curvo, vegetación instanciada, cables, luces y una puerta con bisagra. La fachada y el taller son planos ilustrados a diferentes profundidades. El gato usa seis poses. La cámara sigue una trayectoria fija. Si falla WebGL o la carga de recursos, `lib/trail.ts` y `lib/cabin.ts` mantienen el recorrido en Canvas 2D.
 
-Las texturas de `public/world/` son ilustraciones originales generadas con la imagen de portada como referencia. Las coordenadas de los atlas se expresan en píxeles. Al sustituir una textura hay que revisar las regiones de `tile` en `lib/world.ts`. Se reutiliza `public/img/horizonte.webp` para las montañas y el cielo.
+Las texturas de `public/world/` son ilustraciones originales generadas con la imagen de portada como referencia. Las coordenadas de los atlas se expresan en píxeles. Al sustituir una textura hay que revisar las regiones en `data/world-atlas.json`. Se reutiliza `public/img/horizonte.webp` para las montañas y el cielo.
 
 En la vista del lago, `lake.webp` mantiene la proporción 1983 × 793 y permite desplazamiento horizontal. `Meteors.tsx` anima el mismo SVG en siete trayectorias sobre el cielo. Con movimiento reducido se ocultan las estrellas fugaces.
 

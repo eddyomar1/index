@@ -134,3 +134,10 @@
 - Las pruebas verifican formato, dimensiones, transparencia y las seis poses. La exportación compara las texturas con sus originales. En dos ensayos temporales rechazó un archivo ausente y otro modificado.
 - Pasaron npm test, ESLint y la compilación para /index. Comprobé el bosque en 1024 × 640 y el taller en 390 × 844, el regreso al lago y Escape. La consola quedó sin errores ni avisos.
 - Queda pendiente extender la comprobación de recortes a la cabaña y la vegetación.
+
+## 2026-12-20 — recortes de la fachada y del bosque
+
+- Partí de master 3632ba7 tras la integración de los PR #33 a #35. Sigue pendiente la referencia oficial. Las ilustraciones se conservan intactas.
+- Centralicé los 20 recortes de Three.js y añadí el lago y el meteoro a la verificación de los ocho recursos exportados. La fachada se valida píxel a píxel dejando libres la puerta y las dos ventanas.
+- Pasaron las 18 pruebas, ESLint y la exportación para /index. En Brave revisé el bosque y el gato en 1024 × 640, el taller y el lago en 390 × 844, el interruptor del maullido, la pausa y Escape. La consola quedó sin avisos ni errores.
+- El panorama móvil conserva márgenes oscuros arriba y abajo. Revisar el encuadre vertical sin perder la torre ni distorsionar el arte.

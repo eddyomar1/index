@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type Ref, useImperativeHandle, useCallback, useEffect, useRef, useState } from 'react';
 import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
 
@@ -72,12 +72,21 @@ function Lake({ paused }: { paused: boolean }) {
   return <canvas className="lake" width="300" height="84" ref={canvas} />;
 }
 
-export default function Horizon() {
+export type HorizonHandle = { openWorkshop: () => void };
+
+export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
   const audio = useRef<ReturnType<typeof createMeow> | null>(null);
   const [sound, setSound] = useState<ReturnType<typeof createMeow> | null>(null);
   const [muted, setMuted] = useState(false);
+  const startAudio = () => {
+    try {
+      audio.current = createMeow();
+    } catch {
+      audio.current = null;
+    }
+  };
   const closeAudio = () => {
     audio.current?.close();
     audio.current = null;
@@ -94,6 +103,15 @@ export default function Horizon() {
   const [active, setActive] = useState(false);
   const [paused, setPaused] = useState(false);
   const view = useRef<HTMLDivElement | null>(null);
+  useImperativeHandle(ref, () => ({
+    openWorkshop() {
+      startAudio();
+      setSound(audio.current);
+      setScene('workshop');
+      setActive(true);
+      dialog.current?.showModal();
+    },
+  }));
   // Position the cabin on first mount only. Pausing must keep the current view.
   const mountView = useCallback((node: HTMLDivElement | null) => {
     view.current = node;
@@ -129,11 +147,7 @@ export default function Horizon() {
         className="button-secondary-dark horizon-start"
         aria-haspopup="dialog"
         onClick={() => {
-          try {
-            audio.current = createMeow();
-          } catch {
-            audio.current = null;
-          }
+          startAudio();
           setSound(audio.current);
           setActive(true);
           setPaused(false);
@@ -227,6 +241,18 @@ export default function Horizon() {
           </button>
         )}
         <div className="trail-actions">
+          {workshop && (
+            <a
+              href="#electronica"
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                dialog.current?.close();
+                document.getElementById('electronica')?.focus({ preventScroll: true });
+              }}
+            >
+              Ver trabajos de electrónica
+            </a>
+          )}
           <button
             type="button"
             onClick={() => {

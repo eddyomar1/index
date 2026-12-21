@@ -950,7 +950,11 @@ html:has(.horizon[open]) {
   justify-content: flex-end;
   pointer-events: none;
 }
-.trail-actions button {
+.trail-actions a {
+  display: inline-flex;
+  align-items: center;
+}
+.trail-actions :is(button, a) {
   pointer-events: auto;
   min-height: 44px;
   background: #060921d9;
@@ -959,7 +963,7 @@ html:has(.horizon[open]) {
   padding: 0.7rem 1rem;
   font-size: 0.85rem;
 }
-.trail-actions button:is(:hover, :focus-visible) {
+.trail-actions :is(button, a):is(:hover, :focus-visible) {
   background: #352963;
   outline: 2px solid white;
 }

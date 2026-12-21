@@ -1,10 +1,11 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import type { GetStaticProps } from 'next';
+import { useRef } from 'react';
 import Head from 'next/head';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
-import Horizon, { ScrollEdge } from '@/components/Horizon';
+import Horizon, { type HorizonHandle, ScrollEdge } from '@/components/Horizon';
 import Ambience from '@/components/Ambience';
 import PortfolioLab from '@/components/PortfolioLab';
 import FeaturedProjects from '@/components/FeaturedProjects';
@@ -97,6 +98,7 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
 };
 
 export default function HomePage({ industrialImages }: HomePageProps) {
+  const horizon = useRef<HorizonHandle>(null);
   return (
     <>
       <Head>
@@ -179,7 +181,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               >
                 GitHub <span aria-hidden="true">↗</span>
               </a>
-              <Horizon />
+              <Horizon ref={horizon} />
             </div>
           </div>
           <div className="frame sound-row">
@@ -209,12 +211,25 @@ export default function HomePage({ industrialImages }: HomePageProps) {
             <ProjectsList />
           </div>
         </section>
-        <section className="border-y border-slate-900/10 bg-white/65" id="electronica">
+        <section
+          className="border-y border-slate-900/10 bg-white/65"
+          id="electronica"
+          tabIndex={-1}
+          aria-label="Electrónica industrial"
+        >
           <div className="section-shell">
             <SectionHeading eyebrow="02 / Experiencia" title="Electrónica industrial">
               He participado en el montaje, cableado y protección de tableros eléctricos. Aquí
               puedes ver parte del proceso.
             </SectionHeading>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              className="mb-8 min-h-11 rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-violet-900"
+              onClick={() => horizon.current?.openWorkshop()}
+            >
+              Abrir taller interactivo
+            </button>
             <IndustrialProjects images={industrialImages} />
           </div>
         </section>

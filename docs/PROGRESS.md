@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-21 — del taller a los trabajos de electrónica
+
+- Desde master 940180b, el [taller](reviews/taller-electronica.png) enlaza a la [sección profesional](reviews/electronica-taller.png). El botón de esa sección abre directamente el taller.
+- Pasaron las pruebas, ESLint, seguridad, formato y la exportación para /index. En Chromium verifiqué el enlace táctil con movimiento reducido en 390 × 844 y la navegación por teclado en 1280 × 720. En ambos casos comprobé el foco al llegar, al volver y tras Escape. Sin errores de consola.
+- El PR #38 sigue separado. Falta la referencia oficial. El siguiente paso es asociar un instrumento del taller a un trabajo documentado.
+
 ## 2026-12-20 — siete balizas del panorama
 
 - Medí los centros luminosos de horizonte.webp y compartí las siete posiciones entre la portada y el panorama. Los halos cambian de opacidad por nivel sin cubrir las luces pintadas.

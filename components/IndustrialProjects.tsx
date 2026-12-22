@@ -1,3 +1,4 @@
+import WorkshopReturn from './WorkshopReturn';
 import Gallery from './Gallery';
 import industrialProjectsData from '@/data/industrial-projects.json';
 import { withBasePath } from '@/lib/basePath';
@@ -83,16 +84,7 @@ export default function IndustrialProjects({
               ) : null}
               <h3>{project.title}</h3>
               <p>{project.summary}</p>
-              {project.id === visitedWork && (
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  onClick={openWorkshop}
-                  className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-violet-900 underline-offset-4 hover:underline"
-                >
-                  <span aria-hidden="true">←</span> Volver al taller
-                </button>
-              )}
+              {project.id === visitedWork && <WorkshopReturn openWorkshop={openWorkshop} />}
               {project.tags?.length ? (
                 <p className="mt-3 text-sm font-semibold">{project.tags.join(' · ')}</p>
               ) : null}

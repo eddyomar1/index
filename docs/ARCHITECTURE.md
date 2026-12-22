@@ -99,14 +99,15 @@ el navegador siga el fragmento. El botón de la sección usa
 sendero. Al cerrar, el navegador devuelve el foco al botón que lo abrió.
 La sección y sus trabajos siguen disponibles en el HTML exportado.
 
-El monitor de señales utiliza el punto (365, 312) de la cuadrícula de 630
-unidades del taller. Three.js lo proyecta con la cámara activa al montar la
+La pantalla de código usa el punto (260, 312) y el monitor de señales usa
+(365, 312) en la cuadrícula de 630 unidades del taller. Three.js proyecta
+los dos puntos con la cámara activa al montar la
 escena, cambiar el tamaño o desplazar la mesa. El enlace HTML conserva un
 área mínima de 44 × 44 píxeles. Se oculta si sale del encuadre o falta la ficha
-de monitoreo. En Canvas 2D se mantiene el enlace general a electrónica.
+de destino. En Canvas 2D se mantiene el enlace general a electrónica.
 
 Al abrir la ficha, `Horizon` guarda el desplazamiento horizontal de `Trail`.
 Un nuevo paseo empieza con la mesa centrada. Recargar borra el encuadre.
-La ficha visitada desde la escena muestra «Volver al taller». Al reabrirlo
+El catálogo o la ficha visitada desde la escena muestra «Volver al taller». Al reabrirlo
 se crea otra escena con el mismo desplazamiento relativo. El reloj de las
 animaciones vuelve al instante de entrada.

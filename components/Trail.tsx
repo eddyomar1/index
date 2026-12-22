@@ -4,6 +4,12 @@ import type { createMeow } from '@/lib/meow';
 import type { createWorld } from '@/lib/world';
 import { end } from '@/lib/cabin';
 
+// Centers on the 630-unit workshop illustration, in reading order.
+const monitors = [
+  { id: 'catalogo', label: 'Catálogo de proyectos', x: 260, y: 312 },
+  { id: 'monitoreo-control', label: 'Monitoreo y control', x: 365, y: 312 },
+];
+
 export default function Trail({
   initialPan,
   audio,
@@ -20,7 +26,7 @@ export default function Trail({
   onVisitWork: (event: React.MouseEvent<HTMLAnchorElement>, pan: number) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const monitor = useRef<HTMLAnchorElement>(null);
+  const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const pan = useRef(workshop ? initialPan : 0);
   const elapsed = useRef(0);
   useEffect(() => {
@@ -80,14 +86,17 @@ export default function Trail({
       if (!workshop && elapsed.current >= end) onFinish();
       else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
-    function positionMonitor() {
-      const link = monitor.current;
-      if (!link || !world || !surface) return;
-      const { x, y } = world.monitorPosition();
-      link.hidden =
-        x < 22 || x > surface.clientWidth - 22 || !document.getElementById('monitoreo-control');
-      link.style.setProperty('--monitor-x', x + 'px');
-      link.style.top = y + 'px';
+    function positionMonitors() {
+      if (!world || !surface || !workshop || fallback) return;
+      const width = surface.clientWidth;
+      monitors.forEach((monitor, index) => {
+        const link = links.current[index];
+        if (!link) return;
+        const { x, y } = world.monitorPosition(monitor.x, monitor.y);
+        link.hidden = x < 22 || x > width - 22 || !document.getElementById(monitor.id);
+        link.style.setProperty('--monitor-x', x + 'px');
+        link.style.top = y + 'px';
+      });
     }
     function sync() {
       if (!surface) return;
@@ -99,13 +108,13 @@ export default function Trail({
       surface.height = Math.round(surface.clientHeight * ratio);
       if (!c) world?.resize();
       draw(performance.now());
-      positionMonitor();
+      positionMonitors();
     }
     let drag: number | undefined;
     function slide(distance: number) {
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
       world?.draw(elapsed.current, pan.current, reduced.matches);
-      positionMonitor();
+      positionMonitors();
     }
     function start(event: PointerEvent) {
       drag = event.clientX;
@@ -157,19 +166,25 @@ export default function Trail({
             : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
         }
       />
-      {workshop && world && !fallback && (
-        <a
-          hidden
-          ref={monitor}
-          className="monitor-link"
-          href="#monitoreo-control"
-          onClick={(event) => onVisitWork(event, pan.current)}
-          aria-label="Ver trabajo de monitoreo y control"
-        >
-          <span aria-hidden="true">↗</span>
-          <span className="monitor-label">Monitoreo y control</span>
-        </a>
-      )}
+      {workshop &&
+        world &&
+        !fallback &&
+        monitors.map(({ id, label }, index) => (
+          <a
+            key={id}
+            hidden
+            ref={(link) => {
+              links.current[index] = link;
+            }}
+            className="monitor-link"
+            href={'#' + id}
+            onClick={(event) => onVisitWork(event, pan.current)}
+            aria-label={'Ver ' + label}
+          >
+            <span aria-hidden="true">↗</span>
+            <span className="monitor-label">{label}</span>
+          </a>
+        ))}
     </>
   );
 }

@@ -51,7 +51,8 @@ libre y las colisiones siguen pendientes.
 - [x] Conectar el taller interactivo con la sección de electrónica industrial en ambos sentidos.
 - [x] Vincular el monitor de señales al trabajo de monitoreo y control.
 - [x] Permitir el regreso al taller desde la ficha sin perder el encuadre de la mesa.
-- [ ] Vincular la pantalla de código con el catálogo de software.
+- [x] Vincular la pantalla de código con el catálogo de software.
+- [ ] Dar acceso al catálogo desde el taller alternativo Canvas 2D.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.

@@ -654,9 +654,8 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   }
   return {
     draw,
-    monitorPosition() {
-      // The two waveforms occupy x 328–402 and y 287–336 on the 630-unit desk.
-      const point = new T.Vector3(365 / 630 - 0.5, 0.5 - 312 / 630, 0);
+    monitorPosition(x: number, y: number) {
+      const point = new T.Vector3(x / 630 - 0.5, 0.5 - y / 630, 0);
       desk.localToWorld(point).project(camera);
       return {
         x: ((point.x + 1) * canvas.clientWidth) / 2,

@@ -13,6 +13,7 @@ import { featuredProjects } from '@/lib/projectCases';
 import { portfolioGithub, portfolioEmail, portfolioUrl } from '@/lib/portfolio';
 import TowerLights from '@/components/TowerLights';
 import Header from '@/components/Header';
+import WorkshopReturn from '@/components/WorkshopReturn';
 import IndustrialProjects from '@/components/IndustrialProjects';
 import ProjectsList from '@/components/ProjectsList';
 
@@ -208,8 +209,19 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               <FeaturedProjects projects={featuredProjects} />
             </div>
           </div>
-          <div id="catalogo" className="section-shell">
-            <h3 className="mb-6 text-3xl font-bold tracking-tight">Catálogo de proyectos</h3>
+          <div
+            id="catalogo"
+            className="section-shell"
+            tabIndex={-1}
+            role="region"
+            aria-labelledby="catalogo-title"
+          >
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4">
+              <h3 id="catalogo-title" className="text-3xl font-bold tracking-tight">
+                Catálogo de proyectos
+              </h3>
+              {visitedWork === 'catalogo' && <WorkshopReturn openWorkshop={openWorkshop} />}
+            </div>
             <ProjectsList />
           </div>
         </section>

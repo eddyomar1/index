@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-22 — acceso al catálogo desde el taller
+
+- Los [dos monitores](reviews/monitores.png) comparten el cálculo de posición. El izquierdo abre el [catálogo de software](reviews/catalogo-taller.png) y el derecho lleva a Monitoreo y control. Ambos destinos ofrecen el regreso al taller.
+- Pasaron las pruebas, ESLint, formato, seguridad y exportación para /index. Chromium verificó toque con movimiento reducido en 390 × 844 y teclado y ratón en 1280 × 720. Comprobé el foco en ambos destinos, el encuadre al volver y la conservación de la búsqueda. Sin errores de consola.
+- Pendientes la referencia oficial y el acceso al catálogo en la alternativa Canvas 2D.
+
 ## 2026-12-22 — regreso al encuadre de la mesa
 
 - La [ficha visitada](reviews/volver-taller.png) permite [volver al taller](reviews/mesa-restaurada.png) con el desplazamiento horizontal guardado durante la visita. Recargar la página borra esa posición.

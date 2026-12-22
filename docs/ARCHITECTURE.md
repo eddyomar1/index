@@ -104,3 +104,9 @@ unidades del taller. Three.js lo proyecta con la cámara activa al montar la
 escena, cambiar el tamaño o desplazar la mesa. El enlace HTML conserva un
 área mínima de 44 × 44 píxeles. Se oculta si sale del encuadre o falta la ficha
 de monitoreo. En Canvas 2D se mantiene el enlace general a electrónica.
+
+Al abrir la ficha, `Horizon` guarda el desplazamiento horizontal de `Trail`.
+Un nuevo paseo empieza con la mesa centrada. Recargar borra el encuadre.
+La ficha visitada desde la escena muestra «Volver al taller». Al reabrirlo
+se crea otra escena con el mismo desplazamiento relativo. El reloj de las
+animaciones vuelve al instante de entrada.

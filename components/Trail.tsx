@@ -5,24 +5,26 @@ import type { createWorld } from '@/lib/world';
 import { end } from '@/lib/cabin';
 
 export default function Trail({
+  initialPan,
   audio,
   paused,
   workshop,
   onFinish,
   onVisitWork,
 }: {
+  initialPan: number;
   audio: ReturnType<typeof createMeow> | null;
   paused: boolean;
   workshop: boolean;
   onFinish: () => void;
-  onVisitWork: React.MouseEventHandler<HTMLAnchorElement>;
+  onVisitWork: (event: React.MouseEvent<HTMLAnchorElement>, pan: number) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const monitor = useRef<HTMLAnchorElement>(null);
-  const pan = useRef(0);
+  const pan = useRef(workshop ? initialPan : 0);
   const elapsed = useRef(0);
   useEffect(() => {
-    pan.current = 0;
+    if (!workshop) pan.current = 0;
     elapsed.current = workshop ? end : 0;
   }, [workshop]);
 
@@ -161,7 +163,7 @@ export default function Trail({
           ref={monitor}
           className="monitor-link"
           href="#monitoreo-control"
-          onClick={onVisitWork}
+          onClick={(event) => onVisitWork(event, pan.current)}
           aria-label="Ver trabajo de monitoreo y control"
         >
           <span aria-hidden="true">↗</span>

@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-22 — regreso al encuadre de la mesa
+
+- La [ficha visitada](reviews/volver-taller.png) permite [volver al taller](reviews/mesa-restaurada.png) con el desplazamiento horizontal guardado durante la visita. Recargar la página borra esa posición.
+- Pasaron las pruebas, ESLint, seguridad, formato y la exportación para /index. En Chromium comprobé el regreso por toque en 390 × 844 con movimiento reducido y por teclado en 1280 × 720. El monitor mantuvo las mismas coordenadas, incluso tras desplazarlo 87 píxeles en móvil. Escape devolvió el foco al botón. Sin errores de consola.
+- Sigue pendiente la referencia oficial. El próximo objetivo es conectar la pantalla de código con el catálogo de software.
+
 ## 2026-12-22 UTC — monitor interactivo del taller
 
 - Vinculé el [monitor de señales](reviews/monitor.png) con la [ficha de monitoreo y control](reviews/monitoreo.png) mediante la cámara de Three.js. El acceso general a electrónica se mantiene en las dos versiones del taller.

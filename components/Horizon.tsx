@@ -74,7 +74,14 @@ function Lake({ paused }: { paused: boolean }) {
 
 export type HorizonHandle = { openWorkshop: () => void };
 
-export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
+export default function Horizon({
+  ref,
+  onVisit,
+}: {
+  ref?: Ref<HorizonHandle>;
+  onVisit: (id: string) => void;
+}) {
+  const [workshopPan, setWorkshopPan] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
   const audio = useRef<ReturnType<typeof createMeow> | null>(null);
@@ -97,11 +104,13 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
     },
     [],
   );
-  function visitWork(event: React.MouseEvent<HTMLAnchorElement>) {
+  function visitWork(event: React.MouseEvent<HTMLAnchorElement>, pan = 0) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(event.currentTarget.hash.slice(1));
     if (!target) return;
     dialog.current?.close();
+    setWorkshopPan(pan);
+    onVisit(target.id);
     target.focus({ preventScroll: true });
   }
   const tour = scene === 'trail';
@@ -230,6 +239,7 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
         )}
         {active && scene !== 'lake' && (
           <Trail
+            initialPan={workshopPan}
             audio={muted ? null : sound}
             paused={paused}
             workshop={workshop}

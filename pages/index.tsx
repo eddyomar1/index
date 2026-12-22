@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import type { GetStaticProps } from 'next';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Head from 'next/head';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
@@ -99,6 +99,8 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
 
 export default function HomePage({ industrialImages }: HomePageProps) {
   const horizon = useRef<HorizonHandle>(null);
+  const [visitedWork, setVisitedWork] = useState<string | null>(null);
+  const openWorkshop = () => horizon.current?.openWorkshop();
   return (
     <>
       <Head>
@@ -181,7 +183,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               >
                 GitHub <span aria-hidden="true">↗</span>
               </a>
-              <Horizon ref={horizon} />
+              <Horizon ref={horizon} onVisit={setVisitedWork} />
             </div>
           </div>
           <div className="frame sound-row">
@@ -226,11 +228,15 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               type="button"
               aria-haspopup="dialog"
               className="mb-8 min-h-11 rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-violet-900"
-              onClick={() => horizon.current?.openWorkshop()}
+              onClick={openWorkshop}
             >
               Abrir taller interactivo
             </button>
-            <IndustrialProjects images={industrialImages} />
+            <IndustrialProjects
+              images={industrialImages}
+              visitedWork={visitedWork}
+              openWorkshop={openWorkshop}
+            />
           </div>
         </section>
 

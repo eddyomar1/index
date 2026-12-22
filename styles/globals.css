@@ -1025,3 +1025,8 @@ html:has(.horizon[open]) {
 .monitor-link:is(:hover, :focus-visible) .monitor-label {
   visibility: visible;
 }
+
+.trail[data-renderer='canvas'] ~ .meow-toggle,
+.trail[data-renderer='canvas'] ~ .motion-control:not(.touring) {
+  display: none;
+}

@@ -89,7 +89,7 @@ cielo. El control de pausa también detiene el taller.
 
 La vegetación próxima combina troncos cilíndricos y capas curvas radiales. El shader flexiona las puntas en función de la distancia a la cámara. Las rocas usan mallas cerradas. El segundo tramo de cielo excluye el disco solar. La persiana del taller sube en la aproximación final, después de dejar atrás el horizonte.
 
-La puerta tiene cuatro cristales sobre dos paneles. Las ventanas laterales muestran estantes y equipos detrás del vidrio. En WebGL, `lib/workshop.ts` actualiza la textura interior hasta 18 veces por segundo. El cautín, los cables y la mesa se componen una vez. Las señales se recortan dentro de cada pantalla y el vapor se superpone sin desplazar el fondo. Los cuatro cristales de la puerta dejan ver el taller detrás del gato. Con movimiento reducido, el taller conserva una vista estática. En vertical se puede arrastrar o usar las flechas para explorar la mesa. El recorrido alternativo Canvas 2D conserva su ilustración simplificada.
+La puerta tiene cuatro cristales sobre dos paneles. Las ventanas laterales muestran estantes y equipos detrás del vidrio. En WebGL, `lib/workshop.ts` actualiza la textura interior hasta 18 veces por segundo. El cautín, los cables y la mesa se componen una vez. Las señales se recortan dentro de cada pantalla y el vapor se superpone sin desplazar el fondo. Los cuatro cristales de la puerta dejan ver el taller detrás del gato. Con movimiento reducido, el taller conserva una vista estática. En vertical se puede arrastrar o usar las flechas para explorar la mesa. El sendero alternativo conserva su ilustración simplificada hasta entrar al taller.
 
 ## Navegación del taller
 
@@ -104,7 +104,13 @@ La pantalla de código usa el punto (260, 312) y el monitor de señales usa
 los dos puntos con la cámara activa al montar la
 escena, cambiar el tamaño o desplazar la mesa. El enlace HTML conserva un
 área mínima de 44 × 44 píxeles. Se oculta si sale del encuadre o falta la ficha
-de destino. En Canvas 2D se mantiene el enlace general a electrónica.
+de destino. El enlace general a electrónica también está disponible en Canvas 2D.
+
+Antes de importar Three.js, `Trail` comprueba si el navegador permite crear
+el contexto WebGL 2. Si no está disponible, `lib/canvasWorkshop.ts` dibuja
+la textura estática del taller y coloca los enlaces con el mismo recorte.
+Solo redibuja al cambiar la vista o cargar la ilustración. El taller ligero
+omite el gato animado, el maullido y la pausa. El paseo conserva su pausa.
 
 Al abrir la ficha, `Horizon` guarda el desplazamiento horizontal de `Trail`.
 Un nuevo paseo empieza con la mesa centrada. Recargar borra el encuadre.

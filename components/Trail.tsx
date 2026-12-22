@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { canvasWorkshop } from '@/lib/canvasWorkshop';
 import { renderTrail } from '@/lib/trail';
 import type { createMeow } from '@/lib/meow';
 import type { createWorld } from '@/lib/world';
@@ -45,8 +46,17 @@ export default function Trail({
       if (live) setFallback(true);
     }
     node.addEventListener('webglcontextlost', lost);
-    import('@/lib/world')
-      .then(({ createWorld }) => (live ? createWorld(node) : undefined))
+    // Skip the 3D bundle and its texture downloads on unsupported devices.
+    Promise.resolve()
+      .then(async () => {
+        if (!live) return;
+        if (!node.getContext('webgl2', { alpha: true, antialias: false })) {
+          lost();
+          return;
+        }
+        const { createWorld } = await import('@/lib/world');
+        if (live) return createWorld(node);
+      })
       .then((scene) => {
         if (!scene) return;
         if (!live) {
@@ -68,6 +78,7 @@ export default function Trail({
     const c = fallback ? surface?.getContext('2d') : null;
     if (!surface || (!c && !world)) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desk = c && workshop ? canvasWorkshop(c, sync) : null;
     let last = 0,
       frame = 0;
     function draw(now: number) {
@@ -79,20 +90,22 @@ export default function Trail({
       else if (last)
         elapsed.current = Math.min(end, elapsed.current + Math.min(now - last, 100) / 1000);
       last = now;
-      if (c) renderTrail(c, elapsed.current, reduced.matches);
-      else world?.draw(elapsed.current, pan.current, reduced.matches);
+      if (c) {
+        if (!desk?.draw(pan.current)) renderTrail(c, elapsed.current, reduced.matches);
+      } else world?.draw(elapsed.current, pan.current, reduced.matches);
       if (workshop && (c || reduced.matches)) return;
       if (!paused && !document.hidden && !c) audio?.sync(elapsed.current);
       if (!workshop && elapsed.current >= end) onFinish();
       else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
     function positionMonitors() {
-      if (!world || !surface || !workshop || fallback) return;
+      const projection = fallback ? desk : world;
+      if (!projection || !surface || !workshop) return;
       const width = surface.clientWidth;
       monitors.forEach((monitor, index) => {
         const link = links.current[index];
         if (!link) return;
-        const { x, y } = world.monitorPosition(monitor.x, monitor.y);
+        const { x, y } = projection.monitorPosition(monitor.x, monitor.y);
         link.hidden = x < 22 || x > width - 22 || !document.getElementById(monitor.id);
         link.style.setProperty('--monitor-x', x + 'px');
         link.style.top = y + 'px';
@@ -113,7 +126,8 @@ export default function Trail({
     let drag: number | undefined;
     function slide(distance: number) {
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
-      world?.draw(elapsed.current, pan.current, reduced.matches);
+      if (desk) desk.draw(pan.current);
+      else world?.draw(elapsed.current, pan.current, reduced.matches);
       positionMonitors();
     }
     function start(event: PointerEvent) {
@@ -132,7 +146,7 @@ export default function Trail({
         slide(event.key === 'ArrowLeft' ? -0.35 : 0.35);
       }
     }
-    if (workshop && !c) {
+    if (workshop) {
       surface.addEventListener('pointerdown', start);
       surface.addEventListener('pointermove', move);
       window.addEventListener('keydown', key);
@@ -144,6 +158,7 @@ export default function Trail({
     return () => {
       audio?.stop();
       cancelAnimationFrame(frame);
+      desk?.dispose();
       surface.removeEventListener('pointerdown', start);
       surface.removeEventListener('pointermove', move);
       window.removeEventListener('keydown', key);
@@ -158,6 +173,7 @@ export default function Trail({
         key={String(fallback)}
         style={workshop ? { touchAction: 'none' } : undefined}
         className="trail"
+        data-renderer={fallback ? 'canvas' : 'webgl'}
         ref={canvas}
         role="img"
         aria-label={
@@ -167,8 +183,7 @@ export default function Trail({
         }
       />
       {workshop &&
-        world &&
-        !fallback &&
+        (world || fallback) &&
         monitors.map(({ id, label }, index) => (
           <a
             key={id}

@@ -54,7 +54,7 @@ libre y las colisiones siguen pendientes.
 - [x] Vincular el monitor de señales al trabajo de monitoreo y control.
 - [x] Permitir el regreso al taller desde la ficha sin perder el encuadre de la mesa.
 - [x] Vincular la pantalla de código con el catálogo de software.
-- [ ] Dar acceso al catálogo desde el taller alternativo Canvas 2D.
+- [x] Ofrecer los dos monitores interactivos y el regreso al taller en Canvas 2D.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.
@@ -78,8 +78,8 @@ libre y las colisiones siguen pendientes.
 
 ## Próximo objetivo
 
-Conectar el taller con la sección existente de electrónica industrial (#electronica).
-Comprobar que el foco llegue a los proyectos y que se pueda volver al taller.
+Añadir accesos de texto al catálogo y a monitoreo si falla la descarga de
+la ilustración del taller. Probar el recorrido con la imagen bloqueada.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

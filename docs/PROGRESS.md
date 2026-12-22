@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-22 — taller sin WebGL
+
+- Tras la fusión de #38 y #39 en master, Canvas 2D muestra la ilustración del taller con sus dos enlaces, en [móvil](reviews/canvas-taller.png) y [escritorio](reviews/canvas-escritorio.png). La mesa es estática y admite desplazamiento.
+- Pasaron las pruebas, ESLint, seguridad, formato y exportación para /index. En Chromium sin WebGL, a 390 × 844 y 1280 × 720, comprobé los dos destinos, foco, regreso, búsqueda, pausa y reanudación del paseo. No se solicitaron las texturas del bosque ni del gato. También verifiqué la navegación WebGL en móvil. Sin errores de consola.
+- Falta la referencia oficial. Si no carga studio.webp se conserva la escena simplificada. Queda pendiente dar acceso directo a ambos destinos también en ese caso.
+
 ## 2026-12-22 — acceso al catálogo desde el taller
 
 - Los [dos monitores](reviews/monitores.png) comparten el cálculo de posición. El izquierdo abre el [catálogo de software](reviews/catalogo-taller.png) y el derecho lleva a Monitoreo y control. Ambos destinos ofrecen el regreso al taller.

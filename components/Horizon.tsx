@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type Ref, useImperativeHandle, useCallback, useEffect, useRef, useState } from 'react';
 import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
 
@@ -72,12 +72,28 @@ function Lake({ paused }: { paused: boolean }) {
   return <canvas className="lake" width="300" height="84" ref={canvas} />;
 }
 
-export default function Horizon() {
+export type HorizonHandle = { openWorkshop: () => void };
+
+export default function Horizon({
+  ref,
+  onVisit,
+}: {
+  ref?: Ref<HorizonHandle>;
+  onVisit: (id: string) => void;
+}) {
+  const [workshopPan, setWorkshopPan] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
   const audio = useRef<ReturnType<typeof createMeow> | null>(null);
   const [sound, setSound] = useState<ReturnType<typeof createMeow> | null>(null);
   const [muted, setMuted] = useState(false);
+  const startAudio = () => {
+    try {
+      audio.current = createMeow();
+    } catch {
+      audio.current = null;
+    }
+  };
   const closeAudio = () => {
     audio.current?.close();
     audio.current = null;
@@ -88,11 +104,29 @@ export default function Horizon() {
     },
     [],
   );
+  function visitWork(event: React.MouseEvent<HTMLAnchorElement>, pan = 0) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
+    if (!target) return;
+    dialog.current?.close();
+    setWorkshopPan(pan);
+    onVisit(target.id);
+    target.focus({ preventScroll: true });
+  }
   const tour = scene === 'trail';
   const workshop = scene === 'workshop';
   const finish = useCallback(() => setScene('workshop'), []);
   const [active, setActive] = useState(false);
   const [paused, setPaused] = useState(false);
+  useImperativeHandle(ref, () => ({
+    openWorkshop() {
+      startAudio();
+      setSound(audio.current);
+      setScene('workshop');
+      setActive(true);
+      dialog.current?.showModal();
+    },
+  }));
   const view = useRef<HTMLDivElement | null>(null);
   const [hintDismissed, setHintDismissed] = useState(false);
   const showHint = active && scene === 'lake' && !hintDismissed;
@@ -148,11 +182,7 @@ export default function Horizon() {
         className="button-secondary-dark horizon-start"
         aria-haspopup="dialog"
         onClick={() => {
-          try {
-            audio.current = createMeow();
-          } catch {
-            audio.current = null;
-          }
+          startAudio();
           setSound(audio.current);
           setHintDismissed(false);
           setActive(true);
@@ -229,10 +259,12 @@ export default function Horizon() {
         )}
         {active && scene !== 'lake' && (
           <Trail
+            initialPan={workshopPan}
             audio={muted ? null : sound}
             paused={paused}
             workshop={workshop}
             onFinish={finish}
+            onVisitWork={visitWork}
           />
         )}
         {active && scene !== 'lake' && sound && (
@@ -253,6 +285,11 @@ export default function Horizon() {
           </p>
         )}
         <div className="trail-actions">
+          {workshop && (
+            <a href="#electronica" onClick={visitWork}>
+              Ver trabajos de electrónica
+            </a>
+          )}
           <button
             type="button"
             onClick={() => {

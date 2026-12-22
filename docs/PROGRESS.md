@@ -1,5 +1,29 @@
 # Registro de avance
 
+## 2026-12-22 — acceso al catálogo desde el taller
+
+- Los [dos monitores](reviews/monitores.png) comparten el cálculo de posición. El izquierdo abre el [catálogo de software](reviews/catalogo-taller.png) y el derecho lleva a Monitoreo y control. Ambos destinos ofrecen el regreso al taller.
+- Pasaron las pruebas, ESLint, formato, seguridad y exportación para /index. Chromium verificó toque con movimiento reducido en 390 × 844 y teclado y ratón en 1280 × 720. Comprobé el foco en ambos destinos, el encuadre al volver y la conservación de la búsqueda. Sin errores de consola.
+- Pendientes la referencia oficial y el acceso al catálogo en la alternativa Canvas 2D.
+
+## 2026-12-22 — regreso al encuadre de la mesa
+
+- La [ficha visitada](reviews/volver-taller.png) permite [volver al taller](reviews/mesa-restaurada.png) con el desplazamiento horizontal guardado durante la visita. Recargar la página borra esa posición.
+- Pasaron las pruebas, ESLint, seguridad, formato y la exportación para /index. En Chromium comprobé el regreso por toque en 390 × 844 con movimiento reducido y por teclado en 1280 × 720. El monitor mantuvo las mismas coordenadas, incluso tras desplazarlo 87 píxeles en móvil. Escape devolvió el foco al botón. Sin errores de consola.
+- Sigue pendiente la referencia oficial. El próximo objetivo es conectar la pantalla de código con el catálogo de software.
+
+## 2026-12-22 UTC — monitor interactivo del taller
+
+- Vinculé el [monitor de señales](reviews/monitor.png) con la [ficha de monitoreo y control](reviews/monitoreo.png) mediante la cámara de Three.js. El acceso general a electrónica se mantiene en las dos versiones del taller.
+- Pasaron las pruebas, ESLint, formato, seguridad y exportación para /index. Chromium verificó la salida y regreso del indicador al desplazar la mesa, el toque en 390 × 844 con movimiento reducido, el teclado en 1280 × 720 y el foco en ambos destinos. Sin errores de consola.
+- Falta la referencia visual oficial. El siguiente objetivo es volver desde la ficha al encuadre anterior del taller.
+
+## 2026-12-21 — del taller a los trabajos de electrónica
+
+- Desde master 940180b, el [taller](reviews/taller-electronica.png) enlaza a la [sección profesional](reviews/electronica-taller.png). El botón de esa sección abre directamente el taller.
+- Pasaron las pruebas, ESLint, seguridad, formato y la exportación para /index. En Chromium verifiqué el enlace táctil con movimiento reducido en 390 × 844 y la navegación por teclado en 1280 × 720. En ambos casos comprobé el foco al llegar, al volver y tras Escape. Sin errores de consola.
+- El PR #38 sigue separado. Falta la referencia oficial. El siguiente paso es asociar un instrumento del taller a un trabajo documentado.
+
 ## 2026-12-20 — siete balizas del panorama
 
 - Medí los centros luminosos de horizonte.webp y compartí las siete posiciones entre la portada y el panorama. Los halos cambian de opacidad por nivel sin cubrir las luces pintadas.

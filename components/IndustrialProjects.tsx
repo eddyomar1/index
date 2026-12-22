@@ -1,3 +1,4 @@
+import WorkshopReturn from './WorkshopReturn';
 import Gallery from './Gallery';
 import industrialProjectsData from '@/data/industrial-projects.json';
 import { withBasePath } from '@/lib/basePath';
@@ -23,6 +24,7 @@ const selectedWork = [
       'Mi experiencia en tableros incluye trabajos con dispositivos de protección y sus conexiones.',
   },
   {
+    id: 'monitoreo-control',
     image_path: '/img/industrial/industrial-17.jpeg',
     image_alt: 'Frente de tablero con luces indicadoras y un selector',
     title: 'Monitoreo y control',
@@ -31,7 +33,15 @@ const selectedWork = [
   },
 ];
 
-export default function IndustrialProjects({ images }: { images: IndustrialImage[] }) {
+export default function IndustrialProjects({
+  images,
+  visitedWork,
+  openWorkshop,
+}: {
+  images: IndustrialImage[];
+  visitedWork: string | null;
+  openWorkshop: () => void;
+}) {
   const paths = new Set(images.map(({ image_path }) => image_path));
   const highlights = selectedWork.filter(({ image_path }) => paths.has(image_path));
   const workCards: WorkCard[] = [...industrialProjects, ...highlights];
@@ -45,7 +55,12 @@ export default function IndustrialProjects({ images }: { images: IndustrialImage
     <>
       <div className="grid gap-5 md:grid-cols-3">
         {workCards.map((project) => (
-          <article className="work-card" key={project.id ?? project.image_path}>
+          <article
+            className="work-card"
+            id={project.id}
+            tabIndex={project.id ? -1 : undefined}
+            key={project.id ?? project.image_path}
+          >
             <a
               href={withBasePath(project.image_path)}
               target="_blank"
@@ -69,6 +84,7 @@ export default function IndustrialProjects({ images }: { images: IndustrialImage
               ) : null}
               <h3>{project.title}</h3>
               <p>{project.summary}</p>
+              {project.id === visitedWork && <WorkshopReturn openWorkshop={openWorkshop} />}
               {project.tags?.length ? (
                 <p className="mt-3 text-sm font-semibold">{project.tags.join(' · ')}</p>
               ) : null}

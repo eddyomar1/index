@@ -4,22 +4,33 @@ import type { createMeow } from '@/lib/meow';
 import type { createWorld } from '@/lib/world';
 import { end } from '@/lib/cabin';
 
+// Centers on the 630-unit workshop illustration, in reading order.
+const monitors = [
+  { id: 'catalogo', label: 'Catálogo de proyectos', x: 260, y: 312 },
+  { id: 'monitoreo-control', label: 'Monitoreo y control', x: 365, y: 312 },
+];
+
 export default function Trail({
+  initialPan,
   audio,
   paused,
   workshop,
   onFinish,
+  onVisitWork,
 }: {
+  initialPan: number;
   audio: ReturnType<typeof createMeow> | null;
   paused: boolean;
   workshop: boolean;
   onFinish: () => void;
+  onVisitWork: (event: React.MouseEvent<HTMLAnchorElement>, pan: number) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const pan = useRef(0);
+  const links = useRef<(HTMLAnchorElement | null)[]>([]);
+  const pan = useRef(workshop ? initialPan : 0);
   const elapsed = useRef(0);
   useEffect(() => {
-    pan.current = 0;
+    if (!workshop) pan.current = 0;
     elapsed.current = workshop ? end : 0;
   }, [workshop]);
 
@@ -75,6 +86,18 @@ export default function Trail({
       if (!workshop && elapsed.current >= end) onFinish();
       else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
+    function positionMonitors() {
+      if (!world || !surface || !workshop || fallback) return;
+      const width = surface.clientWidth;
+      monitors.forEach((monitor, index) => {
+        const link = links.current[index];
+        if (!link) return;
+        const { x, y } = world.monitorPosition(monitor.x, monitor.y);
+        link.hidden = x < 22 || x > width - 22 || !document.getElementById(monitor.id);
+        link.style.setProperty('--monitor-x', x + 'px');
+        link.style.top = y + 'px';
+      });
+    }
     function sync() {
       if (!surface) return;
       audio?.stop();
@@ -85,11 +108,13 @@ export default function Trail({
       surface.height = Math.round(surface.clientHeight * ratio);
       if (!c) world?.resize();
       draw(performance.now());
+      positionMonitors();
     }
     let drag: number | undefined;
     function slide(distance: number) {
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
       world?.draw(elapsed.current, pan.current, reduced.matches);
+      positionMonitors();
     }
     function start(event: PointerEvent) {
       drag = event.clientX;
@@ -128,17 +153,38 @@ export default function Trail({
     };
   }, [audio, paused, workshop, onFinish, world, fallback]);
   return (
-    <canvas
-      key={String(fallback)}
-      style={workshop ? { touchAction: 'none' } : undefined}
-      className="trail"
-      ref={canvas}
-      role="img"
-      aria-label={
-        workshop
-          ? 'Taller de la cabaña. En pantallas estrechas, arrastra o usa las flechas para explorar la mesa.'
-          : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
-      }
-    />
+    <>
+      <canvas
+        key={String(fallback)}
+        style={workshop ? { touchAction: 'none' } : undefined}
+        className="trail"
+        ref={canvas}
+        role="img"
+        aria-label={
+          workshop
+            ? 'Taller de la cabaña. En pantallas estrechas, arrastra o usa las flechas para explorar la mesa.'
+            : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
+        }
+      />
+      {workshop &&
+        world &&
+        !fallback &&
+        monitors.map(({ id, label }, index) => (
+          <a
+            key={id}
+            hidden
+            ref={(link) => {
+              links.current[index] = link;
+            }}
+            className="monitor-link"
+            href={'#' + id}
+            onClick={(event) => onVisitWork(event, pan.current)}
+            aria-label={'Ver ' + label}
+          >
+            <span aria-hidden="true">↗</span>
+            <span className="monitor-label">{label}</span>
+          </a>
+        ))}
+    </>
   );
 }

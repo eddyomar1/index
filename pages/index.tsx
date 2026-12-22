@@ -1,10 +1,11 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import type { GetStaticProps } from 'next';
+import { useRef, useState } from 'react';
 import Head from 'next/head';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
-import Horizon, { ScrollEdge } from '@/components/Horizon';
+import Horizon, { type HorizonHandle, ScrollEdge } from '@/components/Horizon';
 import Ambience from '@/components/Ambience';
 import PortfolioLab from '@/components/PortfolioLab';
 import FeaturedProjects from '@/components/FeaturedProjects';
@@ -12,6 +13,7 @@ import { featuredProjects } from '@/lib/projectCases';
 import { portfolioGithub, portfolioEmail, portfolioUrl } from '@/lib/portfolio';
 import TowerLights from '@/components/TowerLights';
 import Header from '@/components/Header';
+import WorkshopReturn from '@/components/WorkshopReturn';
 import IndustrialProjects from '@/components/IndustrialProjects';
 import ProjectsList from '@/components/ProjectsList';
 
@@ -97,6 +99,9 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
 };
 
 export default function HomePage({ industrialImages }: HomePageProps) {
+  const horizon = useRef<HorizonHandle>(null);
+  const [visitedWork, setVisitedWork] = useState<string | null>(null);
+  const openWorkshop = () => horizon.current?.openWorkshop();
   return (
     <>
       <Head>
@@ -179,7 +184,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               >
                 GitHub <span aria-hidden="true">↗</span>
               </a>
-              <Horizon />
+              <Horizon ref={horizon} onVisit={setVisitedWork} />
             </div>
           </div>
           <div className="frame sound-row">
@@ -204,18 +209,46 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               <FeaturedProjects projects={featuredProjects} />
             </div>
           </div>
-          <div id="catalogo" className="section-shell">
-            <h3 className="mb-6 text-3xl font-bold tracking-tight">Catálogo de proyectos</h3>
+          <div
+            id="catalogo"
+            className="section-shell"
+            tabIndex={-1}
+            role="region"
+            aria-labelledby="catalogo-title"
+          >
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4">
+              <h3 id="catalogo-title" className="text-3xl font-bold tracking-tight">
+                Catálogo de proyectos
+              </h3>
+              {visitedWork === 'catalogo' && <WorkshopReturn openWorkshop={openWorkshop} />}
+            </div>
             <ProjectsList />
           </div>
         </section>
-        <section className="border-y border-slate-900/10 bg-white/65" id="electronica">
+        <section
+          className="border-y border-slate-900/10 bg-white/65"
+          id="electronica"
+          tabIndex={-1}
+          aria-label="Electrónica industrial"
+        >
           <div className="section-shell">
             <SectionHeading eyebrow="02 / Experiencia" title="Electrónica industrial">
               He participado en el montaje, cableado y protección de tableros eléctricos. Aquí
               puedes ver parte del proceso.
             </SectionHeading>
-            <IndustrialProjects images={industrialImages} />
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              className="mb-8 min-h-11 rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-violet-900"
+              onClick={openWorkshop}
+            >
+              Abrir taller interactivo
+            </button>
+            <IndustrialProjects
+              images={industrialImages}
+              visitedWork={visitedWork}
+              openWorkshop={openWorkshop}
+            />
           </div>
         </section>
 

@@ -90,3 +90,24 @@ cielo. El control de pausa también detiene el taller.
 La vegetación próxima combina troncos cilíndricos y capas curvas radiales. El shader flexiona las puntas en función de la distancia a la cámara. Las rocas usan mallas cerradas. El segundo tramo de cielo excluye el disco solar. La persiana del taller sube en la aproximación final, después de dejar atrás el horizonte.
 
 La puerta tiene cuatro cristales sobre dos paneles. Las ventanas laterales muestran estantes y equipos detrás del vidrio. En WebGL, `lib/workshop.ts` actualiza la textura interior hasta 18 veces por segundo. El cautín, los cables y la mesa se componen una vez. Las señales se recortan dentro de cada pantalla y el vapor se superpone sin desplazar el fondo. Los cuatro cristales de la puerta dejan ver el taller detrás del gato. Con movimiento reducido, el taller conserva una vista estática. En vertical se puede arrastrar o usar las flechas para explorar la mesa. El recorrido alternativo Canvas 2D conserva su ilustración simplificada.
+
+## Navegación del taller
+
+El enlace a `#electronica` cierra el diálogo y enfoca la sección antes de que
+el navegador siga el fragmento. El botón de la sección usa
+`HorizonHandle.openWorkshop()` para abrir el mismo diálogo sin recorrer el
+sendero. Al cerrar, el navegador devuelve el foco al botón que lo abrió.
+La sección y sus trabajos siguen disponibles en el HTML exportado.
+
+La pantalla de código usa el punto (260, 312) y el monitor de señales usa
+(365, 312) en la cuadrícula de 630 unidades del taller. Three.js proyecta
+los dos puntos con la cámara activa al montar la
+escena, cambiar el tamaño o desplazar la mesa. El enlace HTML conserva un
+área mínima de 44 × 44 píxeles. Se oculta si sale del encuadre o falta la ficha
+de destino. En Canvas 2D se mantiene el enlace general a electrónica.
+
+Al abrir la ficha, `Horizon` guarda el desplazamiento horizontal de `Trail`.
+Un nuevo paseo empieza con la mesa centrada. Recargar borra el encuadre.
+El catálogo o la ficha visitada desde la escena muestra «Volver al taller». Al reabrirlo
+se crea otra escena con el mismo desplazamiento relativo. El reloj de las
+animaciones vuelve al instante de entrada.

@@ -457,7 +457,7 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   interior.magFilter = T.NearestFilter;
   interior.generateMipmaps = false;
   interior.minFilter = T.LinearFilter;
-  put(square, paint(interior), 0, 1.35, 28.3, 4.65, 4.65);
+  const desk = put(square, paint(interior), 0, 1.35, 28.3, 4.65, 4.65);
   lamp(-0.99, 1.73, 28.2, 0.68);
   lamp(0, 3.0, 28.21, 0.82);
   box(timber, 0, -0.075, 26.3, 12, 0.14, 2);
@@ -654,6 +654,14 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   }
   return {
     draw,
+    monitorPosition(x: number, y: number) {
+      const point = new T.Vector3(x / 630 - 0.5, 0.5 - y / 630, 0);
+      desk.localToWorld(point).project(camera);
+      return {
+        x: ((point.x + 1) * canvas.clientWidth) / 2,
+        y: ((1 - point.y) * canvas.clientHeight) / 2,
+      };
+    },
     resize() {
       renderer.setSize(canvas.width, canvas.height, false);
     },

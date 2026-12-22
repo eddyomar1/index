@@ -945,7 +945,11 @@ html:has(.horizon[open]) {
   justify-content: flex-end;
   pointer-events: none;
 }
-.trail-actions button {
+.trail-actions a {
+  display: inline-flex;
+  align-items: center;
+}
+.trail-actions :is(button, a) {
   pointer-events: auto;
   min-height: 44px;
   background: #060921d9;
@@ -954,7 +958,7 @@ html:has(.horizon[open]) {
   padding: 0.7rem 1rem;
   font-size: 0.85rem;
 }
-.trail-actions button:is(:hover, :focus-visible) {
+.trail-actions :is(button, a):is(:hover, :focus-visible) {
   background: #352963;
   outline: 2px solid white;
 }
@@ -983,4 +987,41 @@ html:has(.horizon[open]) {
   padding: 0.65rem 0.9rem;
   font-size: 0.78rem;
   white-space: nowrap;
+}
+
+.monitor-link:not([hidden]) {
+  left: var(--monitor-x);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #affff8;
+}
+.monitor-link span:first-child {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #07142d;
+  border: 1px solid currentColor;
+  box-shadow: 0 0 10px #57eded80;
+  font-weight: bold;
+}
+.monitor-label {
+  transform: translateX(clamp(5rem - var(--monitor-x), 0px, 100vw - 5rem - var(--monitor-x)));
+  position: absolute;
+  bottom: 100%;
+  background: #07142d;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 1rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+.monitor-link:is(:hover, :focus-visible) .monitor-label {
+  visibility: visible;
 }

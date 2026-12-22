@@ -47,10 +47,14 @@ libre y las colisiones siguen pendientes.
 - [ ] Mantener enlaces HTML directos a la información profesional.
 - [ ] Conectar ubicaciones conservando el contexto de exploración.
 
-### 4. Espacios de trabajo — pendiente
+### 4. Espacios de trabajo — en curso
 
 - [ ] Crear el interior de la cabaña para presentación y biografía.
-- [ ] Crear el taller de electrónica con proyectos reales y confirmados.
+- [x] Conectar el taller interactivo con la sección de electrónica industrial en ambos sentidos.
+- [x] Vincular el monitor de señales al trabajo de monitoreo y control.
+- [x] Permitir el regreso al taller desde la ficha sin perder el encuadre de la mesa.
+- [x] Vincular la pantalla de código con el catálogo de software.
+- [ ] Dar acceso al catálogo desde el taller alternativo Canvas 2D.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.

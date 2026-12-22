@@ -97,6 +97,13 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
     },
     [],
   );
+  function visitWork(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
+    if (!target) return;
+    dialog.current?.close();
+    target.focus({ preventScroll: true });
+  }
   const tour = scene === 'trail';
   const workshop = scene === 'workshop';
   const finish = useCallback(() => setScene('workshop'), []);
@@ -227,6 +234,7 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
             paused={paused}
             workshop={workshop}
             onFinish={finish}
+            onVisitWork={visitWork}
           />
         )}
         {active && scene !== 'lake' && sound && (
@@ -242,14 +250,7 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
         )}
         <div className="trail-actions">
           {workshop && (
-            <a
-              href="#electronica"
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                dialog.current?.close();
-                document.getElementById('electronica')?.focus({ preventScroll: true });
-              }}
-            >
+            <a href="#electronica" onClick={visitWork}>
               Ver trabajos de electrónica
             </a>
           )}

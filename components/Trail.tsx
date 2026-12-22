@@ -9,13 +9,16 @@ export default function Trail({
   paused,
   workshop,
   onFinish,
+  onVisitWork,
 }: {
   audio: ReturnType<typeof createMeow> | null;
   paused: boolean;
   workshop: boolean;
   onFinish: () => void;
+  onVisitWork: React.MouseEventHandler<HTMLAnchorElement>;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const monitor = useRef<HTMLAnchorElement>(null);
   const pan = useRef(0);
   const elapsed = useRef(0);
   useEffect(() => {
@@ -75,6 +78,15 @@ export default function Trail({
       if (!workshop && elapsed.current >= end) onFinish();
       else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
+    function positionMonitor() {
+      const link = monitor.current;
+      if (!link || !world || !surface) return;
+      const { x, y } = world.monitorPosition();
+      link.hidden =
+        x < 22 || x > surface.clientWidth - 22 || !document.getElementById('monitoreo-control');
+      link.style.setProperty('--monitor-x', x + 'px');
+      link.style.top = y + 'px';
+    }
     function sync() {
       if (!surface) return;
       audio?.stop();
@@ -85,11 +97,13 @@ export default function Trail({
       surface.height = Math.round(surface.clientHeight * ratio);
       if (!c) world?.resize();
       draw(performance.now());
+      positionMonitor();
     }
     let drag: number | undefined;
     function slide(distance: number) {
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
       world?.draw(elapsed.current, pan.current, reduced.matches);
+      positionMonitor();
     }
     function start(event: PointerEvent) {
       drag = event.clientX;
@@ -128,17 +142,32 @@ export default function Trail({
     };
   }, [audio, paused, workshop, onFinish, world, fallback]);
   return (
-    <canvas
-      key={String(fallback)}
-      style={workshop ? { touchAction: 'none' } : undefined}
-      className="trail"
-      ref={canvas}
-      role="img"
-      aria-label={
-        workshop
-          ? 'Taller de la cabaña. En pantallas estrechas, arrastra o usa las flechas para explorar la mesa.'
-          : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
-      }
-    />
+    <>
+      <canvas
+        key={String(fallback)}
+        style={workshop ? { touchAction: 'none' } : undefined}
+        className="trail"
+        ref={canvas}
+        role="img"
+        aria-label={
+          workshop
+            ? 'Taller de la cabaña. En pantallas estrechas, arrastra o usa las flechas para explorar la mesa.'
+            : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
+        }
+      />
+      {workshop && world && !fallback && (
+        <a
+          hidden
+          ref={monitor}
+          className="monitor-link"
+          href="#monitoreo-control"
+          onClick={onVisitWork}
+          aria-label="Ver trabajo de monitoreo y control"
+        >
+          <span aria-hidden="true">↗</span>
+          <span className="monitor-label">Monitoreo y control</span>
+        </a>
+      )}
+    </>
   );
 }

@@ -49,7 +49,8 @@ libre y las colisiones siguen pendientes.
 
 - [ ] Crear el interior de la cabaña para presentación y biografía.
 - [x] Conectar el taller interactivo con la sección de electrónica industrial en ambos sentidos.
-- [ ] Asociar un instrumento de la mesa con un trabajo documentado en la sección.
+- [x] Vincular el monitor de señales al trabajo de monitoreo y control.
+- [ ] Permitir el regreso al taller desde la ficha sin perder el encuadre de la mesa.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.

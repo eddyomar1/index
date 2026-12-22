@@ -23,6 +23,7 @@ const selectedWork = [
       'Mi experiencia en tableros incluye trabajos con dispositivos de protección y sus conexiones.',
   },
   {
+    id: 'monitoreo-control',
     image_path: '/img/industrial/industrial-17.jpeg',
     image_alt: 'Frente de tablero con luces indicadoras y un selector',
     title: 'Monitoreo y control',
@@ -45,7 +46,12 @@ export default function IndustrialProjects({ images }: { images: IndustrialImage
     <>
       <div className="grid gap-5 md:grid-cols-3">
         {workCards.map((project) => (
-          <article className="work-card" key={project.id ?? project.image_path}>
+          <article
+            className="work-card"
+            id={project.id}
+            tabIndex={project.id ? -1 : undefined}
+            key={project.id ?? project.image_path}
+          >
             <a
               href={withBasePath(project.image_path)}
               target="_blank"

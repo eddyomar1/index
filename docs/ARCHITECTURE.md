@@ -98,3 +98,9 @@ el navegador siga el fragmento. El botón de la sección usa
 `HorizonHandle.openWorkshop()` para abrir el mismo diálogo sin recorrer el
 sendero. Al cerrar, el navegador devuelve el foco al botón que lo abrió.
 La sección y sus trabajos siguen disponibles en el HTML exportado.
+
+El monitor de señales utiliza el punto (365, 312) de la cuadrícula de 630
+unidades del taller. Three.js lo proyecta con la cámara activa al montar la
+escena, cambiar el tamaño o desplazar la mesa. El enlace HTML conserva un
+área mínima de 44 × 44 píxeles. Se oculta si sale del encuadre o falta la ficha
+de monitoreo. En Canvas 2D se mantiene el enlace general a electrónica.

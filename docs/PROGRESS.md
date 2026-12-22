@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-22 UTC — monitor interactivo del taller
+
+- Vinculé el [monitor de señales](reviews/monitor.png) con la [ficha de monitoreo y control](reviews/monitoreo.png) mediante la cámara de Three.js. El acceso general a electrónica se mantiene en las dos versiones del taller.
+- Pasaron las pruebas, ESLint, formato, seguridad y exportación para /index. Chromium verificó la salida y regreso del indicador al desplazar la mesa, el toque en 390 × 844 con movimiento reducido, el teclado en 1280 × 720 y el foco en ambos destinos. Sin errores de consola.
+- Falta la referencia visual oficial. El siguiente objetivo es volver desde la ficha al encuadre anterior del taller.
+
 ## 2026-12-21 — del taller a los trabajos de electrónica
 
 - Desde master 940180b, el [taller](reviews/taller-electronica.png) enlaza a la [sección profesional](reviews/electronica-taller.png). El botón de esa sección abre directamente el taller.

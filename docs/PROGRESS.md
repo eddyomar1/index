@@ -141,3 +141,15 @@
 - Centralicé los 20 recortes de Three.js y añadí el lago y el meteoro a la verificación de los ocho recursos exportados. La fachada se valida píxel a píxel dejando libres la puerta y las dos ventanas.
 - Pasaron las 18 pruebas, ESLint y la exportación para /index. En Brave revisé el bosque y el gato en 1024 × 640, el taller y el lago en 390 × 844, el interruptor del maullido, la pausa y Escape. La consola quedó sin avisos ni errores.
 - El panorama móvil conserva márgenes oscuros arriba y abajo. Revisar el encuadre vertical sin perder la torre ni distorsionar el arte.
+
+## 2026-12-21 — panorama vertical a pantalla completa
+
+- Partí de master 940180b con las fusiones #36 y #37. Eliminé el límite de ancho y la máscara vertical que dejaban franjas oscuras. La vista inicial muestra la cabaña y la torre. El reflejo del lago se descubre al desplazarse hacia la izquierda.
+- Pasaron las pruebas, ESLint, formato, seguridad y la exportación para /index. En Chromium comprobé flechas, giro y Escape en 390 × 844, 1280 × 720 y 320 × 640. En el último tamaño probé movimiento reducido. Sin errores de consola.
+- [Captura vertical](reviews/panorama-vertical.png). Falta la referencia artística oficial. Queda pendiente indicar cómo desplazarse en móvil.
+
+## 2026-12-21 — pista para explorar el lago
+
+- Amplié el PR #38 con una [pista temporal](reviews/pista-panorama.png) en vertical. Desaparece al desplazarse más de ocho píxeles o tras cinco segundos. Incluye instrucciones de teclado para lectores de pantalla.
+- Pasaron pruebas, ESLint, formato, seguridad y exportación de /index. Chromium verificó el gesto táctil en 390 × 844, el temporizador con movimiento reducido en 320 × 640, la ausencia de la pista en 1280 × 720, las flechas y Escape. La consola quedó sin errores.
+- Sigue pendiente la referencia oficial. El siguiente objetivo es enlazar el taller con los trabajos reales de electrónica.

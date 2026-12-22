@@ -31,6 +31,8 @@ libre y las colisiones siguen pendientes.
 
 - [x] Añadir un pulso tenue a las luces rojas de navegación ya dibujadas en la portada de escritorio.
 - [x] Alinear los siete halos de la torre en la portada de escritorio y el panorama.
+- [x] Llenar la pantalla en vertical y conservar el desplazamiento al girar el dispositivo.
+- [x] Indicar el desplazamiento horizontal al entrar en el panorama vertical.
 - [ ] Reproducir la composición de la referencia en el exterior principal.
 - [x] Comparar la baliza superior a escala 1× y 3× en el [ensayo local](baliza.html).
 - [ ] Mantener la torre de telecomunicaciones con su celosía, antenas y luces rojas.
@@ -72,7 +74,8 @@ libre y las colisiones siguen pendientes.
 
 ## Próximo objetivo
 
-Conseguir la referencia oficial en docs/references/world-reference.webp. Una vez
-disponible, comparar la escena publicada con ella y diseñar el exterior inicial
-antes de añadir movimiento o nuevos espacios. Mientras falte, no se sustituirá
-por una imagen generada ni se fijará una composición nueva.
+Conectar el taller con la sección existente de electrónica industrial (#electronica).
+Comprobar que el foco llegue a los proyectos y que se pueda volver al taller.
+
+La comparación artística sigue pendiente hasta disponer de la referencia
+oficial en docs/references/world-reference.webp.

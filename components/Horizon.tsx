@@ -94,12 +94,31 @@ export default function Horizon() {
   const [active, setActive] = useState(false);
   const [paused, setPaused] = useState(false);
   const view = useRef<HTMLDivElement | null>(null);
+  const [hintDismissed, setHintDismissed] = useState(false);
+  const showHint = active && scene === 'lake' && !hintDismissed;
+  useEffect(() => {
+    const node = view.current;
+    if (!node || !showHint) return;
+    const start = node.scrollLeft;
+    const dismiss = () => setHintDismissed(true);
+    const onScroll = () => {
+      // Ignore the initial scroll event from positioning the cabin.
+      if (Math.abs(node.scrollLeft - start) > 8) dismiss();
+    };
+    const timer = window.setTimeout(dismiss, 5000);
+    node.addEventListener('scroll', onScroll);
+    return () => {
+      window.clearTimeout(timer);
+      node.removeEventListener('scroll', onScroll);
+    };
+  }, [showHint]);
+
   // Position the cabin on first mount only. Pausing must keep the current view.
   const mountView = useCallback((node: HTMLDivElement | null) => {
     view.current = node;
     if (node)
       node.scrollLeft =
-        (node.scrollWidth - node.clientWidth) * (node.clientHeight > node.clientWidth ? 0.955 : 1);
+        (node.scrollWidth - node.clientWidth) * (node.clientHeight > node.clientWidth ? 0.97 : 1);
   }, []);
   useEffect(() => {
     const node = view.current;
@@ -135,6 +154,7 @@ export default function Horizon() {
             audio.current = null;
           }
           setSound(audio.current);
+          setHintDismissed(false);
           setActive(true);
           setPaused(false);
           setScene(
@@ -225,6 +245,12 @@ export default function Horizon() {
           >
             {muted ? 'Activar maullido' : 'Silenciar maullido'}
           </button>
+        )}
+        {showHint && (
+          <p className="panorama-hint" role="status">
+            <span aria-hidden="true">↔ </span>Desliza para explorar
+            <span className="sr-only"> o usa las flechas izquierda y derecha.</span>
+          </p>
         )}
         <div className="trail-actions">
           <button

@@ -827,15 +827,10 @@ html:has(.horizon[open]) {
 .panorama {
   position: relative;
   overflow: hidden;
-  width: max(100%, min(270vw, 250.063dvh));
+  width: max(100%, calc(100dvh * 1983 / 793));
   aspect-ratio: 1983/793;
   flex: none;
   background-size: 100% 100%;
-}
-@media (max-aspect-ratio: 3/4) {
-  .panorama {
-    mask-image: linear-gradient(transparent, black 5%, black 96%, transparent);
-  }
 }
 @media (max-width: 760px) {
   .intro .horizon-start {
@@ -966,6 +961,17 @@ html:has(.horizon[open]) {
 .motion-control.touring {
   display: grid;
 }
+.panorama-hint {
+  display: none;
+  pointer-events: none;
+  margin: 0;
+}
+@media (orientation: portrait) {
+  .panorama-hint {
+    display: block;
+  }
+}
+.panorama-hint,
 .meow-toggle {
   position: absolute;
   top: max(1rem, env(safe-area-inset-top));

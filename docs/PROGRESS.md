@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-23 — pista para explorar la mesa
+
+- Partí de master 78a193b tras la fusión del PR #40. La [pista de la mesa](reviews/pista-mesa.png) aparece en vertical al cargar el taller. Se descarta al desplazar la mesa o tras cinco segundos y no se repite al volver desde el catálogo.
+- Pasaron npm test, ESLint, seguridad, formato y exportación para /index. En Chromium con movimiento reducido probé WebGL y Canvas 2D en 390 × 844, escritorio en 1280 × 720, giro, flechas, temporizador, regreso y Escape. No hubo errores de consola en las pruebas finales.
+- Un arrastre sintético sin intervalos seguido de toque agotó el tiempo de navegación. Con eventos espaciados 32 ms funcionó incluso sin pausa antes del toque. Pendientes la comprobación física y la referencia oficial.
+
 ## 2026-12-23 — foco al perder WebGL
 
 - Reproduje la pérdida del foco al sustituir el lienzo en el taller. Ahora se recupera el [enlace seleccionado](reviews/foco-taller.png) o su equivalente en el menú si falla la imagen. Se respeta cualquier control elegido durante la carga.

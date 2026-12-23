@@ -81,6 +81,8 @@ export default function Horizon({
   ref?: Ref<HorizonHandle>;
   onVisit: (id: string) => void;
 }) {
+  const [deskHintSeen, setDeskHintSeen] = useState(false);
+  const dismissDeskHint = useCallback(() => setDeskHintSeen(true), []);
   const [workshopPan, setWorkshopPan] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
@@ -260,6 +262,8 @@ export default function Horizon({
         {active && scene !== 'lake' && (
           <Trail
             initialPan={workshopPan}
+            hintSeen={deskHintSeen}
+            dismissHint={dismissDeskHint}
             audio={muted ? null : sound}
             paused={paused}
             workshop={workshop}

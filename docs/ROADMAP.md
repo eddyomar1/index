@@ -79,10 +79,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Conservar la navegación por teclado al perder WebGL en el paseo o en el taller.
 
+- [x] Mostrar una pista temporal al explorar la mesa en vertical.
+
 ## Próximo objetivo
 
-Añadir una indicación breve para descubrir el desplazamiento de la mesa en
-pantallas estrechas sin tapar los enlaces de los monitores.
+Comprobar en un móvil físico los toques inmediatamente después de arrastrar
+la mesa y ajustar la navegación si se pierden pulsaciones.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

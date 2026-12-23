@@ -1,5 +1,23 @@
 # Registro de avance
 
+## 2026-12-23 — foco al perder WebGL
+
+- Reproduje la pérdida del foco al sustituir el lienzo en el taller. Ahora se recupera el [enlace seleccionado](reviews/foco-taller.png) o su equivalente en el menú si falla la imagen. Se respeta cualquier control elegido durante la carga.
+- Con WEBGL_lose_context en Chromium comprobé el taller desplazado en 390 × 844 y el paseo en 1280 × 720. La primera prueba de escritorio agotó el tiempo antes de simular la pérdida. Al repetir desde el primer fotograma, Canvas 2D continuó el recorrido y permitió pausar, reanudar y abrir el catálogo con Enter. Pasaron las pruebas, ESLint, formato, seguridad y la exportación para /index.
+- La referencia oficial sigue ausente. Siguiente objetivo, facilitar el descubrimiento de la mesa desplazable.
+
+## 2026-12-23 UTC — recuperación del taller
+
+- El [menú sin imagen](reviews/taller-sin-imagen.png) conserva ambos destinos al fallar studio.webp. Tras [recuperar la imagen](reviews/taller-recuperado.png) el foco vuelve al primer monitor visible si seguía en el menú.
+- Pasaron las pruebas, ESLint, formato, seguridad y exportación para /index. En Chromium sin WebGL (390 × 844 y 1280 × 720) y con WebGL (390 × 844) bloqueé la ilustración, comprobé ambos destinos, el regreso, dos reintentos y Escape. La consola solo registró los bloqueos simulados.
+- Sigue pendiente la referencia oficial. Próxima prueba prevista con pérdida del contexto WebGL durante la visita.
+
+## 2026-12-22 — taller sin WebGL
+
+- Tras la fusión de #38 y #39 en master, Canvas 2D muestra la ilustración del taller con sus dos enlaces, en [móvil](reviews/canvas-taller.png) y [escritorio](reviews/canvas-escritorio.png). La mesa es estática y admite desplazamiento.
+- Pasaron las pruebas, ESLint, seguridad, formato y exportación para /index. En Chromium sin WebGL, a 390 × 844 y 1280 × 720, comprobé los dos destinos, foco, regreso, búsqueda, pausa y reanudación del paseo. No se solicitaron las texturas del bosque ni del gato. También verifiqué la navegación WebGL en móvil. Sin errores de consola.
+- Falta la referencia oficial. Si no carga studio.webp se conserva la escena simplificada. Queda pendiente dar acceso directo a ambos destinos también en ese caso.
+
 ## 2026-12-22 — acceso al catálogo desde el taller
 
 - Los [dos monitores](reviews/monitores.png) comparten el cálculo de posición. El izquierdo abre el [catálogo de software](reviews/catalogo-taller.png) y el derecho lleva a Monitoreo y control. Ambos destinos ofrecen el regreso al taller.

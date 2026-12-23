@@ -54,7 +54,8 @@ libre y las colisiones siguen pendientes.
 - [x] Vincular el monitor de señales al trabajo de monitoreo y control.
 - [x] Permitir el regreso al taller desde la ficha sin perder el encuadre de la mesa.
 - [x] Vincular la pantalla de código con el catálogo de software.
-- [ ] Dar acceso al catálogo desde el taller alternativo Canvas 2D.
+- [x] Ofrecer los dos monitores interactivos y el regreso al taller en Canvas 2D.
+- [x] Mantener los enlaces del taller al fallar la imagen y durante el reintento.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.
@@ -76,10 +77,12 @@ libre y las colisiones siguen pendientes.
 - [ ] Añadir descubrimientos solo cuando aporten información profesional.
 - [ ] Mantener la exportación estática, SEO y rutas de GitHub Pages.
 
+- [x] Conservar la navegación por teclado al perder WebGL en el paseo o en el taller.
+
 ## Próximo objetivo
 
-Conectar el taller con la sección existente de electrónica industrial (#electronica).
-Comprobar que el foco llegue a los proyectos y que se pueda volver al taller.
+Añadir una indicación breve para descubrir el desplazamiento de la mesa en
+pantallas estrechas sin tapar los enlaces de los monitores.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

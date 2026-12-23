@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { canvasWorkshop } from '@/lib/canvasWorkshop';
 import { renderTrail } from '@/lib/trail';
 import type { createMeow } from '@/lib/meow';
 import type { createWorld } from '@/lib/world';
@@ -34,6 +35,26 @@ export default function Trail({
     elapsed.current = workshop ? end : 0;
   }, [workshop]);
 
+  const menu = useRef<HTMLElement>(null);
+  const pendingFocus = useRef<string | null>(null);
+  function restoreFocus(container: HTMLElement | null) {
+    const hash = pendingFocus.current;
+    pendingFocus.current = null;
+    // Never override a choice made while the replacement canvas was loading.
+    if (!hash || !container || document.activeElement !== document.body) return;
+    const targets = Array.from(
+      container.querySelectorAll<HTMLAnchorElement>(
+        '.monitor-link:not([hidden]), .workshop-menu a',
+      ),
+    );
+    (targets.find((link) => link.hash === hash) ?? targets[0])?.focus({ preventScroll: true });
+  }
+  const [available, setAvailable] = useState<typeof monitors | null>(null);
+  useEffect(() => {
+    if (available) restoreFocus(menu.current);
+  }, [available]);
+  const [retrying, setRetrying] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [fallback, setFallback] = useState(false);
   const [world, setWorld] = useState<Awaited<ReturnType<typeof createWorld>> | null>(null);
   useEffect(() => {
@@ -42,11 +63,27 @@ export default function Trail({
     let live = true;
     let destroy: (() => void) | undefined;
     function lost() {
-      if (live) setFallback(true);
+      if (!live) return;
+      const focused = links.current.find((link) => link && link === document.activeElement);
+      pendingFocus.current =
+        focused?.hash ??
+        (document.activeElement?.matches('.meow-toggle, .motion-control:not(.touring)')
+          ? '#catalogo'
+          : null);
+      setFallback(true);
     }
     node.addEventListener('webglcontextlost', lost);
-    import('@/lib/world')
-      .then(({ createWorld }) => (live ? createWorld(node) : undefined))
+    // Skip the 3D bundle and its texture downloads on unsupported devices.
+    Promise.resolve()
+      .then(async () => {
+        if (!live) return;
+        if (!node.getContext('webgl2', { alpha: true, antialias: false })) {
+          lost();
+          return;
+        }
+        const { createWorld } = await import('@/lib/world');
+        if (live) return createWorld(node);
+      })
       .then((scene) => {
         if (!scene) return;
         if (!live) {
@@ -68,6 +105,25 @@ export default function Trail({
     const c = fallback ? surface?.getContext('2d') : null;
     if (!surface || (!c && !world)) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desk =
+      c && workshop
+        ? canvasWorkshop(
+            c,
+            () => {
+              sync();
+              restoreFocus(surface.closest('dialog'));
+              if (menu.current?.contains(document.activeElement)) {
+                links.current.find((link) => link && !link.hidden)?.focus();
+              }
+              setRetrying(false);
+              setAvailable(null);
+            },
+            () => {
+              setRetrying(false);
+              setAvailable(monitors.filter(({ id }) => document.getElementById(id)));
+            },
+          )
+        : null;
     let last = 0,
       frame = 0;
     function draw(now: number) {
@@ -79,20 +135,26 @@ export default function Trail({
       else if (last)
         elapsed.current = Math.min(end, elapsed.current + Math.min(now - last, 100) / 1000);
       last = now;
-      if (c) renderTrail(c, elapsed.current, reduced.matches);
-      else world?.draw(elapsed.current, pan.current, reduced.matches);
+      if (c) {
+        if (!desk?.draw(pan.current)) renderTrail(c, elapsed.current, reduced.matches);
+      } else world?.draw(elapsed.current, pan.current, reduced.matches);
       if (workshop && (c || reduced.matches)) return;
       if (!paused && !document.hidden && !c) audio?.sync(elapsed.current);
-      if (!workshop && elapsed.current >= end) onFinish();
-      else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
+      if (!workshop && elapsed.current >= end) {
+        // The static workshop hides the tour's pause button on arrival.
+        if (c && document.activeElement?.matches('.motion-control'))
+          pendingFocus.current = '#catalogo';
+        onFinish();
+      } else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
     function positionMonitors() {
-      if (!world || !surface || !workshop || fallback) return;
+      const projection = fallback ? desk : world;
+      if (!projection || !surface || !workshop) return;
       const width = surface.clientWidth;
       monitors.forEach((monitor, index) => {
         const link = links.current[index];
         if (!link) return;
-        const { x, y } = world.monitorPosition(monitor.x, monitor.y);
+        const { x, y } = projection.monitorPosition(monitor.x, monitor.y);
         link.hidden = x < 22 || x > width - 22 || !document.getElementById(monitor.id);
         link.style.setProperty('--monitor-x', x + 'px');
         link.style.top = y + 'px';
@@ -113,7 +175,8 @@ export default function Trail({
     let drag: number | undefined;
     function slide(distance: number) {
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
-      world?.draw(elapsed.current, pan.current, reduced.matches);
+      if (desk) desk.draw(pan.current);
+      else world?.draw(elapsed.current, pan.current, reduced.matches);
       positionMonitors();
     }
     function start(event: PointerEvent) {
@@ -132,7 +195,7 @@ export default function Trail({
         slide(event.key === 'ArrowLeft' ? -0.35 : 0.35);
       }
     }
-    if (workshop && !c) {
+    if (workshop) {
       surface.addEventListener('pointerdown', start);
       surface.addEventListener('pointermove', move);
       window.addEventListener('keydown', key);
@@ -144,6 +207,7 @@ export default function Trail({
     return () => {
       audio?.stop();
       cancelAnimationFrame(frame);
+      desk?.dispose();
       surface.removeEventListener('pointerdown', start);
       surface.removeEventListener('pointermove', move);
       window.removeEventListener('keydown', key);
@@ -151,13 +215,15 @@ export default function Trail({
       window.removeEventListener('resize', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [audio, paused, workshop, onFinish, world, fallback]);
+  }, [audio, paused, workshop, onFinish, world, fallback, attempt]);
   return (
     <>
       <canvas
         key={String(fallback)}
+        aria-hidden={workshop && available !== null}
         style={workshop ? { touchAction: 'none' } : undefined}
         className="trail"
+        data-renderer={fallback ? 'canvas' : 'webgl'}
         ref={canvas}
         role="img"
         aria-label={
@@ -166,9 +232,33 @@ export default function Trail({
             : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
         }
       />
+      {workshop && available && (
+        <nav ref={menu} className="workshop-menu" aria-label="Proyectos del taller">
+          <p role="status">
+            {retrying
+              ? 'Cargando la imagen del taller…'
+              : 'No se pudo cargar la imagen del taller.'}
+          </p>
+          {available.map(({ id, label }) => (
+            <a key={id} href={'#' + id} onClick={(event) => onVisitWork(event, pan.current)}>
+              {label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+          <button
+            type="button"
+            aria-disabled={retrying}
+            onClick={() => {
+              if (retrying) return;
+              setRetrying(true);
+              setAttempt((value) => value + 1);
+            }}
+          >
+            Reintentar carga
+          </button>
+        </nav>
+      )}
       {workshop &&
-        world &&
-        !fallback &&
+        (world || fallback) &&
         monitors.map(({ id, label }, index) => (
           <a
             key={id}

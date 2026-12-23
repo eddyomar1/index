@@ -36,7 +36,23 @@ export default function Trail({
   }, [workshop]);
 
   const menu = useRef<HTMLElement>(null);
+  const pendingFocus = useRef<string | null>(null);
+  function restoreFocus(container: HTMLElement | null) {
+    const hash = pendingFocus.current;
+    pendingFocus.current = null;
+    // Never override a choice made while the replacement canvas was loading.
+    if (!hash || !container || document.activeElement !== document.body) return;
+    const targets = Array.from(
+      container.querySelectorAll<HTMLAnchorElement>(
+        '.monitor-link:not([hidden]), .workshop-menu a',
+      ),
+    );
+    (targets.find((link) => link.hash === hash) ?? targets[0])?.focus({ preventScroll: true });
+  }
   const [available, setAvailable] = useState<typeof monitors | null>(null);
+  useEffect(() => {
+    if (available) restoreFocus(menu.current);
+  }, [available]);
   const [retrying, setRetrying] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [fallback, setFallback] = useState(false);
@@ -47,7 +63,14 @@ export default function Trail({
     let live = true;
     let destroy: (() => void) | undefined;
     function lost() {
-      if (live) setFallback(true);
+      if (!live) return;
+      const focused = links.current.find((link) => link && link === document.activeElement);
+      pendingFocus.current =
+        focused?.hash ??
+        (document.activeElement?.matches('.meow-toggle, .motion-control:not(.touring)')
+          ? '#catalogo'
+          : null);
+      setFallback(true);
     }
     node.addEventListener('webglcontextlost', lost);
     // Skip the 3D bundle and its texture downloads on unsupported devices.
@@ -88,6 +111,7 @@ export default function Trail({
             c,
             () => {
               sync();
+              restoreFocus(surface.closest('dialog'));
               if (menu.current?.contains(document.activeElement)) {
                 links.current.find((link) => link && !link.hidden)?.focus();
               }
@@ -116,8 +140,12 @@ export default function Trail({
       } else world?.draw(elapsed.current, pan.current, reduced.matches);
       if (workshop && (c || reduced.matches)) return;
       if (!paused && !document.hidden && !c) audio?.sync(elapsed.current);
-      if (!workshop && elapsed.current >= end) onFinish();
-      else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
+      if (!workshop && elapsed.current >= end) {
+        // The static workshop hides the tour's pause button on arrival.
+        if (c && document.activeElement?.matches('.motion-control'))
+          pendingFocus.current = '#catalogo';
+        onFinish();
+      } else if (!paused && !document.hidden) frame = requestAnimationFrame(draw);
     }
     function positionMonitors() {
       const projection = fallback ? desk : world;

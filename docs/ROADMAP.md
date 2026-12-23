@@ -77,10 +77,12 @@ libre y las colisiones siguen pendientes.
 - [ ] Añadir descubrimientos solo cuando aporten información profesional.
 - [ ] Mantener la exportación estática, SEO y rutas de GitHub Pages.
 
+- [x] Conservar la navegación por teclado al perder WebGL en el paseo o en el taller.
+
 ## Próximo objetivo
 
-Probar la pérdida de contexto WebGL durante el paseo y dentro del taller.
-Comprobar que Canvas 2D conserve el encuadre y el acceso a ambos destinos.
+Añadir una indicación breve para descubrir el desplazamiento de la mesa en
+pantallas estrechas sin tapar los enlaces de los monitores.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

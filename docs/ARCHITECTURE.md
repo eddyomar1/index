@@ -122,3 +122,8 @@ Si falla `studio.webp`, el taller muestra una lista de los destinos disponibles
 en la página. El reintento conserva la lista hasta recuperar la imagen. Si
 el foco sigue en el menú, pasa al primer monitor visible cuando carga la mesa.
 El desmontaje libera los eventos de carga y de error de la imagen.
+
+Si WebGL pierde el contexto, `Trail` registra el destino del monitor que
+tenía el foco. Al cargar la mesa en Canvas 2D o aparecer el menú alternativo,
+intenta enfocar ese mismo destino sin desplazar la página. Si el visitante
+ya eligió otro control durante la transición, se respeta su elección.

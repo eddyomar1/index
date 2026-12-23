@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-23 — foco al perder WebGL
+
+- Reproduje la pérdida del foco al sustituir el lienzo en el taller. Ahora se recupera el [enlace seleccionado](reviews/foco-taller.png) o su equivalente en el menú si falla la imagen. Se respeta cualquier control elegido durante la carga.
+- Con WEBGL_lose_context en Chromium comprobé el taller desplazado en 390 × 844 y el paseo en 1280 × 720. La primera prueba de escritorio agotó el tiempo antes de simular la pérdida. Al repetir desde el primer fotograma, Canvas 2D continuó el recorrido y permitió pausar, reanudar y abrir el catálogo con Enter. Pasaron las pruebas, ESLint, formato, seguridad y la exportación para /index.
+- La referencia oficial sigue ausente. Siguiente objetivo, facilitar el descubrimiento de la mesa desplazable.
+
 ## 2026-12-23 UTC — recuperación del taller
 
 - El [menú sin imagen](reviews/taller-sin-imagen.png) conserva ambos destinos al fallar studio.webp. Tras [recuperar la imagen](reviews/taller-recuperado.png) el foco vuelve al primer monitor visible si seguía en el menú.

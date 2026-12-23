@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-23 — gestos rápidos de la mesa
+
+- Reproduje el toque sin clic y el salto provocado por un segundo dedo. El lienzo conserva un solo puntero y los monitores siguen siendo enlaces nativos.
+- En Chromium a 390 × 844 pasaron seis arrastres rápidos alternados con toque inmediato y regreso en Canvas 2D, un arrastre con toque en WebGL, la prueba de dos dedos y la cancelación. Verifiqué también escritorio a 1280 × 720 y giro a vertical. Sin errores de consola. El controlador gráfico avisó de esperas durante la captura WebGL.
+- Pasaron las pruebas, ESLint, seguridad, formato y la exportación para /index. ADB no detectó teléfonos. Quedan pendientes la validación física y la referencia oficial.
+
 ## 2026-12-23 — pista para explorar la mesa
 
 - Partí de master 78a193b tras la fusión del PR #40. La [pista de la mesa](reviews/pista-mesa.png) aparece en vertical al cargar el taller. Se descarta al desplazar la mesa o tras cinco segundos y no se repite al volver desde el catálogo.

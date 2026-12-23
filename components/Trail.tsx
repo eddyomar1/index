@@ -195,7 +195,7 @@ export default function Trail({
       draw(performance.now());
       positionMonitors();
     }
-    let drag: number | undefined;
+    let drag: { pointerId: number; x: number } | undefined;
     function slide(distance: number) {
       if (distance && surface && surface.clientWidth < surface.clientHeight) dismissHint();
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
@@ -203,14 +203,24 @@ export default function Trail({
       else world?.draw(elapsed.current, pan.current, reduced.matches);
       positionMonitors();
     }
+    // Keep a fast drag from suppressing the next native click on a monitor.
+    // Only the drawing surface owns this gesture, never the links above it.
+    function claimTouch(event: TouchEvent) {
+      if (event.cancelable) event.preventDefault();
+    }
     function start(event: PointerEvent) {
-      drag = event.clientX;
+      if (!event.isPrimary || event.button !== 0 || drag) return;
+      drag = { pointerId: event.pointerId, x: event.clientX };
       surface?.setPointerCapture(event.pointerId);
     }
     function move(event: PointerEvent) {
-      if (drag === undefined || !surface?.hasPointerCapture(event.pointerId)) return;
-      slide((2 * (drag - event.clientX)) / surface.clientWidth);
-      drag = event.clientX;
+      if (drag?.pointerId !== event.pointerId || !surface?.hasPointerCapture(event.pointerId))
+        return;
+      slide((2 * (drag.x - event.clientX)) / surface.clientWidth);
+      drag.x = event.clientX;
+    }
+    function stop(event: PointerEvent) {
+      if (drag?.pointerId === event.pointerId) drag = undefined;
     }
     function key(event: KeyboardEvent) {
       if (event.altKey || event.metaKey || event.ctrlKey) return;
@@ -220,8 +230,12 @@ export default function Trail({
       }
     }
     if (workshop) {
+      surface.addEventListener('touchstart', claimTouch, { passive: false });
       surface.addEventListener('pointerdown', start);
       surface.addEventListener('pointermove', move);
+      surface.addEventListener('pointerup', stop);
+      surface.addEventListener('pointercancel', stop);
+      surface.addEventListener('lostpointercapture', stop);
       window.addEventListener('keydown', key);
     }
     sync();
@@ -232,8 +246,12 @@ export default function Trail({
       audio?.stop();
       cancelAnimationFrame(frame);
       desk?.dispose();
+      surface.removeEventListener('touchstart', claimTouch);
       surface.removeEventListener('pointerdown', start);
       surface.removeEventListener('pointermove', move);
+      surface.removeEventListener('pointerup', stop);
+      surface.removeEventListener('pointercancel', stop);
+      surface.removeEventListener('lostpointercapture', stop);
       window.removeEventListener('keydown', key);
       reduced.removeEventListener('change', sync);
       window.removeEventListener('resize', sync);

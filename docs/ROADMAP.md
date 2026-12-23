@@ -81,10 +81,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Mostrar una pista temporal al explorar la mesa en vertical.
 
+- [x] Verificar en Chromium los toques tras arrastres rápidos, la cancelación y el segundo dedo.
+
 ## Próximo objetivo
 
-Comprobar en un móvil físico los toques inmediatamente después de arrastrar
-la mesa y ajustar la navegación si se pierden pulsaciones.
+Confirmar los gestos en un teléfono físico cuando esté disponible. Mientras
+tanto, probar la navegación por teclado al desplazar un monitor fuera de la vista.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

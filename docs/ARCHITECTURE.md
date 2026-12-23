@@ -117,3 +117,8 @@ Un nuevo paseo empieza con la mesa centrada. Recargar borra el encuadre.
 El catálogo o la ficha visitada desde la escena muestra «Volver al taller». Al reabrirlo
 se crea otra escena con el mismo desplazamiento relativo. El reloj de las
 animaciones vuelve al instante de entrada.
+
+Si falla `studio.webp`, el taller muestra una lista de los destinos disponibles
+en la página. El reintento conserva la lista hasta recuperar la imagen. Si
+el foco sigue en el menú, pasa al primer monitor visible cuando carga la mesa.
+El desmontaje libera los eventos de carga y de error de la imagen.

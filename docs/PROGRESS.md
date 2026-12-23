@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-23 UTC — recuperación del taller
+
+- El [menú sin imagen](reviews/taller-sin-imagen.png) conserva ambos destinos al fallar studio.webp. Tras [recuperar la imagen](reviews/taller-recuperado.png) el foco vuelve al primer monitor visible si seguía en el menú.
+- Pasaron las pruebas, ESLint, formato, seguridad y exportación para /index. En Chromium sin WebGL (390 × 844 y 1280 × 720) y con WebGL (390 × 844) bloqueé la ilustración, comprobé ambos destinos, el regreso, dos reintentos y Escape. La consola solo registró los bloqueos simulados.
+- Sigue pendiente la referencia oficial. Próxima prueba prevista con pérdida del contexto WebGL durante la visita.
+
 ## 2026-12-22 — taller sin WebGL
 
 - Tras la fusión de #38 y #39 en master, Canvas 2D muestra la ilustración del taller con sus dos enlaces, en [móvil](reviews/canvas-taller.png) y [escritorio](reviews/canvas-escritorio.png). La mesa es estática y admite desplazamiento.

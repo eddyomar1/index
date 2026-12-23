@@ -1030,3 +1030,51 @@ html:has(.horizon[open]) {
 .trail[data-renderer='canvas'] ~ .motion-control:not(.touring) {
   display: none;
 }
+
+.workshop-menu {
+  position: absolute;
+  inset: 4rem 1rem 8rem;
+  margin: auto;
+  width: min(22rem, 100% - 2rem);
+  height: fit-content;
+  max-height: calc(100% - 12rem);
+  overflow: auto;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #c4b5fd66;
+  background: #090d25f5;
+  font-size: 0.9rem;
+}
+.workshop-menu p {
+  color: #ddd6fe;
+  margin: 0 0 0.25rem;
+}
+.workshop-menu a,
+.workshop-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  border-radius: 0.65rem;
+  padding: 0 0.75rem;
+}
+.workshop-menu a {
+  background: #312b55;
+  font-weight: 600;
+}
+.workshop-menu button {
+  justify-content: center;
+  color: #c4b5fd;
+}
+.workshop-menu :is(a, button):is(:hover, :focus-visible) {
+  outline: 2px solid #affff8;
+}
+@media (max-height: 480px) {
+  .workshop-menu {
+    inset: 1rem 1rem 5rem;
+    max-height: calc(100% - 6rem);
+    width: min(22rem, 100% - 9rem);
+  }
+}

@@ -35,6 +35,10 @@ export default function Trail({
     elapsed.current = workshop ? end : 0;
   }, [workshop]);
 
+  const menu = useRef<HTMLElement>(null);
+  const [available, setAvailable] = useState<typeof monitors | null>(null);
+  const [retrying, setRetrying] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [fallback, setFallback] = useState(false);
   const [world, setWorld] = useState<Awaited<ReturnType<typeof createWorld>> | null>(null);
   useEffect(() => {
@@ -78,7 +82,24 @@ export default function Trail({
     const c = fallback ? surface?.getContext('2d') : null;
     if (!surface || (!c && !world)) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const desk = c && workshop ? canvasWorkshop(c, sync) : null;
+    const desk =
+      c && workshop
+        ? canvasWorkshop(
+            c,
+            () => {
+              sync();
+              if (menu.current?.contains(document.activeElement)) {
+                links.current.find((link) => link && !link.hidden)?.focus();
+              }
+              setRetrying(false);
+              setAvailable(null);
+            },
+            () => {
+              setRetrying(false);
+              setAvailable(monitors.filter(({ id }) => document.getElementById(id)));
+            },
+          )
+        : null;
     let last = 0,
       frame = 0;
     function draw(now: number) {
@@ -166,11 +187,12 @@ export default function Trail({
       window.removeEventListener('resize', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [audio, paused, workshop, onFinish, world, fallback]);
+  }, [audio, paused, workshop, onFinish, world, fallback, attempt]);
   return (
     <>
       <canvas
         key={String(fallback)}
+        aria-hidden={workshop && available !== null}
         style={workshop ? { touchAction: 'none' } : undefined}
         className="trail"
         data-renderer={fallback ? 'canvas' : 'webgl'}
@@ -182,6 +204,31 @@ export default function Trail({
             : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
         }
       />
+      {workshop && available && (
+        <nav ref={menu} className="workshop-menu" aria-label="Proyectos del taller">
+          <p role="status">
+            {retrying
+              ? 'Cargando la imagen del taller…'
+              : 'No se pudo cargar la imagen del taller.'}
+          </p>
+          {available.map(({ id, label }) => (
+            <a key={id} href={'#' + id} onClick={(event) => onVisitWork(event, pan.current)}>
+              {label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+          <button
+            type="button"
+            aria-disabled={retrying}
+            onClick={() => {
+              if (retrying) return;
+              setRetrying(true);
+              setAttempt((value) => value + 1);
+            }}
+          >
+            Reintentar carga
+          </button>
+        </nav>
+      )}
       {workshop &&
         (world || fallback) &&
         monitors.map(({ id, label }, index) => (

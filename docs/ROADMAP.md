@@ -55,6 +55,7 @@ libre y las colisiones siguen pendientes.
 - [x] Permitir el regreso al taller desde la ficha sin perder el encuadre de la mesa.
 - [x] Vincular la pantalla de código con el catálogo de software.
 - [x] Ofrecer los dos monitores interactivos y el regreso al taller en Canvas 2D.
+- [x] Mantener los enlaces del taller al fallar la imagen y durante el reintento.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.
@@ -78,8 +79,8 @@ libre y las colisiones siguen pendientes.
 
 ## Próximo objetivo
 
-Añadir accesos de texto al catálogo y a monitoreo si falla la descarga de
-la ilustración del taller. Probar el recorrido con la imagen bloqueada.
+Probar la pérdida de contexto WebGL durante el paseo y dentro del taller.
+Comprobar que Canvas 2D conserve el encuadre y el acceso a ambos destinos.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

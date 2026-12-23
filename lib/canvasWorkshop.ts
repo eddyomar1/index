@@ -2,9 +2,14 @@ import atlas from '@/data/world-atlas.json';
 import { withBasePath } from './basePath';
 
 // Both the bitmap and the HTML links use the same crop in CSS pixels.
-export function canvasWorkshop(context: CanvasRenderingContext2D, refresh: () => void) {
+export function canvasWorkshop(
+  context: CanvasRenderingContext2D,
+  refresh: () => void,
+  onError: () => void,
+) {
   const image = new Image();
   image.onload = refresh;
+  image.onerror = onError;
   image.src = withBasePath(atlas.textures.studio.path);
   let size = 0;
   let left = 0;
@@ -29,6 +34,7 @@ export function canvasWorkshop(context: CanvasRenderingContext2D, refresh: () =>
     },
     dispose() {
       image.onload = null;
+      image.onerror = null;
     },
   };
 }

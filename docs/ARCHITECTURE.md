@@ -127,3 +127,23 @@ Si WebGL pierde el contexto, `Trail` registra el destino del monitor que
 tenía el foco. Al cargar la mesa en Canvas 2D o aparecer el menú alternativo,
 intenta enfocar ese mismo destino sin desplazar la página. Si el visitante
 ya eligió otro control durante la transición, se respeta su elección.
+
+## Gestos de la mesa
+
+El lienzo reserva el gesto táctil al empezar el contacto para que el navegador
+no suprima el siguiente clic tras un arrastre rápido. Los enlaces de los
+monitores son elementos HTML independientes y conservan su activación nativa.
+Solo el puntero principal inicia el arrastre. El identificador y la coordenada
+se descartan al soltar, cancelar o perder la captura.
+
+Para verificarlo en Chromium con entrada táctil, abrir el taller en 390 × 844,
+arrastrar 48 píxeles y tocar enseguida el monitor de código. Volver del catálogo
+y repetir en sentido contrario. Con dos dedos, el segundo contacto no debe
+cambiar la posición inicial del primero. Tras cancelar el gesto, un nuevo
+arrastre debe funcionar sin saltos.
+
+Si el desplazamiento o un cambio de tamaño ocultan el monitor enfocado,
+`Trail` actualiza primero ambos enlaces y después enfoca el que sigue visible.
+Si los dos quedan fuera del encuadre, enfoca «Ver trabajos de electrónica».
+Volver a mostrar un monitor no quita el foco al control actual. La recuperación
+por pérdida del contexto WebGL mantiene su propio destino pendiente.

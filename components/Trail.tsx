@@ -12,6 +12,8 @@ const monitors = [
 ];
 
 export default function Trail({
+  hintSeen,
+  dismissHint,
   initialPan,
   audio,
   paused,
@@ -19,6 +21,8 @@ export default function Trail({
   onFinish,
   onVisitWork,
 }: {
+  hintSeen: boolean;
+  dismissHint: () => void;
   initialPan: number;
   audio: ReturnType<typeof createMeow> | null;
   paused: boolean;
@@ -55,8 +59,26 @@ export default function Trail({
   }, [available]);
   const [retrying, setRetrying] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [imageReady, setImageReady] = useState(false);
   const [fallback, setFallback] = useState(false);
   const [world, setWorld] = useState<Awaited<ReturnType<typeof createWorld>> | null>(null);
+  const showHint = workshop && !hintSeen && !available && (fallback ? imageReady : !!world);
+  useEffect(() => {
+    if (!showHint) return;
+    const portrait = window.matchMedia('(max-aspect-ratio: 9/10)');
+    let timer: number;
+    function schedule() {
+      window.clearTimeout(timer);
+      if (portrait.matches) timer = window.setTimeout(dismissHint, 5000);
+    }
+    schedule();
+    portrait.addEventListener('change', schedule);
+    return () => {
+      window.clearTimeout(timer);
+      portrait.removeEventListener('change', schedule);
+    };
+  }, [showHint, dismissHint]);
+
   useEffect(() => {
     const node = canvas.current;
     if (!node || fallback) return;
@@ -117,6 +139,7 @@ export default function Trail({
               }
               setRetrying(false);
               setAvailable(null);
+              setImageReady(true);
             },
             () => {
               setRetrying(false);
@@ -151,6 +174,7 @@ export default function Trail({
       const projection = fallback ? desk : world;
       if (!projection || !surface || !workshop) return;
       const width = surface.clientWidth;
+      const focused = links.current.find((link) => link === document.activeElement);
       monitors.forEach((monitor, index) => {
         const link = links.current[index];
         if (!link) return;
@@ -159,6 +183,16 @@ export default function Trail({
         link.style.setProperty('--monitor-x', x + 'px');
         link.style.top = y + 'px';
       });
+      // Wait for the new projection before deciding which link remains reachable.
+      // Context loss has its own recovery path once the replacement image loads.
+      if (focused?.hidden && !pendingFocus.current) {
+        const next =
+          links.current.find((link) => link && !link.hidden) ??
+          surface
+            .closest('dialog')
+            ?.querySelector<HTMLAnchorElement>('.trail-actions a[href="#electronica"]');
+        next?.focus({ preventScroll: true });
+      }
     }
     function sync() {
       if (!surface) return;
@@ -172,21 +206,32 @@ export default function Trail({
       draw(performance.now());
       positionMonitors();
     }
-    let drag: number | undefined;
+    let drag: { pointerId: number; x: number } | undefined;
     function slide(distance: number) {
+      if (distance && surface && surface.clientWidth < surface.clientHeight) dismissHint();
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
       if (desk) desk.draw(pan.current);
       else world?.draw(elapsed.current, pan.current, reduced.matches);
       positionMonitors();
     }
+    // Keep a fast drag from suppressing the next native click on a monitor.
+    // Only the drawing surface owns this gesture, never the links above it.
+    function claimTouch(event: TouchEvent) {
+      if (event.cancelable) event.preventDefault();
+    }
     function start(event: PointerEvent) {
-      drag = event.clientX;
+      if (!event.isPrimary || event.button !== 0 || drag) return;
+      drag = { pointerId: event.pointerId, x: event.clientX };
       surface?.setPointerCapture(event.pointerId);
     }
     function move(event: PointerEvent) {
-      if (drag === undefined || !surface?.hasPointerCapture(event.pointerId)) return;
-      slide((2 * (drag - event.clientX)) / surface.clientWidth);
-      drag = event.clientX;
+      if (drag?.pointerId !== event.pointerId || !surface?.hasPointerCapture(event.pointerId))
+        return;
+      slide((2 * (drag.x - event.clientX)) / surface.clientWidth);
+      drag.x = event.clientX;
+    }
+    function stop(event: PointerEvent) {
+      if (drag?.pointerId === event.pointerId) drag = undefined;
     }
     function key(event: KeyboardEvent) {
       if (event.altKey || event.metaKey || event.ctrlKey) return;
@@ -196,8 +241,12 @@ export default function Trail({
       }
     }
     if (workshop) {
+      surface.addEventListener('touchstart', claimTouch, { passive: false });
       surface.addEventListener('pointerdown', start);
       surface.addEventListener('pointermove', move);
+      surface.addEventListener('pointerup', stop);
+      surface.addEventListener('pointercancel', stop);
+      surface.addEventListener('lostpointercapture', stop);
       window.addEventListener('keydown', key);
     }
     sync();
@@ -208,14 +257,18 @@ export default function Trail({
       audio?.stop();
       cancelAnimationFrame(frame);
       desk?.dispose();
+      surface.removeEventListener('touchstart', claimTouch);
       surface.removeEventListener('pointerdown', start);
       surface.removeEventListener('pointermove', move);
+      surface.removeEventListener('pointerup', stop);
+      surface.removeEventListener('pointercancel', stop);
+      surface.removeEventListener('lostpointercapture', stop);
       window.removeEventListener('keydown', key);
       reduced.removeEventListener('change', sync);
       window.removeEventListener('resize', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [audio, paused, workshop, onFinish, world, fallback, attempt]);
+  }, [audio, paused, workshop, onFinish, world, fallback, attempt, dismissHint]);
   return (
     <>
       <canvas
@@ -232,6 +285,11 @@ export default function Trail({
             : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
         }
       />
+      {showHint && (
+        <p className="desk-hint" aria-hidden="true">
+          ↔ Desliza para explorar la mesa
+        </p>
+      )}
       {workshop && available && (
         <nav ref={menu} className="workshop-menu" aria-label="Proyectos del taller">
           <p role="status">

@@ -79,10 +79,16 @@ libre y las colisiones siguen pendientes.
 
 - [x] Conservar la navegación por teclado al perder WebGL en el paseo o en el taller.
 
+- [x] Mostrar una pista temporal al explorar la mesa en vertical.
+
+- [x] Verificar en Chromium los toques tras arrastres rápidos, la cancelación y el segundo dedo.
+
+- [x] Conservar el foco al ocultar un monitor por desplazamiento o giro.
+
 ## Próximo objetivo
 
-Añadir una indicación breve para descubrir el desplazamiento de la mesa en
-pantallas estrechas sin tapar los enlaces de los monitores.
+Probar el regreso al taller después de girar la pantalla durante la visita al
+catálogo. Confirmar los gestos en un teléfono físico cuando esté disponible.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

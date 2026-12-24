@@ -14,6 +14,7 @@ const monitors = [
 export default function Trail({
   hintSeen,
   dismissHint,
+  returnMonitor,
   initialPan,
   audio,
   paused,
@@ -23,6 +24,7 @@ export default function Trail({
 }: {
   hintSeen: boolean;
   dismissHint: () => void;
+  returnMonitor: string | null;
   initialPan: number;
   audio: ReturnType<typeof createMeow> | null;
   paused: boolean;
@@ -33,6 +35,11 @@ export default function Trail({
   const canvas = useRef<HTMLCanvasElement>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const pan = useRef(workshop ? initialPan : 0);
+  const resume = useRef<{ index: number; focus: Element | null } | null>(null);
+  useEffect(() => {
+    const index = monitors.findIndex(({ id }) => id === returnMonitor);
+    resume.current = workshop && index >= 0 ? { index, focus: document.activeElement } : null;
+  }, [returnMonitor, workshop]);
   const elapsed = useRef(0);
   useEffect(() => {
     if (!workshop) pan.current = 0;
@@ -147,6 +154,7 @@ export default function Trail({
             },
           )
         : null;
+    let deskReady = false;
     let last = 0,
       frame = 0;
     function draw(now: number) {
@@ -159,7 +167,8 @@ export default function Trail({
         elapsed.current = Math.min(end, elapsed.current + Math.min(now - last, 100) / 1000);
       last = now;
       if (c) {
-        if (!desk?.draw(pan.current)) renderTrail(c, elapsed.current, reduced.matches);
+        deskReady = desk?.draw(pan.current) ?? false;
+        if (!deskReady) renderTrail(c, elapsed.current, reduced.matches);
       } else world?.draw(elapsed.current, pan.current, reduced.matches);
       if (workshop && (c || reduced.matches)) return;
       if (!paused && !document.hidden && !c) audio?.sync(elapsed.current);
@@ -174,6 +183,18 @@ export default function Trail({
       const projection = fallback ? desk : world;
       if (!projection || !surface || !workshop) return;
       const width = surface.clientWidth;
+      // Recheck the saved framing only once, after the new viewport is drawn.
+      const pending = resume.current;
+      if (pending && (!desk || deskReady)) {
+        resume.current = null;
+        const target = monitors[pending.index];
+        const { x } = projection.monitorPosition(target.x, target.y);
+        if (x < 22 || x > width - 22) {
+          pan.current = 0;
+          if (desk) desk.draw(0);
+          else world?.draw(elapsed.current, 0, reduced.matches);
+        }
+      }
       const focused = links.current.find((link) => link === document.activeElement);
       monitors.forEach((monitor, index) => {
         const link = links.current[index];
@@ -183,6 +204,10 @@ export default function Trail({
         link.style.setProperty('--monitor-x', x + 'px');
         link.style.top = y + 'px';
       });
+      if (pending && !resume.current && document.activeElement === pending.focus) {
+        const link = links.current[pending.index];
+        if (link && !link.hidden) link.focus({ preventScroll: true });
+      }
       // Wait for the new projection before deciding which link remains reachable.
       // Context loss has its own recovery path once the replacement image loads.
       if (focused?.hidden && !pendingFocus.current) {
@@ -208,6 +233,7 @@ export default function Trail({
     }
     let drag: { pointerId: number; x: number } | undefined;
     function slide(distance: number) {
+      resume.current = null;
       if (distance && surface && surface.clientWidth < surface.clientHeight) dismissHint();
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
       if (desk) desk.draw(pan.current);

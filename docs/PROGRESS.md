@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-24 — regreso al taller tras un giro
+
+- Al pasar de horizontal a vertical en el catálogo, el monitor de código podía quedar fuera de pantalla. Ahora se recupera el foco del monitor de origen y solo se centra la mesa si hace falta.
+- Chromium pasó el regreso con giro, el toque sin giro conservando el encuadre y el cierre con Escape en Canvas y WebGL, sin errores de consola. Capturas en [vertical](reviews/regreso-vertical.png) y [escritorio](reviews/regreso-escritorio.png).
+- Pasaron las dos pruebas automatizadas, ESLint, formato, seguridad y exportación para /index. Quedan pendientes el teléfono físico y la referencia oficial.
+
 ## 2026-12-24 UTC — navegación al desplazar la mesa
 
 - Reproduje la pérdida del foco al ocultar el monitor de código. Ahora el foco pasa al [monitor visible](reviews/foco-monitor-visible.png) o al [enlace general](reviews/foco-extremo.png) si ambos quedan fuera. Se respeta cualquier otro control seleccionado.

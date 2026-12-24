@@ -147,3 +147,9 @@ Si el desplazamiento o un cambio de tamaño ocultan el monitor enfocado,
 Si los dos quedan fuera del encuadre, enfoca «Ver trabajos de electrónica».
 Volver a mostrar un monitor no quita el foco al control actual. La recuperación
 por pérdida del contexto WebGL mantiene su propio destino pendiente.
+
+Al volver desde un trabajo, la página pasa el identificador del monitor a
+`Horizon`. En la primera proyección disponible, `Trail` conserva el encuadre
+guardado si el enlace cabe en pantalla o centra la mesa si queda fuera.
+El foco vuelve al enlace salvo que el visitante ya haya cambiado de control.
+Desplazar la mesa cancela la restauración pendiente.

@@ -85,10 +85,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Conservar el foco al ocultar un monitor por desplazamiento o giro.
 
+- [x] Recuperar el monitor de origen al volver tras girar la pantalla en el catálogo.
+
 ## Próximo objetivo
 
-Probar el regreso al taller después de girar la pantalla durante la visita al
-catálogo. Confirmar los gestos en un teléfono físico cuando esté disponible.
+Permitir que Inicio y Fin lleven al primer y último monitor de la mesa con
+el teclado. Confirmar los gestos en un teléfono físico cuando esté disponible.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

@@ -141,3 +141,9 @@ arrastrar 48 píxeles y tocar enseguida el monitor de código. Volver del catál
 y repetir en sentido contrario. Con dos dedos, el segundo contacto no debe
 cambiar la posición inicial del primero. Tras cancelar el gesto, un nuevo
 arrastre debe funcionar sin saltos.
+
+Si el desplazamiento o un cambio de tamaño ocultan el monitor enfocado,
+`Trail` actualiza primero ambos enlaces y después enfoca el que sigue visible.
+Si los dos quedan fuera del encuadre, enfoca «Ver trabajos de electrónica».
+Volver a mostrar un monitor no quita el foco al control actual. La recuperación
+por pérdida del contexto WebGL mantiene su propio destino pendiente.

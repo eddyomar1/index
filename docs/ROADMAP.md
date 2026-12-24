@@ -83,10 +83,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Verificar en Chromium los toques tras arrastres rápidos, la cancelación y el segundo dedo.
 
+- [x] Conservar el foco al ocultar un monitor por desplazamiento o giro.
+
 ## Próximo objetivo
 
-Confirmar los gestos en un teléfono físico cuando esté disponible. Mientras
-tanto, probar la navegación por teclado al desplazar un monitor fuera de la vista.
+Probar el regreso al taller después de girar la pantalla durante la visita al
+catálogo. Confirmar los gestos en un teléfono físico cuando esté disponible.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

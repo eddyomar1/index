@@ -174,6 +174,7 @@ export default function Trail({
       const projection = fallback ? desk : world;
       if (!projection || !surface || !workshop) return;
       const width = surface.clientWidth;
+      const focused = links.current.find((link) => link === document.activeElement);
       monitors.forEach((monitor, index) => {
         const link = links.current[index];
         if (!link) return;
@@ -182,6 +183,16 @@ export default function Trail({
         link.style.setProperty('--monitor-x', x + 'px');
         link.style.top = y + 'px';
       });
+      // Wait for the new projection before deciding which link remains reachable.
+      // Context loss has its own recovery path once the replacement image loads.
+      if (focused?.hidden && !pendingFocus.current) {
+        const next =
+          links.current.find((link) => link && !link.hidden) ??
+          surface
+            .closest('dialog')
+            ?.querySelector<HTMLAnchorElement>('.trail-actions a[href="#electronica"]');
+        next?.focus({ preventScroll: true });
+      }
     }
     function sync() {
       if (!surface) return;

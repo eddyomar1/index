@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-24 UTC — navegación al desplazar la mesa
+
+- Reproduje la pérdida del foco al ocultar el monitor de código. Ahora el foco pasa al [monitor visible](reviews/foco-monitor-visible.png) o al [enlace general](reviews/foco-extremo.png) si ambos quedan fuera. Se respeta cualquier otro control seleccionado.
+- Chromium pasó las pruebas de flechas, Enter y giro con Canvas 2D en 320 × 844, 390 × 844 y 1280 × 720, además de WebGL en 390 × 844. También pasaron la pérdida de contexto, seis gestos rápidos, las pruebas automatizadas, ESLint, formato, seguridad y exportación para /index.
+- Sin teléfono conectado por ADB. Sigue pendiente la referencia oficial. Próxima prueba, volver del catálogo tras cambiar la orientación.
+
 ## 2026-12-23 — gestos rápidos de la mesa
 
 - Reproduje el toque sin clic y el salto provocado por un segundo dedo. El lienzo conserva un solo puntero y los monitores siguen siendo enlaces nativos.

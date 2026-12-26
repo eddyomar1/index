@@ -978,6 +978,7 @@ html:has(.horizon[open]) {
 }
 .desk-hint,
 .panorama-hint,
+.center-monitors,
 .meow-toggle {
   position: absolute;
   top: max(1rem, env(safe-area-inset-top));
@@ -991,6 +992,17 @@ html:has(.horizon[open]) {
   white-space: nowrap;
 }
 
+.center-monitors {
+  top: 30%;
+  min-height: 44px;
+  color: #affff8;
+  background: #07142dee;
+  border-color: currentColor;
+  touch-action: manipulation;
+}
+.center-monitors:is(:hover, :focus-visible) {
+  background: #352963;
+}
 .monitor-link:not([hidden]) {
   transition-property: none;
   touch-action: manipulation;

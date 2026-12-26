@@ -33,6 +33,7 @@ export default function Trail({
   onVisitWork: (event: React.MouseEvent<HTMLAnchorElement>, pan: number) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const centerButton = useRef<HTMLButtonElement>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const pan = useRef(workshop ? initialPan : 0);
   const resume = useRef<{ index: number; focus: Element | null } | null>(null);
@@ -161,6 +162,7 @@ export default function Trail({
             },
           )
         : null;
+    const center = centerButton.current;
     let deskReady = false;
     let last = 0,
       frame = 0;
@@ -211,6 +213,18 @@ export default function Trail({
         link.style.setProperty('--monitor-x', x + 'px');
         link.style.top = y + 'px';
       });
+      if (center) {
+        const hadFocus = document.activeElement === center;
+        center.hidden =
+          !pan.current ||
+          !!(desk && !deskReady) ||
+          !links.current.some(
+            (link) => link?.hidden && document.getElementById(link.hash.slice(1)),
+          );
+        if (hadFocus && center.hidden && !pending) {
+          links.current.find((link) => link && !link.hidden)?.focus({ preventScroll: true });
+        }
+      }
       if (pending && document.activeElement === pending.focus) {
         const link = links.current[pending.index];
         if (link && !link.hidden) link.focus({ preventScroll: true });
@@ -246,6 +260,11 @@ export default function Trail({
       if (desk) desk.draw(pan.current);
       else world?.draw(elapsed.current, pan.current, reduced.matches);
       positionMonitors();
+    }
+    function centerMonitors() {
+      const target = links.current.find((link) => link?.hidden);
+      slide(-pan.current);
+      if (target && !target.hidden) target.focus({ preventScroll: true });
     }
     // Keep a fast drag from suppressing the next native click on a monitor.
     // Only the drawing surface owns this gesture, never the links above it.
@@ -300,6 +319,7 @@ export default function Trail({
       }
     }
     if (workshop) {
+      center?.addEventListener('click', centerMonitors);
       surface.addEventListener('touchstart', claimTouch, { passive: false });
       surface.addEventListener('pointerdown', start);
       surface.addEventListener('pointermove', move);
@@ -316,6 +336,7 @@ export default function Trail({
       audio?.stop();
       cancelAnimationFrame(frame);
       desk?.dispose();
+      center?.removeEventListener('click', centerMonitors);
       surface.removeEventListener('touchstart', claimTouch);
       surface.removeEventListener('pointerdown', start);
       surface.removeEventListener('pointermove', move);
@@ -344,6 +365,11 @@ export default function Trail({
             : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
         }
       />
+      {workshop && (
+        <button type="button" ref={centerButton} hidden className="center-monitors">
+          Centrar monitores
+        </button>
+      )}
       {ready && (
         <div role="status" className="workshop-shortcuts">
           {keyboardHint === 'visible' && (

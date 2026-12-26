@@ -69,7 +69,14 @@ export default function Trail({
   const [imageReady, setImageReady] = useState(false);
   const [fallback, setFallback] = useState(false);
   const [world, setWorld] = useState<Awaited<ReturnType<typeof createWorld>> | null>(null);
-  const showHint = workshop && !hintSeen && !available && (fallback ? imageReady : !!world);
+  const ready = workshop && !available && (fallback ? imageReady : !!world);
+  const [keyboardHint, setKeyboardHint] = useState<'idle' | 'visible' | 'done'>('idle');
+  const showHint = ready && !hintSeen && keyboardHint === 'idle';
+  useEffect(() => {
+    if (keyboardHint !== 'visible') return;
+    const timer = window.setTimeout(() => setKeyboardHint('done'), 6000);
+    return () => window.clearTimeout(timer);
+  }, [keyboardHint]);
   useEffect(() => {
     if (!showHint) return;
     const portrait = window.matchMedia('(max-aspect-ratio: 9/10)');
@@ -247,6 +254,7 @@ export default function Trail({
     }
     function start(event: PointerEvent) {
       if (!event.isPrimary || event.button !== 0 || drag) return;
+      setKeyboardHint((value) => (value === 'visible' ? 'done' : value));
       drag = { pointerId: event.pointerId, x: event.clientX };
       surface?.setPointerCapture(event.pointerId);
     }
@@ -269,6 +277,7 @@ export default function Trail({
       )
         return;
       if (event.key === 'Home' || event.key === 'End') {
+        setKeyboardHint('done');
         const first = event.key === 'Home';
         const options = menu.current?.querySelectorAll('a');
         if (options?.length) {
@@ -285,6 +294,8 @@ export default function Trail({
       }
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
+        if (menu.current) return;
+        setKeyboardHint((value) => (value === 'idle' ? 'visible' : value));
         slide(event.key === 'ArrowLeft' ? -0.35 : 0.35);
       }
     }
@@ -333,6 +344,13 @@ export default function Trail({
             : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
         }
       />
+      {ready && (
+        <div role="status" className="workshop-shortcuts">
+          {keyboardHint === 'visible' && (
+            <p className="desk-hint">Inicio y Fin eligen monitor · Enter abre</p>
+          )}
+        </div>
+      )}
       {showHint && (
         <p className="desk-hint" aria-hidden="true">
           ↔ Desliza para explorar la mesa

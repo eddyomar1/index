@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-26 — ayuda contextual del taller
+
+- Las flechas muestran los atajos de teclado sin duplicar el aviso táctil. Capturas en [móvil emulado](reviews/ayuda-movil.png) y [escritorio](reviews/ayuda-escritorio.png).
+- En Chromium pasaron las pruebas de Canvas, WebGL, giro, cierre automático y selección con Inicio, Fin y Enter. La caída simulada de la imagen mostró el menú de respaldo. Pasaron las pruebas automatizadas, formato, seguridad, ESLint y exportación para /index.
+- Android conectado sin depuración de Chrome disponible. Falta la referencia oficial.
+
 ## 2026-12-25 — atajos del taller
 
 - Inicio enfoca el catálogo y [Fin enfoca Monitoreo y control](reviews/teclado-fin.png). Enter abre el destino. Las teclas también funcionan en el menú de respaldo.

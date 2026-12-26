@@ -89,10 +89,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Enfocar los monitores con Inicio y Fin incluso desde los extremos de la mesa.
 
+- [x] Mostrar una ayuda de teclado al explorar la mesa con las flechas.
+
 ## Próximo objetivo
 
-Mostrar una ayuda breve de teclado al explorar la mesa con las flechas.
-Verificar que no cubra los monitores y probar los gestos en un teléfono físico.
+Validar el arrastre y la apertura de ambos monitores en Android físico.
+Verificar el regreso al taller tras girar el dispositivo.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

@@ -158,3 +158,8 @@ Inicio y Fin usan la misma lógica de encuadre que el regreso al taller.
 Con el menú de respaldo, enfocan el primer o último enlace disponible.
 Los enlaces superpuestos excluyen las transiciones CSS para seguir al lienzo
 incluso con la duración global de movimiento reducido.
+
+En el taller, la primera flecha horizontal muestra los atajos en una región
+de estado sin mover el foco. La ayuda sustituye al aviso táctil y se retira
+a los seis segundos, al usar Inicio o Fin o al iniciar un arrastre. En vistas
+de hasta 370 píxeles de alto se reserva para lectores de pantalla.

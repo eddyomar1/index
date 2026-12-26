@@ -1089,3 +1089,18 @@ html:has(.horizon[open]) {
     top: max(18%, calc(env(safe-area-inset-top) + 4.5rem));
   }
 }
+
+.workshop-shortcuts .desk-hint {
+  display: block;
+  top: max(15%, calc(env(safe-area-inset-top) + 4rem));
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-height: 370px) {
+  .workshop-shortcuts .desk-hint {
+    clip-path: inset(50%);
+  }
+}

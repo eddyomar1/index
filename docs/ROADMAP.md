@@ -85,10 +85,18 @@ libre y las colisiones siguen pendientes.
 
 - [x] Conservar el foco al ocultar un monitor por desplazamiento o giro.
 
+- [x] Recuperar el monitor de origen al volver tras girar la pantalla en el catálogo.
+
+- [x] Enfocar los monitores con Inicio y Fin incluso desde los extremos de la mesa.
+
+- [x] Mostrar una ayuda de teclado al explorar la mesa con las flechas.
+
+- [x] Automatizar el arrastre, toque, giro y regreso a ambos monitores en Chromium con Canvas y WebGL.
+
 ## Próximo objetivo
 
-Probar el regreso al taller después de girar la pantalla durante la visita al
-catálogo. Confirmar los gestos en un teléfono físico cuando esté disponible.
+Validar el arrastre y la apertura de ambos monitores en Android físico.
+Verificar el regreso al taller tras girar el dispositivo.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

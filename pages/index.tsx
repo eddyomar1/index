@@ -101,7 +101,7 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
 export default function HomePage({ industrialImages }: HomePageProps) {
   const horizon = useRef<HorizonHandle>(null);
   const [visitedWork, setVisitedWork] = useState<string | null>(null);
-  const openWorkshop = () => horizon.current?.openWorkshop();
+  const resumeWorkshop = () => horizon.current?.openWorkshop(visitedWork);
   return (
     <>
       <Head>
@@ -220,7 +220,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               <h3 id="catalogo-title" className="text-3xl font-bold tracking-tight">
                 Catálogo de proyectos
               </h3>
-              {visitedWork === 'catalogo' && <WorkshopReturn openWorkshop={openWorkshop} />}
+              {visitedWork === 'catalogo' && <WorkshopReturn openWorkshop={resumeWorkshop} />}
             </div>
             <ProjectsList />
           </div>
@@ -240,14 +240,14 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               type="button"
               aria-haspopup="dialog"
               className="mb-8 min-h-11 rounded-xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-violet-900"
-              onClick={openWorkshop}
+              onClick={() => horizon.current?.openWorkshop()}
             >
               Abrir taller interactivo
             </button>
             <IndustrialProjects
               images={industrialImages}
               visitedWork={visitedWork}
-              openWorkshop={openWorkshop}
+              openWorkshop={resumeWorkshop}
             />
           </div>
         </section>

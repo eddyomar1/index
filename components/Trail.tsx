@@ -14,6 +14,7 @@ const monitors = [
 export default function Trail({
   hintSeen,
   dismissHint,
+  returnMonitor,
   initialPan,
   audio,
   paused,
@@ -23,6 +24,7 @@ export default function Trail({
 }: {
   hintSeen: boolean;
   dismissHint: () => void;
+  returnMonitor: string | null;
   initialPan: number;
   audio: ReturnType<typeof createMeow> | null;
   paused: boolean;
@@ -33,6 +35,11 @@ export default function Trail({
   const canvas = useRef<HTMLCanvasElement>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const pan = useRef(workshop ? initialPan : 0);
+  const resume = useRef<{ index: number; focus: Element | null } | null>(null);
+  useEffect(() => {
+    const index = monitors.findIndex(({ id }) => id === returnMonitor);
+    resume.current = workshop && index >= 0 ? { index, focus: document.activeElement } : null;
+  }, [returnMonitor, workshop]);
   const elapsed = useRef(0);
   useEffect(() => {
     if (!workshop) pan.current = 0;
@@ -62,7 +69,14 @@ export default function Trail({
   const [imageReady, setImageReady] = useState(false);
   const [fallback, setFallback] = useState(false);
   const [world, setWorld] = useState<Awaited<ReturnType<typeof createWorld>> | null>(null);
-  const showHint = workshop && !hintSeen && !available && (fallback ? imageReady : !!world);
+  const ready = workshop && !available && (fallback ? imageReady : !!world);
+  const [keyboardHint, setKeyboardHint] = useState<'idle' | 'visible' | 'done'>('idle');
+  const showHint = ready && !hintSeen && keyboardHint === 'idle';
+  useEffect(() => {
+    if (keyboardHint !== 'visible') return;
+    const timer = window.setTimeout(() => setKeyboardHint('done'), 6000);
+    return () => window.clearTimeout(timer);
+  }, [keyboardHint]);
   useEffect(() => {
     if (!showHint) return;
     const portrait = window.matchMedia('(max-aspect-ratio: 9/10)');
@@ -147,6 +161,7 @@ export default function Trail({
             },
           )
         : null;
+    let deskReady = false;
     let last = 0,
       frame = 0;
     function draw(now: number) {
@@ -159,7 +174,8 @@ export default function Trail({
         elapsed.current = Math.min(end, elapsed.current + Math.min(now - last, 100) / 1000);
       last = now;
       if (c) {
-        if (!desk?.draw(pan.current)) renderTrail(c, elapsed.current, reduced.matches);
+        deskReady = desk?.draw(pan.current) ?? false;
+        if (!deskReady) renderTrail(c, elapsed.current, reduced.matches);
       } else world?.draw(elapsed.current, pan.current, reduced.matches);
       if (workshop && (c || reduced.matches)) return;
       if (!paused && !document.hidden && !c) audio?.sync(elapsed.current);
@@ -174,6 +190,18 @@ export default function Trail({
       const projection = fallback ? desk : world;
       if (!projection || !surface || !workshop) return;
       const width = surface.clientWidth;
+      // Recheck the saved framing only once, after the new viewport is drawn.
+      const pending = !desk || deskReady ? resume.current : null;
+      if (pending) {
+        resume.current = null;
+        const target = monitors[pending.index];
+        const { x } = projection.monitorPosition(target.x, target.y);
+        if (x < 22 || x > width - 22) {
+          pan.current = 0;
+          if (desk) desk.draw(0);
+          else world?.draw(elapsed.current, 0, reduced.matches);
+        }
+      }
       const focused = links.current.find((link) => link === document.activeElement);
       monitors.forEach((monitor, index) => {
         const link = links.current[index];
@@ -183,6 +211,10 @@ export default function Trail({
         link.style.setProperty('--monitor-x', x + 'px');
         link.style.top = y + 'px';
       });
+      if (pending && document.activeElement === pending.focus) {
+        const link = links.current[pending.index];
+        if (link && !link.hidden) link.focus({ preventScroll: true });
+      }
       // Wait for the new projection before deciding which link remains reachable.
       // Context loss has its own recovery path once the replacement image loads.
       if (focused?.hidden && !pendingFocus.current) {
@@ -208,6 +240,7 @@ export default function Trail({
     }
     let drag: { pointerId: number; x: number } | undefined;
     function slide(distance: number) {
+      resume.current = null;
       if (distance && surface && surface.clientWidth < surface.clientHeight) dismissHint();
       pan.current = Math.max(-1, Math.min(1, pan.current + distance));
       if (desk) desk.draw(pan.current);
@@ -221,6 +254,7 @@ export default function Trail({
     }
     function start(event: PointerEvent) {
       if (!event.isPrimary || event.button !== 0 || drag) return;
+      setKeyboardHint((value) => (value === 'visible' ? 'done' : value));
       drag = { pointerId: event.pointerId, x: event.clientX };
       surface?.setPointerCapture(event.pointerId);
     }
@@ -234,9 +268,34 @@ export default function Trail({
       if (drag?.pointerId === event.pointerId) drag = undefined;
     }
     function key(event: KeyboardEvent) {
-      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey
+      )
+        return;
+      if (event.key === 'Home' || event.key === 'End') {
+        setKeyboardHint('done');
+        const first = event.key === 'Home';
+        const options = menu.current?.querySelectorAll('a');
+        if (options?.length) {
+          event.preventDefault();
+          options[first ? 0 : options.length - 1].focus();
+          return;
+        }
+        const index = first ? 0 : monitors.length - 1;
+        if (!document.getElementById(monitors[index].id)) return;
+        event.preventDefault();
+        resume.current = { index, focus: document.activeElement };
+        positionMonitors();
+        return;
+      }
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
+        if (menu.current) return;
+        setKeyboardHint((value) => (value === 'idle' ? 'visible' : value));
         slide(event.key === 'ArrowLeft' ? -0.35 : 0.35);
       }
     }
@@ -285,6 +344,13 @@ export default function Trail({
             : 'Descenso entre pinos hasta la cabaña. Un gato salta a la ventana y se baja antes de que se abra la puerta del taller.'
         }
       />
+      {ready && (
+        <div role="status" className="workshop-shortcuts">
+          {keyboardHint === 'visible' && (
+            <p className="desk-hint">Inicio y Fin eligen monitor · Enter abre</p>
+          )}
+        </div>
+      )}
       {showHint && (
         <p className="desk-hint" aria-hidden="true">
           ↔ Desliza para explorar la mesa
@@ -325,6 +391,7 @@ export default function Trail({
               links.current[index] = link;
             }}
             className="monitor-link"
+            aria-keyshortcuts={index === 0 ? 'Home' : 'End'}
             href={'#' + id}
             onClick={(event) => onVisitWork(event, pan.current)}
             aria-label={'Ver ' + label}

@@ -91,6 +91,8 @@ libre y las colisiones siguen pendientes.
 
 - [x] Mostrar una ayuda de teclado al explorar la mesa con las flechas.
 
+- [x] Automatizar el arrastre, toque, giro y regreso a ambos monitores en Chromium con Canvas y WebGL.
+
 ## Próximo objetivo
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.

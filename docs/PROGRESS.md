@@ -1,5 +1,10 @@
 # Registro de avance
 
+## 2026-12-26 — prueba reproducible de gestos
+
+- Pasó el recorrido de ambos monitores en Chromium local con Canvas y WebGL. La [captura de escritorio](reviews/regreso-escritorio.png) coincide byte a byte con la anterior. También pasaron las pruebas unitarias, compilación, seguridad, formato y ESLint.
+- El Android conectado cargó la página por USB, pero no se confirmó el recorrido. Se retiraron las conexiones temporales. Falta la prueba física con giro y la referencia artística oficial.
+
 ## 2026-12-26 — ayuda contextual del taller
 
 - Las flechas muestran los atajos de teclado sin duplicar el aviso táctil. Capturas en [móvil emulado](reviews/ayuda-movil.png) y [escritorio](reviews/ayuda-escritorio.png).

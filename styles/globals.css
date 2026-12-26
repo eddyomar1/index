@@ -839,20 +839,20 @@ html:has(.horizon[open]) {
     padding: 0.7rem 3vw;
   }
 }
-.panorama i {
+.lake-star {
   position: absolute;
-  width: 2px;
-  height: 2px;
-  background: white;
-  box-shadow: 0 0 5px 1px #aaaaff;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, currentColor 0%, transparent 70%);
+  opacity: 0;
   animation: glimmer 4s ease-in-out infinite alternate;
 }
 @keyframes glimmer {
   from {
-    opacity: 0.08;
+    opacity: 0;
   }
   to {
-    opacity: 0.95;
+    opacity: 0.85;
   }
 }
 .meteor {

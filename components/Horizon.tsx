@@ -1,4 +1,5 @@
 import { type Ref, useImperativeHandle, useCallback, useEffect, useRef, useState } from 'react';
+import stars from '@/data/lake-stars.json';
 import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
 
@@ -6,24 +7,6 @@ import TowerLights from '@/components/TowerLights';
 import { createMeow } from '@/lib/meow';
 import Meteors from './Meteors';
 import Trail from './Trail';
-
-const stars = [
-  [12, 14],
-  [25, 9],
-  [39, 16],
-  [44, 2],
-  [49, 13],
-  [52, 20],
-  [55, 5],
-  [60, 15],
-  [65, 9],
-  [69, 24],
-  [75, 6],
-  [86, 12],
-  [34, 24],
-  [18, 32],
-  [57, 31],
-];
 
 function Lake({ paused }: { paused: boolean }) {
   const elapsed = useRef(0);
@@ -243,12 +226,15 @@ export default function Horizon({
               style={{ backgroundImage: 'url(' + withBasePath(panorama.lake.path) + ')' }}
               aria-hidden="true"
             >
-              {stars.map(([x, y], i) => (
+              {stars.map(({ x, y, peak }, i) => (
                 <i
-                  key={x}
+                  key={x + '-' + y}
+                  className="lake-star"
                   style={{
-                    left: x + '%',
-                    top: y + '%',
+                    left: (100 * x) / panorama.lake.width + '%',
+                    top: (100 * y) / panorama.lake.height + '%',
+                    width: (100 * (8 + peak / 32)) / panorama.lake.width + '%',
+                    color: 'rgb(196 193 255 / ' + peak / 510 + ')',
                     animationDelay: -i * 1.37 + 's',
                     animationDuration: 3 + (i % 4) + 's',
                   }}

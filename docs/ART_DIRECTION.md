@@ -19,6 +19,11 @@ La portada y el lago usan un SVG con las mismas coordenadas que las ilustracione
 
 La baliza principal se apaga durante 1,2 s, se enciende en 0,1 s, brilla durante 0,4 s y se atenúa en 0,3 s. El recorrido Three.js y su alternativa Canvas siguen el mismo ritmo. Con movimiento reducido, las luces permanecen encendidas.
 
+El panorama actual conserva sus estrellas pintadas. El halo violeta varía de
+tamaño e intensidad según el brillo del núcleo y desaparece con movimiento
+reducido. Se excluyeron la luna, las nubes y las luces de la torre. Las dos
+estelas de la portada no están pintadas en la textura del lago.
+
 ## Evaluación de capas para el exterior
 
 Conviene probar primero una escena 2.5D con la cámara fija. La ilustración

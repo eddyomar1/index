@@ -71,3 +71,29 @@ test('Cabin panels cover the facade exactly except for the door and windows', ()
   const bad = coverage.findIndex((value) => value !== 1);
   assert.equal(bad, -1, 'Gap or overlap at ' + [bad % width, Math.floor(bad / width)]);
 });
+
+test('Lake glimmers match distinct luminous cores in the panorama', async () => {
+  const stars = JSON.parse(await readFile('data/lake-stars.json', 'utf8'));
+  const { width, height, path } = panorama.lake;
+  const pixels = await sharp('public' + path)
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  assert.ok(stars.length > 0);
+  const seen = new Set();
+  for (const { x, y, peak } of stars) {
+    const key = [x, y].join(',');
+    assert.ok(!seen.has(key), 'Duplicate star ' + key);
+    seen.add(key);
+    assert.ok(x >= 1 && x < width - 1 && y >= 1 && y < height - 1);
+    let brightest = 0;
+    for (let row = Math.floor(y) - 1; row <= Math.floor(y) + 1; row++) {
+      for (let col = Math.floor(x) - 1; col <= Math.floor(x) + 1; col++) {
+        const i = (row * width + col) * 3;
+        const luma = 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2];
+        brightest = Math.max(brightest, Math.round(luma));
+      }
+    }
+    assert.ok(peak > 50 && Math.abs(peak - brightest) <= 2, 'Check star at ' + key);
+  }
+});

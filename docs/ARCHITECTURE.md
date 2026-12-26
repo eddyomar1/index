@@ -1,5 +1,14 @@
 # Arquitectura
 
+## Estrellas del lago
+
+`data/lake-stars.json` registra los centros en píxeles desde la esquina superior
+izquierda de `public/world/lake.webp`. El campo `peak` guarda el máximo de
+0,2126 R + 0,7152 G + 0,0722 B en un área de 3 × 3 píxeles. La prueba de
+texturas comprueba los centros y el brillo. `Horizon` convierte las posiciones
+en porcentajes del panorama para mantener la alineación al desplazarlo.
+La animación CSS solo modifica la opacidad.
+
 ## Sitio actual
 
 - **Aplicación:** Next.js 16 con Pages Router, React 19 y TypeScript.

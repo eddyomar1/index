@@ -72,7 +72,7 @@ function Lake({ paused }: { paused: boolean }) {
   return <canvas className="lake" width="300" height="84" ref={canvas} />;
 }
 
-export type HorizonHandle = { openWorkshop: () => void };
+export type HorizonHandle = { openWorkshop: (monitor?: string | null) => void };
 
 export default function Horizon({
   ref,
@@ -83,6 +83,7 @@ export default function Horizon({
 }) {
   const [deskHintSeen, setDeskHintSeen] = useState(false);
   const dismissDeskHint = useCallback(() => setDeskHintSeen(true), []);
+  const [returnMonitor, setReturnMonitor] = useState<string | null>(null);
   const [workshopPan, setWorkshopPan] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
@@ -121,7 +122,8 @@ export default function Horizon({
   const [active, setActive] = useState(false);
   const [paused, setPaused] = useState(false);
   useImperativeHandle(ref, () => ({
-    openWorkshop() {
+    openWorkshop(monitor = null) {
+      setReturnMonitor(monitor);
       startAudio();
       setSound(audio.current);
       setScene('workshop');
@@ -220,6 +222,7 @@ export default function Horizon({
         }
         onClose={() => {
           closeAudio();
+          setReturnMonitor(null);
           setActive(false);
         }}
         onKeyDown={(event) => {
@@ -262,6 +265,7 @@ export default function Horizon({
         {active && scene !== 'lake' && (
           <Trail
             initialPan={workshopPan}
+            returnMonitor={returnMonitor}
             hintSeen={deskHintSeen}
             dismissHint={dismissDeskHint}
             audio={muted ? null : sound}

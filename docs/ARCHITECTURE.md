@@ -147,3 +147,45 @@ Si el desplazamiento o un cambio de tamaño ocultan el monitor enfocado,
 Si los dos quedan fuera del encuadre, enfoca «Ver trabajos de electrónica».
 Volver a mostrar un monitor no quita el foco al control actual. La recuperación
 por pérdida del contexto WebGL mantiene su propio destino pendiente.
+
+Al volver desde un trabajo, la página pasa el identificador del monitor a
+`Horizon`. En la primera proyección disponible, `Trail` conserva el encuadre
+guardado si el enlace cabe en pantalla o centra la mesa si queda fuera.
+El foco vuelve al enlace salvo que el visitante ya haya cambiado de control.
+Desplazar la mesa cancela la restauración pendiente.
+
+Inicio y Fin usan la misma lógica de encuadre que el regreso al taller.
+Con el menú de respaldo, enfocan el primer o último enlace disponible.
+Los enlaces superpuestos excluyen las transiciones CSS para seguir al lienzo
+incluso con la duración global de movimiento reducido.
+
+En el taller, la primera flecha horizontal muestra los atajos en una región
+de estado sin mover el foco. La ayuda sustituye al aviso táctil y se retira
+a los seis segundos, al usar Inicio o Fin o al iniciar un arrastre. En vistas
+de hasta 370 píxeles de alto se reserva para lectores de pantalla.
+
+## Prueba de gestos del taller
+
+La prueba usa Playwright Core con un proceso de Chromium aislado y gestos
+emulados. Desde la raíz, con las dependencias instaladas, preparar la vista
+previa local de Pages en una terminal.
+
+```sh
+NEXT_PUBLIC_BASE_PATH=/index NEXT_PUBLIC_ENABLE_SUPABASE=false ENABLE_ADMIN_PAGE=false npm run build
+preview=$(mktemp -d)
+ln -s "$PWD/out" "$preview/index"
+python3 -m http.server 8795 --bind 127.0.0.1 --directory "$preview"
+```
+
+En otra terminal, ejecutar ambas variantes. Para otro ejecutable, definir
+`CHROMIUM_PATH` con su ruta absoluta. La ruta predeterminada es
+`/usr/bin/chromium`. La captura final es opcional.
+
+```sh
+npm run test:workshop
+WORKSHOP_WEBGL=1 WORKSHOP_CAPTURE=/tmp/taller.png npm run test:workshop
+```
+
+Cada recorrido comprueba el desplazamiento horizontal en vertical, el toque
+del enlace, el foco del destino y el regreso al monitor en horizontal.
+Detener el servidor con Ctrl+C al terminar.

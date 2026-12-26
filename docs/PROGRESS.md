@@ -1,5 +1,27 @@
 # Registro de avance
 
+## 2026-12-26 — prueba reproducible de gestos
+
+- Pasó el recorrido de ambos monitores en Chromium local con Canvas y WebGL. La [captura de escritorio](reviews/regreso-escritorio.png) coincide byte a byte con la anterior. También pasaron las pruebas unitarias, compilación, seguridad, formato y ESLint.
+- El Android conectado cargó la página por USB, pero no se confirmó el recorrido. Se retiraron las conexiones temporales. Falta la prueba física con giro y la referencia artística oficial.
+
+## 2026-12-26 — ayuda contextual del taller
+
+- Las flechas muestran los atajos de teclado sin duplicar el aviso táctil. Capturas en [móvil emulado](reviews/ayuda-movil.png) y [escritorio](reviews/ayuda-escritorio.png).
+- En Chromium pasaron las pruebas de Canvas, WebGL, giro, cierre automático y selección con Inicio, Fin y Enter. La caída simulada de la imagen mostró el menú de respaldo. Pasaron las pruebas automatizadas, formato, seguridad, ESLint y exportación para /index.
+- Android conectado sin depuración de Chrome disponible. Falta la referencia oficial.
+
+## 2026-12-25 — atajos del taller
+
+- Inicio enfoca el catálogo y [Fin enfoca Monitoreo y control](reviews/teclado-fin.png). Enter abre el destino. Las teclas también funcionan en el menú de respaldo.
+- En Chromium se verificaron los extremos de la mesa en Canvas y WebGL, escritorio y fallo simulado de la textura. Ctrl + Fin conserva su comportamiento nativo. Sin teléfono conectado ni referencia oficial disponible.
+
+## 2026-12-24 — regreso al taller tras un giro
+
+- Al pasar de horizontal a vertical en el catálogo, el monitor de código podía quedar fuera de pantalla. Ahora se recupera el foco del monitor de origen y solo se centra la mesa si hace falta.
+- Chromium pasó el regreso con giro, el toque sin giro conservando el encuadre y el cierre con Escape en Canvas y WebGL, sin errores de consola. Capturas en [vertical](reviews/regreso-vertical.png) y [escritorio](reviews/regreso-escritorio.png).
+- Pasaron las dos pruebas automatizadas, ESLint, formato, seguridad y exportación para /index. Quedan pendientes el teléfono físico y la referencia oficial.
+
 ## 2026-12-24 UTC — navegación al desplazar la mesa
 
 - Reproduje la pérdida del foco al ocultar el monitor de código. Ahora el foco pasa al [monitor visible](reviews/foco-monitor-visible.png) o al [enlace general](reviews/foco-extremo.png) si ambos quedan fuera. Se respeta cualquier otro control seleccionado.

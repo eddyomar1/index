@@ -87,10 +87,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Recuperar el monitor de origen al volver tras girar la pantalla en el catálogo.
 
+- [x] Enfocar los monitores con Inicio y Fin incluso desde los extremos de la mesa.
+
 ## Próximo objetivo
 
-Permitir que Inicio y Fin lleven al primer y último monitor de la mesa con
-el teclado. Confirmar los gestos en un teléfono físico cuando esté disponible.
+Mostrar una ayuda breve de teclado al explorar la mesa con las flechas.
+Verificar que no cubra los monitores y probar los gestos en un teléfono físico.
 
 La comparación artística sigue pendiente hasta disponer de la referencia
 oficial en docs/references/world-reference.webp.

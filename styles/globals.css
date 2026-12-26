@@ -992,6 +992,7 @@ html:has(.horizon[open]) {
 }
 
 .monitor-link:not([hidden]) {
+  transition-property: none;
   touch-action: manipulation;
   left: var(--monitor-x);
   position: absolute;

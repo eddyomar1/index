@@ -184,8 +184,8 @@ export default function Trail({
       if (!projection || !surface || !workshop) return;
       const width = surface.clientWidth;
       // Recheck the saved framing only once, after the new viewport is drawn.
-      const pending = resume.current;
-      if (pending && (!desk || deskReady)) {
+      const pending = !desk || deskReady ? resume.current : null;
+      if (pending) {
         resume.current = null;
         const target = monitors[pending.index];
         const { x } = projection.monitorPosition(target.x, target.y);
@@ -204,7 +204,7 @@ export default function Trail({
         link.style.setProperty('--monitor-x', x + 'px');
         link.style.top = y + 'px';
       });
-      if (pending && !resume.current && document.activeElement === pending.focus) {
+      if (pending && document.activeElement === pending.focus) {
         const link = links.current[pending.index];
         if (link && !link.hidden) link.focus({ preventScroll: true });
       }
@@ -260,7 +260,29 @@ export default function Trail({
       if (drag?.pointerId === event.pointerId) drag = undefined;
     }
     function key(event: KeyboardEvent) {
-      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey
+      )
+        return;
+      if (event.key === 'Home' || event.key === 'End') {
+        const first = event.key === 'Home';
+        const options = menu.current?.querySelectorAll('a');
+        if (options?.length) {
+          event.preventDefault();
+          options[first ? 0 : options.length - 1].focus();
+          return;
+        }
+        const index = first ? 0 : monitors.length - 1;
+        if (!document.getElementById(monitors[index].id)) return;
+        event.preventDefault();
+        resume.current = { index, focus: document.activeElement };
+        positionMonitors();
+        return;
+      }
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         slide(event.key === 'ArrowLeft' ? -0.35 : 0.35);
@@ -351,6 +373,7 @@ export default function Trail({
               links.current[index] = link;
             }}
             className="monitor-link"
+            aria-keyshortcuts={index === 0 ? 'Home' : 'End'}
             href={'#' + id}
             onClick={(event) => onVisitWork(event, pan.current)}
             aria-label={'Ver ' + label}

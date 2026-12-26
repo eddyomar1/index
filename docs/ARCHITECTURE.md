@@ -153,3 +153,8 @@ Al volver desde un trabajo, la página pasa el identificador del monitor a
 guardado si el enlace cabe en pantalla o centra la mesa si queda fuera.
 El foco vuelve al enlace salvo que el visitante ya haya cambiado de control.
 Desplazar la mesa cancela la restauración pendiente.
+
+Inicio y Fin usan la misma lógica de encuadre que el regreso al taller.
+Con el menú de respaldo, enfocan el primer o último enlace disponible.
+Los enlaces superpuestos excluyen las transiciones CSS para seguir al lienzo
+incluso con la duración global de movimiento reducido.

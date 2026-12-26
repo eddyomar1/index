@@ -1,5 +1,10 @@
 # Registro de avance
 
+## 2026-12-25 — atajos del taller
+
+- Inicio enfoca el catálogo y [Fin enfoca Monitoreo y control](reviews/teclado-fin.png). Enter abre el destino. Las teclas también funcionan en el menú de respaldo.
+- En Chromium se verificaron los extremos de la mesa en Canvas y WebGL, escritorio y fallo simulado de la textura. Ctrl + Fin conserva su comportamiento nativo. Sin teléfono conectado ni referencia oficial disponible.
+
 ## 2026-12-24 — regreso al taller tras un giro
 
 - Al pasar de horizontal a vertical en el catálogo, el monitor de código podía quedar fuera de pantalla. Ahora se recupera el foco del monitor de origen y solo se centra la mesa si hace falta.

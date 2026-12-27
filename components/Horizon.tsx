@@ -5,6 +5,7 @@ import { withBasePath } from '@/lib/basePath';
 
 import TowerLights from '@/components/TowerLights';
 import { createMeow } from '@/lib/meow';
+import CabinLights from './CabinLights';
 import Meteors from './Meteors';
 import Trail from './Trail';
 
@@ -72,6 +73,7 @@ export default function Horizon({
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
   const audio = useRef<ReturnType<typeof createMeow> | null>(null);
   const [sound, setSound] = useState<ReturnType<typeof createMeow> | null>(null);
+  const [interiorLit, setInteriorLit] = useState(true);
   const [muted, setMuted] = useState(false);
   const startAudio = () => {
     try {
@@ -240,6 +242,7 @@ export default function Horizon({
                   }}
                 />
               ))}
+              {!interiorLit && <CabinLights />}
               <Meteors />
               <Lake paused={paused || scene !== 'lake'} />
               <div className="tower-lights">
@@ -279,6 +282,16 @@ export default function Horizon({
           </p>
         )}
         <div className="trail-actions">
+          {scene === 'lake' && (
+            <button
+              type="button"
+              className="cabin-switch"
+              aria-pressed={interiorLit}
+              onClick={() => setInteriorLit((value) => !value)}
+            >
+              <span aria-hidden="true" /> Luz interior
+            </button>
+          )}
           {workshop && (
             <a href="#electronica" onClick={visitWork}>
               Ver trabajos de electrónica

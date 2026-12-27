@@ -19,6 +19,14 @@ diagonal suaviza las diferencias de compresión. Sin las dos mezclas CSS o
 con movimiento reducido, solo se muestra el cielo de fondo. El ciclo dura
 13 segundos y cada paso ocupa el 8 % del ciclo.
 
+## Luz interior del lago
+
+`Horizon` conserva el estado de «Luz interior» durante la vida de la página.
+El botón usa `aria-pressed`. Al apagarlo, `CabinLights` proyecta un recorte SVG
+de la textura del lago, con una matriz de color y cuatro máscaras de bordes
+suaves en `data/cabin-lights.json`. Al encenderlo, se retira el SVG. El paseo
+y el taller mantienen sus propias texturas y su iluminación original.
+
 ## Sitio actual
 
 - **Aplicación:** Next.js 16 con Pages Router, React 19 y TypeScript.

@@ -5,6 +5,12 @@
 - Pasó el recorrido de ambos monitores en Chromium local con Canvas y WebGL. La [captura de escritorio](reviews/regreso-escritorio.png) coincide byte a byte con la anterior. También pasaron las pruebas unitarias, compilación, seguridad, formato y ESLint.
 - El Android conectado cargó la página por USB, pero no se confirmó el recorrido. Se retiraron las conexiones temporales. Falta la prueba física con giro y la referencia artística oficial.
 
+## 2026-12-27 UTC — luz interior del panorama
+
+- El interruptor controla el ático, el ventanal, la puerta y la franja superior. Capturas con [luz encendida](reviews/luz-encendida.png), [apagada](reviews/luz-apagada.png) y en [escritorio](reviews/luz-escritorio.png).
+- Chromium pasó toque, Espacio, Enter, Escape y regreso del taller. Con movimiento reducido a 1983 × 793, las primeras 650 filas no presentaron diferencias fuera del recorte de la fachada. También se verificaron 390 × 844, 844 × 390 y 1280 × 720. Pasaron 21 pruebas, compilación, ESLint, formato, seguridad y el recorrido en Canvas y WebGL.
+- Sigue pendiente la referencia oficial. Próximo paso, aislar la luz del porche.
+
 ## 2026-12-27 UTC — estrellas fugaces del lago
 
 - Se sustituyeron las siete pasadas genéricas por las dos estelas de la portada. Capturas de la [larga en escritorio](reviews/estela-larga.png) y la [corta en móvil emulado](reviews/estela-corta.png).

@@ -1,0 +1,6 @@
+[
+  { "id": "attic", "x": 1651, "y": 412, "width": 19, "height": 21 },
+  { "id": "window", "x": 1611, "y": 443, "width": 103, "height": 71 },
+  { "id": "transom", "x": 1811, "y": 435, "width": 40, "height": 15 },
+  { "id": "door", "x": 1807, "y": 456, "width": 42, "height": 38 }
+]

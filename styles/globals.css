@@ -941,6 +941,23 @@ html:has(.horizon[open]) {
   height: 100%;
   image-rendering: pixelated;
 }
+.cabin-shade {
+  position: absolute;
+  pointer-events: none;
+}
+.cabin-switch span {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  margin-right: 0.25em;
+}
+.cabin-switch[aria-pressed='true'] span {
+  background: #ffda93;
+  border-color: #ffe9bf;
+  box-shadow: 0 0 8px #ff994d;
+}
 .trail-actions {
   position: absolute;
   bottom: max(1rem, env(safe-area-inset-bottom));

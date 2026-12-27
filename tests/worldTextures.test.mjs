@@ -128,3 +128,25 @@ test('Shooting star crops contain a bright head and a fading diagonal trail', as
     );
   }
 });
+
+test('Cabin light masks cover separate warm sources within the facade', async () => {
+  const regions = JSON.parse(await readFile('data/cabin-lights.json', 'utf8'));
+  const pixels = await sharp('public' + panorama.lake.path)
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  const used = new Set();
+  assert.deepEqual(regions.map((r) => r.id).sort(), ['attic', 'door', 'transom', 'window']);
+  for (const { id, x, y, width, height } of regions) {
+    assert.ok(x >= 1590 && x + width <= 1870 && y >= 390 && y + height <= 535);
+    let lit = 0;
+    for (let row = y; row < y + height; row++)
+      for (let col = x; col < x + width; col++) {
+        const offset = 3 * (row * panorama.lake.width + col);
+        assert.ok(!used.has(offset), id);
+        used.add(offset);
+        if (pixels[offset] > 190 && pixels[offset] - pixels[offset + 2] > 45) lit++;
+      }
+    assert.ok(lit > width * height * 0.1, id);
+  }
+});

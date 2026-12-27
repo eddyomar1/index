@@ -27,6 +27,11 @@ pasa por su posición original en el instante de máximo brillo. El movimiento
 hacia abajo y a la izquierda sigue la dirección de las colas. La duración y
 la separación temporal son decisiones de animación.
 
+La luz interior apagada en el panorama es una interpretación en azul y violeta.
+Conserva los marcos, la silueta de los objetos tras los cristales y la textura
+de la madera. La lámpara exterior sigue encendida. Los reflejos de luz difusa
+más allá de las máscaras no se han separado del atardecer.
+
 ## Evaluación de capas para el exterior
 
 Conviene probar primero una escena 2.5D con la cámara fija. La ilustración

@@ -11,6 +11,30 @@
 - Pasó el recorrido de ambos monitores en Chromium local con Canvas y WebGL. La [captura de escritorio](reviews/regreso-escritorio.png) coincide byte a byte con la anterior. También pasaron las pruebas unitarias, compilación, seguridad, formato y ESLint.
 - El Android conectado cargó la página por USB, pero no se confirmó el recorrido. Se retiraron las conexiones temporales. Falta la prueba física con giro y la referencia artística oficial.
 
+## 2026-12-27 UTC — lámpara del porche
+
+- El farol y los reflejos de la madera se pueden apagar sin modificar la luz interior. Capturas en [móvil emulado](reviews/porche-movil.png) y [escritorio](reviews/porche-escritorio.png).
+- En Chromium se comprobaron los interruptores, la restauración de píxeles a escala original y el encuadre al girar. Pasaron 21 pruebas unitarias, compilación, ESLint, formato, seguridad y la navegación en Canvas y WebGL.
+- Falta la referencia oficial. Siguiente objetivo, limitar las ondas al agua del lago.
+
+## 2026-12-27 UTC — luz interior del panorama
+
+- El interruptor controla el ático, el ventanal, la puerta y la franja superior. Capturas con [luz encendida](reviews/luz-encendida.png), [apagada](reviews/luz-apagada.png) y en [escritorio](reviews/luz-escritorio.png).
+- Chromium pasó toque, Espacio, Enter, Escape y regreso del taller. Con movimiento reducido a 1983 × 793, las primeras 650 filas no presentaron diferencias fuera del recorte de la fachada. También se verificaron 390 × 844, 844 × 390 y 1280 × 720. Pasaron 21 pruebas, compilación, ESLint, formato, seguridad y el recorrido en Canvas y WebGL.
+- Sigue pendiente la referencia oficial. Próximo paso, aislar la luz del porche.
+
+## 2026-12-27 UTC — estrellas fugaces del lago
+
+- Se sustituyeron las siete pasadas genéricas por las dos estelas de la portada. Capturas de la [larga en escritorio](reviews/estela-larga.png) y la [corta en móvil emulado](reviews/estela-corta.png).
+- En Chromium a 1983 × 793, la diferencia media absoluta del canal rojo en los píxeles con más de 30 puntos de luz añadida fue de 2,42 y 2,78 sobre 255 frente a la portada. Se verificaron pausa, reanudación, movimiento reducido, Escape, giro y alineación de estrellas. Pasaron las 20 pruebas, ESLint, formato, seguridad, exportación y el recorrido del taller en Canvas y WebGL.
+- Falta la referencia oficial. Siguiente objetivo, medir la iluminación de la cabaña y separar el halo de las ventanas.
+
+## 2026-12-26 — cielo del lago
+
+- Los 15 puntos aproximados se sustituyeron por halos sobre 53 estrellas de la ilustración. Capturas en [escritorio](reviews/estrellas-escritorio.png) y [móvil emulado](reviews/estrellas-movil.png).
+- En Chromium a 1280 × 720, 390 × 844 y 844 × 390 la desviación máxima respecto del mapa fue inferior a 0,023 píxeles CSS. Pasaron pausa, reanudación, movimiento reducido, Escape y el recorrido del taller en Canvas y WebGL. Pasaron 19 pruebas unitarias, compilación, formato, seguridad y ESLint.
+- Sin teléfono conectado ni referencia oficial. Siguiente paso visual, comparar las estelas de portada y panorama.
+
 ## 2026-12-26 — ayuda contextual del taller
 
 - Las flechas muestran los atajos de teclado sin duplicar el aviso táctil. Capturas en [móvil emulado](reviews/ayuda-movil.png) y [escritorio](reviews/ayuda-escritorio.png).

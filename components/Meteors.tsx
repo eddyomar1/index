@@ -1,29 +1,30 @@
 import panorama from '@/data/panorama.json';
+import meteors from '@/data/lake-meteors.json';
 import { withBasePath } from '@/lib/basePath';
 
-// Percentages are relative to the sky, so trajectories stay clear of the ridges.
-const paths = [
-  [89, 3, 8, 1],
-  [51, 5, 5, 4],
-  [82, 12, 4, 7],
-  [33, 14, 9, 9],
-  [72, 3, 6, 12],
-  [20, 4, 5, 16],
-  [88, 9, 3, 19],
-];
+const { width: skyWidth, height: skyHeight } = panorama.lake;
+const images = [panorama.cover, panorama.lake]
+  .map(({ path }) => 'url(' + withBasePath(path) + ')')
+  .join(', ');
+
 export default function Meteors() {
   return (
     <>
-      {paths.map(([left, top, width, delay]) => (
+      {meteors.map(({ x, y, width, height, delay }) => (
         <span
-          key={delay}
+          key={y}
           className="meteor"
           style={{
-            left: left + '%',
-            top: top + '%',
-            width: width + '%',
+            left: (100 * x) / skyWidth + '%',
+            top: (100 * y) / skyHeight + '%',
+            width: (100 * width) / skyWidth + '%',
+            aspectRatio: width + ' / ' + height,
             animationDelay: delay + 's',
-            backgroundImage: 'url(' + withBasePath(panorama.meteor.path) + ')',
+            backgroundImage: images,
+            backgroundSize: (100 * skyWidth) / width + '% ' + (100 * skyHeight) / height + '%',
+            // CSS positions are relative to the space left after sizing the image.
+            backgroundPosition:
+              (100 * x) / (skyWidth - width) + '% ' + (100 * y) / (skyHeight - height) + '%',
           }}
         />
       ))}

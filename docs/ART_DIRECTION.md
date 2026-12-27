@@ -19,6 +19,20 @@ La portada y el lago usan un SVG con las mismas coordenadas que las ilustracione
 
 La baliza principal se apaga durante 1,2 s, se enciende en 0,1 s, brilla durante 0,4 s y se atenúa en 0,3 s. El recorrido Three.js y su alternativa Canvas siguen el mismo ritmo. Con movimiento reducido, las luces permanecen encendidas.
 
+El panorama actual conserva sus estrellas pintadas. El halo violeta varía de
+tamaño e intensidad según el brillo del núcleo y desaparece con movimiento
+reducido. Se excluyeron la luna, las nubes y las luces de la torre. Las dos
+estelas se obtienen de la portada sobre el fondo limpio del lago. Cada una
+pasa por su posición original en el instante de máximo brillo. El movimiento
+hacia abajo y a la izquierda sigue la dirección de las colas. La duración y
+la separación temporal son decisiones de animación.
+
+La luz interior apagada en el panorama es una interpretación en azul y violeta.
+Conserva los marcos, la silueta de los objetos tras los cristales y la textura
+de la madera. La lámpara del porche se controla por separado. El estado
+apagado estima el tono del cristal y atenúa el halo, los postes y la baranda. Los reflejos de luz difusa
+más allá de las máscaras no se han separado del atardecer.
+
 ## Evaluación de capas para el exterior
 
 Conviene probar primero una escena 2.5D con la cámara fija. La ilustración
@@ -27,10 +41,9 @@ conservarían el archivo original y la posición de cada recorte en esa cuadríc
 Si se dispone del archivo por capas, conviene partir de él. El WebP aplanado
 solo contiene los píxeles visibles.
 
-- **Cielo.** Registrar el centro y brillo de cada estrella visible. Separar las
-  dos estrellas fugaces con sus colas originales y reconstruir el cielo debajo
-  antes de moverlas. Desactivar las estelas CSS al probar esos recortes para
-  evitar duplicados.
+- **Cielo.** Registrar el centro y brillo de cada estrella visible. Mantener las
+  estelas originales separadas del fondo. Si cambia una textura, revisar la
+  alineación de ambas antes de volver a usar la diferencia de color.
 - **Torre y cabaña.** Preparar una base apagada que conserve celosía, marcos y
   madera. Separar cada baliza, las ventanas y la lámpara del porche de sus halos
   y de la luz que proyectan. Apagar una fuente debe retirar también su reflejo.

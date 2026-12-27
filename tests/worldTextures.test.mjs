@@ -7,12 +7,12 @@ const { textures, catPoses, regions } = JSON.parse(await readFile('data/world-at
 
 const panorama = JSON.parse(await readFile('data/panorama.json', 'utf8'));
 const assets = { ...textures, ...panorama };
-for (const name of ['forest', 'materials', 'cabin', 'studio', 'tabby', 'sky', 'lake', 'meteor']) {
+for (const name of ['forest', 'materials', 'cabin', 'studio', 'tabby', 'sky', 'lake', 'cover']) {
   test('World texture: ' + name, async () => {
     const { path, width, height } = assets[name];
     const image = sharp('public' + path);
     const info = await image.metadata();
-    assert.equal(info.format, name === 'meteor' ? 'svg' : 'webp');
+    assert.equal(info.format, 'webp');
     assert.equal(info.width, width);
     assert.equal(info.height, height);
     const { channels } = await image.stats();
@@ -95,5 +95,36 @@ test('Lake glimmers match distinct luminous cores in the panorama', async () => 
       }
     }
     assert.ok(peak > 50 && Math.abs(peak - brightest) <= 2, 'Check star at ' + key);
+  }
+});
+
+test('Shooting star crops contain a bright head and a fading diagonal trail', async () => {
+  const meteors = JSON.parse(await readFile('data/lake-meteors.json', 'utf8'));
+  assert.equal(meteors.length, 2);
+  for (const { x, y, width, height } of meteors) {
+    assert.equal(width, 2 * height);
+    const [cover, lake] = await Promise.all(
+      [panorama.cover, panorama.lake].map((image) =>
+        sharp('public' + image.path)
+          .extract({ left: x, top: y, width, height })
+          .removeAlpha()
+          .raw()
+          .toBuffer(),
+      ),
+    );
+    const peaks = [0, 0, 0];
+    for (let column = 0; column < width; column++) {
+      const segment = Math.floor((3 * column) / width);
+      for (let row = 0; row < height; row++) {
+        if (Math.abs(row + column / 2 - height) > 10) continue;
+        const i = 3 * (row * width + column);
+        peaks[segment] = Math.max(peaks[segment], cover[i] - lake[i]);
+      }
+    }
+    const [head, middle, tail] = peaks;
+    assert.ok(
+      head > 220 && head > middle && middle > tail && tail > 15,
+      'Check trail at ' + x + ',' + y,
+    );
   }
 });

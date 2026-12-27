@@ -22,7 +22,10 @@ La baliza principal se apaga durante 1,2 s, se enciende en 0,1 s, brilla durante
 El panorama actual conserva sus estrellas pintadas. El halo violeta varía de
 tamaño e intensidad según el brillo del núcleo y desaparece con movimiento
 reducido. Se excluyeron la luna, las nubes y las luces de la torre. Las dos
-estelas de la portada no están pintadas en la textura del lago.
+estelas se obtienen de la portada sobre el fondo limpio del lago. Cada una
+pasa por su posición original en el instante de máximo brillo. El movimiento
+hacia abajo y a la izquierda sigue la dirección de las colas. La duración y
+la separación temporal son decisiones de animación.
 
 ## Evaluación de capas para el exterior
 
@@ -32,10 +35,9 @@ conservarían el archivo original y la posición de cada recorte en esa cuadríc
 Si se dispone del archivo por capas, conviene partir de él. El WebP aplanado
 solo contiene los píxeles visibles.
 
-- **Cielo.** Registrar el centro y brillo de cada estrella visible. Separar las
-  dos estrellas fugaces con sus colas originales y reconstruir el cielo debajo
-  antes de moverlas. Desactivar las estelas CSS al probar esos recortes para
-  evitar duplicados.
+- **Cielo.** Registrar el centro y brillo de cada estrella visible. Mantener las
+  estelas originales separadas del fondo. Si cambia una textura, revisar la
+  alineación de ambas antes de volver a usar la diferencia de color.
 - **Torre y cabaña.** Preparar una base apagada que conserve celosía, marcos y
   madera. Separar cada baliza, las ventanas y la lámpara del porche de sus halos
   y de la luz que proyectan. Apagar una fuente debe retirar también su reflejo.

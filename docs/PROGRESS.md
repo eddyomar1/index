@@ -5,6 +5,12 @@
 - Pasó el recorrido de ambos monitores en Chromium local con Canvas y WebGL. La [captura de escritorio](reviews/regreso-escritorio.png) coincide byte a byte con la anterior. También pasaron las pruebas unitarias, compilación, seguridad, formato y ESLint.
 - El Android conectado cargó la página por USB, pero no se confirmó el recorrido. Se retiraron las conexiones temporales. Falta la prueba física con giro y la referencia artística oficial.
 
+## 2026-12-27 UTC — estrellas fugaces del lago
+
+- Se sustituyeron las siete pasadas genéricas por las dos estelas de la portada. Capturas de la [larga en escritorio](reviews/estela-larga.png) y la [corta en móvil emulado](reviews/estela-corta.png).
+- En Chromium a 1983 × 793, la diferencia media absoluta del canal rojo en los píxeles con más de 30 puntos de luz añadida fue de 2,42 y 2,78 sobre 255 frente a la portada. Se verificaron pausa, reanudación, movimiento reducido, Escape, giro y alineación de estrellas. Pasaron las 20 pruebas, ESLint, formato, seguridad, exportación y el recorrido del taller en Canvas y WebGL.
+- Falta la referencia oficial. Siguiente objetivo, medir la iluminación de la cabaña y separar el halo de las ventanas.
+
 ## 2026-12-26 — cielo del lago
 
 - Los 15 puntos aproximados se sustituyeron por halos sobre 53 estrellas de la ilustración. Capturas en [escritorio](reviews/estrellas-escritorio.png) y [móvil emulado](reviews/estrellas-movil.png).

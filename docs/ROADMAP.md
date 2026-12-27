@@ -34,7 +34,8 @@ libre y las colisiones siguen pendientes.
 - [x] Llenar la pantalla en vertical y conservar el desplazamiento al girar el dispositivo.
 - [x] Indicar el desplazamiento horizontal al entrar en el panorama vertical.
 - [x] Vincular los destellos a 53 estrellas medidas en el panorama actual.
-- [ ] Comparar las dos estelas de la portada con la animación de meteoros del lago.
+- [x] Aislar y animar las dos estelas de la portada en el lago.
+- [ ] Medir la luz de las ventanas y su reflejo en la fachada para preparar el estado apagado.
 - [ ] Reproducir la composición de la referencia en el exterior principal.
 - [x] Comparar la baliza superior a escala 1× y 3× en el [ensayo local](baliza.html).
 - [ ] Mantener la torre de telecomunicaciones con su celosía, antenas y luces rojas.

@@ -36,7 +36,8 @@ libre y las colisiones siguen pendientes.
 - [x] Vincular los destellos a 53 estrellas medidas en el panorama actual.
 - [x] Aislar y animar las dos estelas de la portada en el lago.
 - [x] Medir cuatro zonas de luz en la fachada y controlar la iluminación interior del panorama.
-- [ ] Separar el halo de la lámpara del porche y su luz sobre la madera.
+- [x] Separar el halo de la lámpara del porche y su luz sobre la madera.
+- [ ] Delimitar el reflejo del lago para que el movimiento no alcance los pinos ni las orillas.
 - [ ] Reproducir la composición de la referencia en el exterior principal.
 - [x] Comparar la baliza superior a escala 1× y 3× en el [ensayo local](baliza.html).
 - [ ] Mantener la torre de telecomunicaciones con su celosía, antenas y luces rojas.

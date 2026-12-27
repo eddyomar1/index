@@ -5,6 +5,12 @@
 - Pasó el recorrido de ambos monitores en Chromium local con Canvas y WebGL. La [captura de escritorio](reviews/regreso-escritorio.png) coincide byte a byte con la anterior. También pasaron las pruebas unitarias, compilación, seguridad, formato y ESLint.
 - El Android conectado cargó la página por USB, pero no se confirmó el recorrido. Se retiraron las conexiones temporales. Falta la prueba física con giro y la referencia artística oficial.
 
+## 2026-12-27 UTC — lámpara del porche
+
+- El farol y los reflejos de la madera se pueden apagar sin modificar la luz interior. Capturas en [móvil emulado](reviews/porche-movil.png) y [escritorio](reviews/porche-escritorio.png).
+- En Chromium se comprobaron los interruptores, la restauración de píxeles a escala original y el encuadre al girar. Pasaron 21 pruebas unitarias, compilación, ESLint, formato, seguridad y la navegación en Canvas y WebGL.
+- Falta la referencia oficial. Siguiente objetivo, limitar las ondas al agua del lago.
+
 ## 2026-12-27 UTC — luz interior del panorama
 
 - El interruptor controla el ático, el ventanal, la puerta y la franja superior. Capturas con [luz encendida](reviews/luz-encendida.png), [apagada](reviews/luz-apagada.png) y en [escritorio](reviews/luz-escritorio.png).

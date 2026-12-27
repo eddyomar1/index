@@ -27,6 +27,12 @@ de la textura del lago, con una matriz de color y cuatro máscaras de bordes
 suaves en `data/cabin-lights.json`. Al encenderlo, se retira el SVG. El paseo
 y el taller mantienen sus propias texturas y su iluminación original.
 
+El botón «Porche» controla una segunda máscara SVG de 73 × 83 píxeles en
+`PorchLight`. Conserva el encuadre salvo cuando la lámpara queda fuera de
+vista o a menos de 32 píxeles del borde. Con el servidor de prueba del taller
+activo, ejecutar `node scripts/check-porch.mjs` para comparar las primeras
+600 filas del panorama y comprobar los controles a distintos anchos.
+
 ## Sitio actual
 
 - **Aplicación:** Next.js 16 con Pages Router, React 19 y TypeScript.

@@ -189,3 +189,10 @@ WORKSHOP_WEBGL=1 WORKSHOP_CAPTURE=/tmp/taller.png npm run test:workshop
 Cada recorrido comprueba el desplazamiento horizontal en vertical, el toque
 del enlace, el foco del destino y el regreso al monitor en horizontal.
 Detener el servidor con Ctrl+C al terminar.
+
+El botón «Centrar monitores» usa la misma proyección que los enlaces.
+Se muestra al desplazar la mesa si un destino existente queda fuera del
+encuadre. Restablece el desplazamiento y enfoca el primer enlace recuperado.
+La prueba comprueba ambos extremos a 320 píxeles y la recuperación individual
+a 390 píxeles. La variable `WORKSHOP_EDGE_CAPTURE` permite guardar la vista
+del extremo izquierdo.

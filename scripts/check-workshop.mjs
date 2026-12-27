@@ -52,7 +52,40 @@ try {
     await page.locator('.monitor-link[href="#' + id + '"]:focus').waitFor();
     console.log(id, await surface.getAttribute('data-renderer'), 'OK');
   }
+  const center = button('Centrar monitores');
+  assert.ok(await center.isHidden());
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const direction of [1, -1]) {
+    await touch('touchStart', { x: 160 - direction * 120, y: 550 });
+    for (let i = 1; i <= 8; i++) {
+      await touch('touchMove', { x: 160 + direction * (i * 30 - 120), y: 550 });
+    }
+    await touch('touchEnd');
+    await center.waitFor({ timeout: 5000 });
+    assert.equal(await page.locator('.monitor-link:visible').count(), 0);
+    if (process.env.WORKSHOP_EDGE_CAPTURE && direction === 1) {
+      await page.screenshot({ path: process.env.WORKSHOP_EDGE_CAPTURE });
+    }
+    if (direction === 1) await center.tap();
+    else await center.press('Enter');
+    await center.waitFor({ state: 'hidden', timeout: 5000 });
+    assert.equal(await page.locator('.monitor-link:visible').count(), 2);
+    assert.equal(await page.locator('.monitor-link:focus').count(), 1);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [key, id] of [
+    ['ArrowLeft', 'monitoreo-control'],
+    ['ArrowRight', 'catalogo'],
+  ]) {
+    await page.keyboard.press(key);
+    await page.keyboard.press(key);
+    await center.waitFor({ timeout: 5000 });
+    assert.equal(await page.locator('.monitor-link:visible').count(), 1);
+    await center.tap();
+    assert.equal(await page.locator('.monitor-link:focus').getAttribute('href'), '#' + id);
+  }
   await page.setViewportSize({ width: 1280, height: 720 });
+  assert.ok(await center.isHidden());
   if (process.env.WORKSHOP_CAPTURE) await page.screenshot({ path: process.env.WORKSHOP_CAPTURE });
   assert.deepEqual(errors, []);
 } finally {

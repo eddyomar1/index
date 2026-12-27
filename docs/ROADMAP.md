@@ -93,6 +93,8 @@ libre y las colisiones siguen pendientes.
 
 - [x] Automatizar el arrastre, toque, giro y regreso a ambos monitores en Chromium con Canvas y WebGL.
 
+- [x] Recuperar los monitores fuera de pantalla con un toque o Enter.
+
 ## Próximo objetivo
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.

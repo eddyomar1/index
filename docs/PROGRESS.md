@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-26 — centrar la mesa sin arrastrar
+
+- [Centrar monitores](reviews/centrar-monitores.png) aparece cuando el desplazamiento oculta uno o ambos enlaces. Al activarlo, vuelve el foco al primer monitor recuperado.
+- Chromium pasó las pruebas de toque, Enter, giro y regreso en Canvas y WebGL con vistas de 320, 390, 844 y 1280 píxeles de ancho. Pasaron las pruebas unitarias, compilación, seguridad, formato y ESLint.
+- No había un Android conectado. Siguen pendientes la prueba física y la referencia artística oficial.
+
 ## 2026-12-26 — prueba reproducible de gestos
 
 - Pasó el recorrido de ambos monitores en Chromium local con Canvas y WebGL. La [captura de escritorio](reviews/regreso-escritorio.png) coincide byte a byte con la anterior. También pasaron las pruebas unitarias, compilación, seguridad, formato y ESLint.

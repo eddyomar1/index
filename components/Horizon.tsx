@@ -140,6 +140,7 @@ export default function Horizon({
     },
   }));
   const view = useRef<HTMLDivElement | null>(null);
+  const [controlsVisible, setControlsVisible] = useState(true);
   const [hintDismissed, setHintDismissed] = useState(false);
   const showHint = active && scene === 'lake' && !hintDismissed;
   useEffect(() => {
@@ -230,6 +231,7 @@ export default function Horizon({
         }
         onClose={() => {
           closeAudio();
+          setControlsVisible(true);
           setReturnMonitor(null);
           setActive(false);
         }}
@@ -305,7 +307,42 @@ export default function Horizon({
             <span className="sr-only"> o usa las flechas izquierda y derecha.</span>
           </p>
         )}
-        <div className="trail-actions">
+        {active && scene === 'lake' && (
+          <button
+            type="button"
+            className="panorama-toggle"
+            aria-controls="panorama-actions"
+            aria-expanded={controlsVisible}
+            aria-label={
+              controlsVisible ? 'Ocultar controles del lago' : 'Mostrar controles del lago'
+            }
+            title={controlsVisible ? 'Ocultar controles del lago' : 'Mostrar controles del lago'}
+            onClick={() => {
+              setHintDismissed(true);
+              setControlsVisible((value) => !value);
+            }}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              {!controlsVisible && <path d="M3 3L21 21" />}
+            </svg>
+          </button>
+        )}
+        <div
+          id="panorama-actions"
+          className="trail-actions"
+          hidden={scene === 'lake' && !controlsVisible}
+        >
           {scene === 'lake' && (
             <button
               type="button"

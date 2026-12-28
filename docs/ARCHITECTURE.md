@@ -104,6 +104,12 @@ los tramos de agua y deja transparentes los huecos entre ellos. La prueba
 comprueba que el margen de tres píxeles de desplazamiento tampoco alcance
 las siluetas oscuras. El umbral de rojo se calibró para esta ilustración.
 
+El botón de visibilidad usa `aria-expanded` y `aria-controls` para la fila
+inferior del lago. El atributo `hidden` la retira también de la navegación
+por teclado. La salida y la pausa permanecen fuera del grupo. El cierre
+restablece la fila. Con la vista previa local en el puerto 8795, ejecutar
+`node scripts/check-panorama.mjs` para verificar foco, giro y reapertura.
+
 La pausa conserva el encuadre y el tiempo de animación del agua. CSS congela el cielo
 y las balizas. Con movimiento reducido, la escena es estática y el control se oculta.
 El sonido ambiental es independiente.

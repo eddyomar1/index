@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-28 UTC — panorama despejado
+
+- El botón del ojo despeja la zona inferior en [móvil emulado](reviews/panorama-movil.png) y [escritorio](reviews/panorama-escritorio.png). Conserva luces y encuadre. En escritorio, al centrar el lago, la salida puede cubrir la baliza superior.
+- Chromium verificó toque, Enter, Espacio, flechas, orientación, pausa, Escape, salida y reapertura. Pasaron los recorridos de agua, porche, Canvas y WebGL, 22 pruebas unitarias, compilación, seguridad, formato y ESLint.
+- Pendientes la referencia oficial y la validación física en Android.
+
 ## 2026-12-27 UTC — máscara del agua
 
 - Las ondas ocupan 12 488 píxeles del recorte de 300 × 84. Las franjas dejan fuera la orilla, los islotes y las siluetas. Capturas en [móvil emulado](reviews/ondas-movil.png) y [escritorio](reviews/ondas-escritorio.png).

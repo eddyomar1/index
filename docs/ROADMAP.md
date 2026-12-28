@@ -100,10 +100,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Recuperar los monitores fuera de pantalla con un toque o Enter.
 
+- [x] Despejar el reflejo con toque y teclado sin ocultar la salida.
+
 ## Próximo objetivo
 
-Permitir ocultar y recuperar los controles del panorama con toque y teclado
-para contemplar el lago sin cubrir el reflejo. Mantener disponible la salida.
+Revisar la coincidencia del botón de salida con la baliza al centrar el lago
+sin cambiar la posición del botón durante el desplazamiento.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

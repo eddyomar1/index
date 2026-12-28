@@ -150,3 +150,38 @@ test('Cabin light masks cover separate warm sources within the facade', async ()
     assert.ok(lit > width * height * 0.1, id);
   }
 });
+
+test('Lake ripples sample water only, including both extremes of horizontal drift', async () => {
+  const water = JSON.parse(await readFile('data/lake-water.json', 'utf8'));
+  const { path, width, height } = panorama.lake;
+  const pixels = await sharp('public' + path)
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  assert.ok(
+    water.x >= 0 &&
+      water.x + water.width <= width &&
+      water.y >= 0 &&
+      water.y + water.height <= height,
+  );
+  let end = water.y;
+  let area = 0;
+  for (const { top, bottom, spans } of water.bands) {
+    assert.ok(top >= end && bottom > top && bottom <= water.y + water.height);
+    assert.equal((bottom - top) % 2, 0);
+    end = bottom;
+    let edge = water.x;
+    for (const [left, right] of spans) {
+      assert.ok(left >= edge && right > left && right <= water.x + water.width);
+      edge = right;
+      area += (right - left) * (bottom - top);
+      for (let y = top; y < bottom; y++) {
+        for (let x = left - water.maxShift; x < right + water.maxShift; x++) {
+          // The sunset reflection is warmer than the dark shore and silhouetted trees.
+          assert.ok(pixels[(y * width + x) * 3] > 105, 'Check shoreline at ' + x + ',' + y);
+        }
+      }
+    }
+  }
+  assert.ok(area > water.width * water.height * 0.4);
+});

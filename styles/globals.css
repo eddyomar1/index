@@ -888,10 +888,6 @@ html:has(.horizon[open]) {
 }
 .lake {
   position: absolute;
-  left: 52.446%;
-  top: 77.554%;
-  width: 15.129%;
-  height: 10.593%;
   mask-image: radial-gradient(ellipse, black 28%, transparent 71%);
   image-rendering: pixelated;
 }

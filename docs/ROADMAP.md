@@ -102,10 +102,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Despejar el reflejo con toque y teclado sin ocultar la salida.
 
+- [x] Mantener la salida fija fuera del halo de la torre al recorrer el panorama.
+
 ## Próximo objetivo
 
-Revisar la coincidencia del botón de salida con la baliza al centrar el lago
-sin cambiar la posición del botón durante el desplazamiento.
+Permitir centrar la vista en el lago o la cabaña con un toque o con teclado
+sin perder el estado de iluminación.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

@@ -43,6 +43,7 @@ try {
   assert.ok((await position()) < initial);
   await button('Reanudar animaciones').tap();
   for (const [width, height] of [
+    [320, 844],
     [390, 844],
     [844, 390],
     [1280, 720],
@@ -55,8 +56,58 @@ try {
       );
     assert.ok((await show.isVisible()) && (await exit.isVisible()));
     assert.ok(await porch.isHidden());
-    if (process.env.PANORAMA_CAPTURE)
+    const bounds = await exit.boundingBox();
+    const offsetBeforeSweep = await position();
+    const clearance = await view.evaluate((node) => {
+      const glow = node.querySelector('circle.tower-glow');
+      const controls = [
+        ...node
+          .closest('dialog')
+          .querySelectorAll('.leave-horizon,.motion-control,.panorama-toggle'),
+      ];
+      const initialBounds = controls.map((control) => control.getBoundingClientRect());
+      const start = node.scrollLeft;
+      const max = node.scrollWidth - node.clientWidth;
+      let gap = Infinity;
+      for (const x of [start, 0, max / 2, max]) {
+        node.scrollLeft = x;
+        const light = glow.getBoundingClientRect();
+        for (const [index, control] of controls.entries()) {
+          const box = control.getBoundingClientRect();
+          if (!box.width) continue;
+          const initial = initialBounds[index];
+          if (box.left !== initial.left || box.top !== initial.top)
+            throw new Error('Control moved during pan');
+          for (const other of initialBounds.slice(0, index)) {
+            if (
+              other.width &&
+              box.left < other.right &&
+              box.right > other.left &&
+              box.top < other.bottom &&
+              box.bottom > other.top
+            )
+              throw new Error('Panorama controls overlap');
+          }
+          gap = Math.min(gap, light.left - box.right);
+        }
+      }
+      node.scrollLeft = start;
+      return gap;
+    });
+    assert.ok(clearance >= 0, 'Upper beacon overlaps controls at ' + width + 'px: ' + clearance);
+    assert.deepEqual(await exit.boundingBox(), bounds);
+    assert.equal(await position(), offsetBeforeSweep);
+    if (process.env.PANORAMA_CAPTURE) {
+      if (width < height)
+        await view.evaluate((node) => {
+          node.scrollLeft = node.scrollWidth;
+        });
+      await page.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector('.panorama circle.tower-glow')).opacity === '1',
+      );
       await page.screenshot({ path: process.env.PANORAMA_CAPTURE + width + '.png' });
+    }
     const offset = await position();
     await show.tap();
     assert.equal(await position(), offset);

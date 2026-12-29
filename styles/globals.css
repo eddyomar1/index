@@ -897,6 +897,20 @@ html:has(.horizon[open]) {
 .leave-horizon {
   right: max(1rem, env(safe-area-inset-right));
 }
+/* The mast enters from the right when the lake is panned. */
+.panorama-toggle ~ .leave-horizon {
+  right: auto;
+  left: calc(max(1rem, env(safe-area-inset-left)) + 104px);
+}
+@media (max-aspect-ratio: 1/2) and (prefers-reduced-motion: no-preference) {
+  .panorama-toggle ~ .leave-horizon {
+    left: max(1rem, env(safe-area-inset-left));
+    top: calc(max(1rem, env(safe-area-inset-top)) + 52px);
+  }
+  .horizon .panorama-hint {
+    top: calc(max(1rem, env(safe-area-inset-top)) + 104px);
+  }
+}
 .motion-control {
   left: max(1rem, env(safe-area-inset-left));
 }
@@ -926,6 +940,9 @@ html:has(.horizon[open]) {
   outline: 2px solid white;
 }
 @media (prefers-reduced-motion: reduce) {
+  .panorama-toggle ~ .leave-horizon {
+    left: calc(max(1rem, env(safe-area-inset-left)) + 52px);
+  }
   .panorama-toggle {
     left: max(1rem, env(safe-area-inset-left));
   }

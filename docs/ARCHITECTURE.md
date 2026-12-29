@@ -110,6 +110,12 @@ por teclado. La salida y la pausa permanecen fuera del grupo. El cierre
 restablece la fila. Con la vista previa local en el puerto 8795, ejecutar
 `node scripts/check-panorama.mjs` para verificar foco, giro y reapertura.
 
+La presencia de `.panorama-toggle` agrupa los controles superiores del lago
+a la izquierda. En vistas de proporción 1:2 o más estrechas, la salida pasa
+a la segunda fila si hay botón de pausa. El desplazamiento horizontal no
+cambia la posición de los controles. La prueba del panorama comprueba que
+permanezcan fuera del halo superior y no se solapen.
+
 La pausa conserva el encuadre y el tiempo de animación del agua. CSS congela el cielo
 y las balizas. Con movimiento reducido, la escena es estática y el control se oculta.
 El sonido ambiental es independiente.

@@ -123,10 +123,15 @@ export default function Horizon({
     },
     [],
   );
+  const view = useRef<HTMLDivElement | null>(null);
+  const selectedView = useRef<Landmark | null>(null);
+  const panFraction = useRef(1);
+  const savedView = useRef<{ landmark: Landmark | null; fraction: number } | null>(null);
   function visitWork(event: React.MouseEvent<HTMLAnchorElement>, pan = 0) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(event.currentTarget.hash.slice(1));
     if (!target) return;
+    savedView.current = { landmark: selectedView.current, fraction: panFraction.current };
     dialog.current?.close();
     setWorkshopPan(pan);
     onVisit(target.id);
@@ -147,7 +152,6 @@ export default function Horizon({
       dialog.current?.showModal();
     },
   }));
-  const view = useRef<HTMLDivElement | null>(null);
   const door = useRef<HTMLButtonElement>(null);
   const roomSwitch = useRef<HTMLButtonElement>(null);
   const enteredByDoor = useRef(false);
@@ -167,7 +171,6 @@ export default function Horizon({
     if (bounds && bounds.left >= 0 && bounds.right <= window.innerWidth)
       door.current?.focus({ preventScroll: true });
   }, [active, scene]);
-  const selectedView = useRef<Landmark | null>(null);
   const [destination, setDestination] = useState<Landmark | null>(null);
   function centerView(target: Landmark) {
     const node = view.current;
@@ -196,22 +199,27 @@ export default function Horizon({
     };
   }, [showHint]);
 
-  // Position the cabin on first mount only. Pausing must keep the current view.
-  const mountView = useCallback((node: HTMLDivElement | null) => {
-    view.current = node;
-    selectedView.current = null;
-    if (node)
-      node.scrollLeft =
-        (node.scrollWidth - node.clientWidth) * (node.clientHeight > node.clientWidth ? 0.97 : 1);
-  }, []);
+  // Only a return from a work detail resumes the panorama saved on departure.
+  const mountView = useCallback(
+    (node: HTMLDivElement | null) => {
+      view.current = node;
+      if (!node) return;
+      const saved = returnMonitor ? savedView.current : null;
+      selectedView.current = saved?.landmark ?? null;
+      panFraction.current = saved?.fraction ?? (node.clientHeight > node.clientWidth ? 0.97 : 1);
+      node.scrollLeft = selectedView.current
+        ? offsetFor(node, selectedView.current)
+        : (node.scrollWidth - node.clientWidth) * panFraction.current;
+    },
+    [returnMonitor],
+  );
   useEffect(() => {
     const node = view.current;
     if (!node || !active) return;
     let previous = node.scrollWidth - node.clientWidth;
-    let fraction = previous ? node.scrollLeft / previous : 1;
     const record = () => {
       if (previous !== node.scrollWidth - node.clientWidth) return;
-      if (previous > 0) fraction = node.scrollLeft / previous;
+      if (previous > 0) panFraction.current = node.scrollLeft / previous;
       const selected = selectedView.current;
       if (selected && Math.abs(node.scrollLeft - offsetFor(node, selected)) > 1)
         selectedView.current = null;
@@ -229,7 +237,7 @@ export default function Horizon({
       previous = node.scrollWidth - node.clientWidth;
       node.scrollLeft = selectedView.current
         ? offsetFor(node, selectedView.current)
-        : previous * fraction;
+        : previous * panFraction.current;
       record();
     });
     node.addEventListener('scroll', record);

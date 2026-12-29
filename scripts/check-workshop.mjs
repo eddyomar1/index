@@ -23,7 +23,25 @@ try {
   const touch = (type, ...touchPoints) =>
     session.send('Input.dispatchTouchEvent', { type, touchPoints });
   const button = (name) => page.getByRole('button', { name, exact: true });
-  await button('Abrir taller interactivo').tap();
+  await button('Vivir la experiencia').tap();
+  await button('Ver lago').tap();
+  const view = page.locator('.horizon-view');
+  const checkReturn = async (manual) => {
+    await page.waitForFunction(
+      (manual) => {
+        const node = document.querySelector('.horizon-view');
+        const range = node.scrollWidth - node.clientWidth;
+        const expected = manual
+          ? range * 0.35
+          : (node.scrollWidth * 1190) / 1983 - node.clientWidth / 2;
+        return Math.abs(node.scrollLeft - Math.min(range, expected)) <= 1;
+      },
+      manual,
+      { timeout: 5000 },
+    );
+  };
+  await checkReturn(false);
+  await button('Ver taller').tap();
   const surface = page.locator('canvas.trail');
   for (const [id, direction] of [
     ['catalogo', 1],
@@ -50,6 +68,22 @@ try {
     await page.setViewportSize({ width: 844, height: 390 });
     await button('Volver al taller').tap();
     await page.locator('.monitor-link[href="#' + id + '"]:focus').waitFor();
+    await button('Volver al lago').tap();
+    const manual = id === 'monitoreo-control';
+    await checkReturn(manual);
+    const width = manual ? 1280 : 390;
+    await page.setViewportSize({ width, height: manual ? 720 : 844 });
+    await checkReturn(manual);
+    if (process.env.RESUME_CAPTURE)
+      await page.screenshot({ path: process.env.RESUME_CAPTURE + width + '.png' });
+    if (!manual) {
+      await view.evaluate((node) => {
+        node.scrollLeft = (node.scrollWidth - node.clientWidth) * 0.35;
+      });
+      await checkReturn(true);
+    }
+    await button('Ver taller').tap();
+    await link.waitFor();
     console.log(id, await surface.getAttribute('data-renderer'), 'OK');
   }
   const center = button('Centrar monitores');
@@ -87,6 +121,14 @@ try {
   await page.setViewportSize({ width: 1280, height: 720 });
   assert.ok(await center.isHidden());
   if (process.env.WORKSHOP_CAPTURE) await page.screenshot({ path: process.env.WORKSHOP_CAPTURE });
+  await button('Salir de la experiencia').tap();
+  await button('Abrir taller interactivo').tap();
+  await button('Volver al lago').tap();
+  assert.ok(
+    await view.evaluate(
+      (node) => Math.abs(node.scrollWidth - node.clientWidth - node.scrollLeft) <= 1,
+    ),
+  );
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

@@ -108,9 +108,11 @@ libre y las colisiones siguen pendientes.
 
 - [x] Entrar al taller por la puerta sin perder el acceso convencional, el foco ni el encuadre al regresar.
 
+- [x] Recuperar el encuadre elegido o el desplazamiento manual tras visitar las fichas y girar el dispositivo en Chromium.
+
 ## Próximo objetivo
 
-Conservar el encuadre del lago al visitar una ficha desde un monitor y volver por el taller.
+Conectar el taller con los proyectos de software existentes y ofrecer el regreso al mismo punto de la mesa.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

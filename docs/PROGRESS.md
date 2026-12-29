@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-29 UTC — regreso al lago desde las fichas
+
+- Tras abrir una ficha desde un monitor y volver por el taller, se recupera el [lago en móvil emulado](reviews/regreso-lago-movil.png) o la [posición manual en escritorio](reviews/regreso-lago-escritorio.png).
+- Chromium verificó las dos fichas, el giro, el foco y la entrada independiente en Canvas y WebGL sin errores de consola. Pasaron el panorama, 22 pruebas unitarias, exportación para /index, seguridad, formato y ESLint.
+- Pendientes la referencia oficial y Android físico. Próximo objetivo, conectar el taller con los proyectos de software.
+
 ## 2026-12-29 UTC — puerta del taller
 
 - La puerta permite entrar con toque o teclado. Al volver se conservan el encuadre y las luces. Capturas en [móvil emulado](reviews/puerta-movil.png) y [escritorio](reviews/puerta-escritorio.png).

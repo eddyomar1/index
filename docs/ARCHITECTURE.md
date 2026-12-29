@@ -127,6 +127,8 @@ El sonido ambiental es independiente.
 
 ### Paseo a la cabaña
 
+Antes de abrir una ficha, `Horizon` guarda en memoria el destino elegido y la fracción de desplazamiento horizontal. Al volver desde la ficha, recalcula el centro del destino para el ancho actual o recupera la fracción si hubo desplazamiento manual. Las entradas independientes mantienen el encuadre inicial. La posición se pierde al recargar la página.
+
 La puerta del panorama es un botón nativo con un área mínima de 44 × 44 píxeles CSS. Su centro corresponde a (1828, 491) en la ilustración de 1983 × 793. Desaparece al ocultar los controles. Comparte el cambio de escena de «Ver taller» y mantiene el panorama montado. Al entrar por la puerta, el foco pasa a «Volver al lago» y se devuelve a la puerta si sigue dentro del encuadre.
 
 Al abrir «Vivir la experiencia», `components/Trail.tsx` superpone al panorama un canvas que usa un reloj local. La pausa, el cambio de pestaña y el cambio de tamaño conservan el tiempo. Al cerrar el diálogo se desmonta el paseo. «Saltar al panorama» recupera las flechas y el desplazamiento del lago. Con movimiento reducido se abre directamente el panorama y «Recorrer el sendero» permite iniciar el paseo de forma explícita.

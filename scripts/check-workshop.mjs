@@ -43,6 +43,26 @@ try {
   await checkReturn(false);
   await button('Ver taller').tap();
   const surface = page.locator('canvas.trail');
+  const visitSoftware = async (mobile) => {
+    const software = page.getByRole('link', { name: 'Proyectos de software', exact: true });
+    const capture = process.env.SOFTWARE_CAPTURE;
+    if (capture)
+      await page.screenshot({ path: capture + (mobile ? 'mobile' : 'desktop') + '.png' });
+    if (mobile) await software.tap();
+    else await software.press('Enter');
+    await page.locator('#proyectos:focus').waitFor({ timeout: 5000 });
+    assert.ok((await page.locator('#proyectos .featured-card-link').count()) > 0);
+    const back = button('Volver al taller');
+    await back.waitFor();
+    if (capture)
+      await page.screenshot({
+        path: capture + (mobile ? 'projects-mobile' : 'projects-desktop') + '.png',
+      });
+    if (mobile) await back.tap();
+    else await back.press('Enter');
+    await page.locator('.trail-actions a[href="#proyectos"]:focus').waitFor({ timeout: 5000 });
+    await page.locator('.monitor-link:visible').first().waitFor();
+  };
   for (const [id, direction] of [
     ['catalogo', 1],
     ['monitoreo-control', -1],
@@ -63,6 +83,11 @@ try {
     await touch('touchEnd');
     const after = await link.boundingBox();
     assert.ok((after.x - before.x) * direction > 1, 'The monitor must follow the gesture');
+    if (id === 'catalogo') {
+      await visitSoftware(true);
+      const restored = await link.boundingBox();
+      assert.ok(Math.abs(after.x - restored.x) <= 1, 'Software return must preserve desk position');
+    }
     await link.tap();
     await page.locator('#' + id + ':focus').waitFor();
     await page.setViewportSize({ width: 844, height: 390 });
@@ -120,6 +145,7 @@ try {
   }
   await page.setViewportSize({ width: 1280, height: 720 });
   assert.ok(await center.isHidden());
+  await visitSoftware(false);
   if (process.env.WORKSHOP_CAPTURE) await page.screenshot({ path: process.env.WORKSHOP_CAPTURE });
   await button('Salir de la experiencia').tap();
   await button('Abrir taller interactivo').tap();

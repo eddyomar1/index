@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type Ref, useImperativeHandle, useEffect, useRef, useState } from 'react';
 import { canvasWorkshop } from '@/lib/canvasWorkshop';
 import { renderTrail } from '@/lib/trail';
 import type { createMeow } from '@/lib/meow';
@@ -12,6 +12,7 @@ const monitors = [
 ];
 
 export default function Trail({
+  ref,
   hintSeen,
   dismissHint,
   returnMonitor,
@@ -22,6 +23,7 @@ export default function Trail({
   onFinish,
   onVisitWork,
 }: {
+  ref?: Ref<{ getPan: () => number }>;
   hintSeen: boolean;
   dismissHint: () => void;
   returnMonitor: string | null;
@@ -36,6 +38,7 @@ export default function Trail({
   const centerButton = useRef<HTMLButtonElement>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const pan = useRef(workshop ? initialPan : 0);
+  useImperativeHandle(ref, () => ({ getPan: () => pan.current }), []);
   const resume = useRef<{ index: number; focus: Element | null } | null>(null);
   useEffect(() => {
     const index = monitors.findIndex(({ id }) => id === returnMonitor);

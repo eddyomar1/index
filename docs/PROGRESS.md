@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-29 UTC — proyectos de software desde el taller
+
+- Acceso a los proyectos destacados desde el [taller en móvil emulado](reviews/software-movil.png) y [regreso desde la selección en escritorio](reviews/software-escritorio.png). El catálogo sigue accesible desde el monitor.
+- Chromium verificó toque, teclado, foco y posición del monitor con tolerancia de un píxel en Canvas y WebGL sin errores de consola. Pasaron el panorama, 22 pruebas unitarias, exportación para /index, seguridad, formato y ESLint.
+- Falta conservar el regreso tras entrar en la página individual de un proyecto. Pendientes la referencia oficial y Android físico.
+
 ## 2026-12-29 UTC — regreso al lago desde las fichas
 
 - Tras abrir una ficha desde un monitor y volver por el taller, se recupera el [lago en móvil emulado](reviews/regreso-lago-movil.png) o la [posición manual en escritorio](reviews/regreso-lago-escritorio.png).

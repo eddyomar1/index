@@ -98,6 +98,8 @@ export default function Horizon({
   const [deskHintSeen, setDeskHintSeen] = useState(false);
   const dismissDeskHint = useCallback(() => setDeskHintSeen(true), []);
   const [returnMonitor, setReturnMonitor] = useState<string | null>(null);
+  const trail = useRef<{ getPan: () => number }>(null);
+  const softwareLink = useRef<HTMLAnchorElement>(null);
   const [workshopPan, setWorkshopPan] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
@@ -142,6 +144,10 @@ export default function Horizon({
   const finish = useCallback(() => setScene('workshop'), []);
   const [active, setActive] = useState(false);
   const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (active && scene === 'workshop' && returnMonitor === 'proyectos')
+      softwareLink.current?.focus({ preventScroll: true });
+  }, [active, scene, returnMonitor]);
   useImperativeHandle(ref, () => ({
     openWorkshop(monitor = null) {
       setReturnMonitor(monitor);
@@ -370,6 +376,7 @@ export default function Horizon({
         )}
         {active && scene !== 'lake' && (
           <Trail
+            ref={trail}
             initialPan={workshopPan}
             returnMonitor={returnMonitor}
             hintSeen={deskHintSeen}
@@ -474,9 +481,18 @@ export default function Horizon({
             </button>
           )}
           {workshop && (
-            <a href="#electronica" onClick={visitWork}>
-              Ver trabajos de electrónica
-            </a>
+            <>
+              <a
+                ref={softwareLink}
+                href="#proyectos"
+                onClick={(event) => visitWork(event, trail.current?.getPan())}
+              >
+                Proyectos de software
+              </a>
+              <a href="#electronica" onClick={visitWork}>
+                Ver trabajos de electrónica
+              </a>
+            </>
           )}
           <button type="button" ref={roomSwitch} onClick={switchRoom}>
             {workshop ? 'Volver al lago' : 'Ver taller'}

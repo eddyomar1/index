@@ -192,16 +192,27 @@ export default function HomePage({ industrialImages }: HomePageProps) {
           </div>
         </section>
 
-        <section id="proyectos">
+        <section id="proyectos" tabIndex={-1} aria-labelledby="featured-title">
           <div className="showcase">
             <div className="frame">
               <div className="showcase-heading">
                 <div>
                   <p className="eyebrow">01 / Selección</p>
-                  <h2>
+                  <h2 id="featured-title">
                     Proyectos destacados<span>.</span>
                   </h2>
                 </div>
+                {visitedWork === 'proyectos' && (
+                  <button
+                    type="button"
+                    className="min-h-11 font-bold text-violet-200 hover:underline"
+                    aria-haspopup="dialog"
+                    onClick={resumeWorkshop}
+                  >
+                    {' '}
+                    <span aria-hidden="true">←</span> Volver al taller
+                  </button>
+                )}
                 <a href="#catalogo">
                   Ver catálogo <span aria-hidden="true">↓</span>
                 </a>

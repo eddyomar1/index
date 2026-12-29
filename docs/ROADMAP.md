@@ -110,9 +110,11 @@ libre y las colisiones siguen pendientes.
 
 - [x] Recuperar el encuadre elegido o el desplazamiento manual tras visitar las fichas y girar el dispositivo en Chromium.
 
+- [x] Conectar el taller con la selección de software y recuperar la posición de la mesa y el foco.
+
 ## Próximo objetivo
 
-Conectar el taller con los proyectos de software existentes y ofrecer el regreso al mismo punto de la mesa.
+Permitir el regreso al taller desde la página individual de un proyecto abierto desde la selección de software.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

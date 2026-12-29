@@ -127,7 +127,7 @@ El sonido ambiental es independiente.
 
 ### Paseo a la cabaña
 
-El enlace «Proyectos de software» consulta la posición actual de la mesa mediante `Trail.getPan()` y usa el mismo recorrido que los monitores. La sección `#proyectos` recibe el foco y ofrece el regreso solo si se abrió desde el taller. Al regresar se enfoca el enlace de software. El estado se limita a la página principal.
+El enlace «Proyectos de software» consulta la posición actual de la mesa mediante `Trail.getPan()` y usa el mismo recorrido que los monitores. La sección `#proyectos` recibe el foco y ofrece el regreso solo si se abrió desde el taller. Al regresar se enfoca el enlace de software. El proveedor `WorkshopVisitProvider` en `pages/_app.tsx` conserva la visita entre rutas de Next.js, incluidas las luces y la posición de la mesa. Solo «Volver al taller» marca el regreso pendiente con `onNavigate`. La portada consume esa marca una vez. Una recarga o una pestaña nueva empieza sin visita.
 
 Antes de abrir una ficha, `Horizon` guarda en memoria el destino elegido y la fracción de desplazamiento horizontal. Al volver desde la ficha, recalcula el centro del destino para el ancho actual o recupera la fracción si hubo desplazamiento manual. Las entradas independientes mantienen el encuadre inicial. La posición se pierde al recargar la página.
 

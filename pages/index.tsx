@@ -1,7 +1,8 @@
+import { useWorkshopVisit } from '@/components/WorkshopVisit';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import type { GetStaticProps } from 'next';
-import { useRef, useState } from 'react';
+import { useRef, useEffect } from 'react';
 import Head from 'next/head';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
@@ -100,7 +101,13 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
 
 export default function HomePage({ industrialImages }: HomePageProps) {
   const horizon = useRef<HorizonHandle>(null);
-  const [visitedWork, setVisitedWork] = useState<string | null>(null);
+  const { visit, pendingReturnRef } = useWorkshopVisit();
+  const visitedWork = visit?.id ?? null;
+  useEffect(() => {
+    if (!pendingReturnRef.current || visitedWork !== 'proyectos') return;
+    pendingReturnRef.current = false;
+    horizon.current?.openWorkshop(visitedWork);
+  }, [pendingReturnRef, visitedWork]);
   const resumeWorkshop = () => horizon.current?.openWorkshop(visitedWork);
   return (
     <>
@@ -184,7 +191,7 @@ export default function HomePage({ industrialImages }: HomePageProps) {
               >
                 GitHub <span aria-hidden="true">↗</span>
               </a>
-              <Horizon ref={horizon} onVisit={setVisitedWork} />
+              <Horizon ref={horizon} />
             </div>
           </div>
           <div className="frame sound-row">

@@ -24,6 +24,8 @@ try {
     session.send('Input.dispatchTouchEvent', { type, touchPoints });
   const button = (name) => page.getByRole('button', { name, exact: true });
   await button('Vivir la experiencia').tap();
+  await button('Porche').tap();
+  await button('Luz interior').tap();
   await button('Ver lago').tap();
   const view = page.locator('.horizon-view');
   const checkReturn = async (manual) => {
@@ -58,8 +60,29 @@ try {
       await page.screenshot({
         path: capture + (mobile ? 'projects-mobile' : 'projects-desktop') + '.png',
       });
-    if (mobile) await back.tap();
-    else await back.press('Enter');
+    if (mobile) {
+      await back.tap();
+      await page.locator('.trail-actions a[href="#proyectos"]:focus').waitFor();
+      await software.tap();
+      await back.waitFor();
+    }
+    const card = page.locator('.featured-card-link').nth(mobile ? 0 : 1);
+    if (mobile) await card.tap();
+    else await card.press('Enter');
+    const resume = page.getByRole('link', { name: 'Volver al taller', exact: true });
+    await resume.waitFor({ timeout: 8000 });
+    if (!mobile) {
+      const next = page.locator('main a.text-link[href*="/proyectos/"]');
+      const href = await next.getAttribute('href');
+      await next.press('Enter');
+      await page.waitForURL(new URL(href, url).href, { timeout: 8000 });
+    }
+    if (process.env.CASE_CAPTURE)
+      await page.screenshot({
+        path: process.env.CASE_CAPTURE + (mobile ? 'mobile' : 'desktop') + '.png',
+      });
+    if (mobile) await resume.tap();
+    else await resume.press('Enter');
     await page.locator('.trail-actions a[href="#proyectos"]:focus').waitFor({ timeout: 5000 });
     await page.locator('.monitor-link:visible').first().waitFor();
   };
@@ -94,6 +117,9 @@ try {
     await button('Volver al taller').tap();
     await page.locator('.monitor-link[href="#' + id + '"]:focus').waitFor();
     await button('Volver al lago').tap();
+    for (const light of ['Porche', 'Luz interior']) {
+      assert.equal(await button(light).getAttribute('aria-pressed'), 'false');
+    }
     const manual = id === 'monitoreo-control';
     await checkReturn(manual);
     const width = manual ? 1280 : 390;
@@ -155,6 +181,9 @@ try {
       (node) => Math.abs(node.scrollWidth - node.clientWidth - node.scrollLeft) <= 1,
     ),
   );
+  await page.goto(url + 'proyectos/p3w/', { waitUntil: 'networkidle' });
+  assert.ok(await page.getByRole('link', { name: 'Volver al taller' }).isHidden());
+  assert.ok(await page.getByRole('link', { name: 'Todos los proyectos' }).isVisible());
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

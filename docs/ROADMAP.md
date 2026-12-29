@@ -112,9 +112,11 @@ libre y las colisiones siguen pendientes.
 
 - [x] Conectar el taller con la selección de software y recuperar la posición de la mesa y el foco.
 
+- [x] Volver desde las fichas individuales de software sin perder la mesa, las luces ni el encuadre.
+
 ## Próximo objetivo
 
-Permitir el regreso al taller desde la página individual de un proyecto abierto desde la selección de software.
+Añadir un punto interactivo en la torre para inspeccionar sus balizas sin taparlas ni alterar el panorama.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

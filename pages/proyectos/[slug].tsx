@@ -1,3 +1,4 @@
+import { useWorkshopVisit } from '@/components/WorkshopVisit';
 import type { GetStaticPaths, GetStaticProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -17,6 +18,7 @@ export const getStaticProps: GetStaticProps<{ entry: FeaturedProject }> = ({ par
 };
 
 export default function ProjectPage({ entry }: { entry: FeaturedProject }) {
+  const { visit, pendingReturnRef } = useWorkshopVisit();
   const { project } = entry;
   const next =
     featuredProjects[
@@ -39,9 +41,22 @@ export default function ProjectPage({ entry }: { entry: FeaturedProject }) {
       <main id="inicio">
         <header className="hero-section relative isolate overflow-hidden text-white">
           <div className="section-shell relative z-10">
-            <Link className="case-back" href="/#proyectos">
-              <span aria-hidden="true">←</span> Todos los proyectos
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link className="case-back" href="/#proyectos">
+                <span aria-hidden="true">←</span> Todos los proyectos
+              </Link>
+              {visit?.id === 'proyectos' && (
+                <Link
+                  href="/#proyectos"
+                  className="inline-flex min-h-11 items-center rounded-full border border-violet-300 px-4 text-sm font-bold text-violet-200 hover:bg-violet-950"
+                  onNavigate={() => {
+                    pendingReturnRef.current = true;
+                  }}
+                >
+                  Volver al taller
+                </Link>
+              )}
+            </div>
             <p className="mt-9 font-mono text-sm tracking-wide text-violet-300">{project.title}</p>
             <h1 className="mt-3 max-w-4xl text-4xl font-black tracking-tight text-balance sm:text-6xl">
               {entry.headline}

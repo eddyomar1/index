@@ -1,3 +1,4 @@
+import { useWorkshopVisit } from './WorkshopVisit';
 import { type Ref, useImperativeHandle, useCallback, useEffect, useRef, useState } from 'react';
 import water from '@/data/lake-water.json';
 import stars from '@/data/lake-stars.json';
@@ -88,19 +89,13 @@ function Lake({ paused }: { paused: boolean }) {
 
 export type HorizonHandle = { openWorkshop: (monitor?: string | null) => void };
 
-export default function Horizon({
-  ref,
-  onVisit,
-}: {
-  ref?: Ref<HorizonHandle>;
-  onVisit: (id: string) => void;
-}) {
+export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
   const [deskHintSeen, setDeskHintSeen] = useState(false);
   const dismissDeskHint = useCallback(() => setDeskHintSeen(true), []);
   const [returnMonitor, setReturnMonitor] = useState<string | null>(null);
   const trail = useRef<{ getPan: () => number }>(null);
   const softwareLink = useRef<HTMLAnchorElement>(null);
-  const [workshopPan, setWorkshopPan] = useState(0);
+  const { visit, saveVisit } = useWorkshopVisit();
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState<'lake' | 'trail' | 'workshop'>('lake');
   const audio = useRef<ReturnType<typeof createMeow> | null>(null);
@@ -128,15 +123,19 @@ export default function Horizon({
   const view = useRef<HTMLDivElement | null>(null);
   const selectedView = useRef<Landmark | null>(null);
   const panFraction = useRef(1);
-  const savedView = useRef<{ landmark: Landmark | null; fraction: number } | null>(null);
   function visitWork(event: React.MouseEvent<HTMLAnchorElement>, pan = 0) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(event.currentTarget.hash.slice(1));
     if (!target) return;
-    savedView.current = { landmark: selectedView.current, fraction: panFraction.current };
+    saveVisit({
+      id: target.id,
+      pan,
+      landmark: selectedView.current,
+      fraction: panFraction.current,
+      porchLit,
+      interiorLit,
+    });
     dialog.current?.close();
-    setWorkshopPan(pan);
-    onVisit(target.id);
     target.focus({ preventScroll: true });
   }
   const tour = scene === 'trail';
@@ -150,6 +149,10 @@ export default function Horizon({
   }, [active, scene, returnMonitor]);
   useImperativeHandle(ref, () => ({
     openWorkshop(monitor = null) {
+      if (monitor && visit) {
+        setPorchLit(visit.porchLit);
+        setInteriorLit(visit.interiorLit);
+      }
       setReturnMonitor(monitor);
       startAudio();
       setSound(audio.current);
@@ -210,14 +213,14 @@ export default function Horizon({
     (node: HTMLDivElement | null) => {
       view.current = node;
       if (!node) return;
-      const saved = returnMonitor ? savedView.current : null;
+      const saved = returnMonitor ? visit : null;
       selectedView.current = saved?.landmark ?? null;
       panFraction.current = saved?.fraction ?? (node.clientHeight > node.clientWidth ? 0.97 : 1);
       node.scrollLeft = selectedView.current
         ? offsetFor(node, selectedView.current)
         : (node.scrollWidth - node.clientWidth) * panFraction.current;
     },
-    [returnMonitor],
+    [returnMonitor, visit],
   );
   useEffect(() => {
     const node = view.current;
@@ -377,7 +380,7 @@ export default function Horizon({
         {active && scene !== 'lake' && (
           <Trail
             ref={trail}
-            initialPan={workshopPan}
+            initialPan={visit?.pan ?? 0}
             returnMonitor={returnMonitor}
             hintSeen={deskHintSeen}
             dismissHint={dismissDeskHint}

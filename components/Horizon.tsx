@@ -11,6 +11,14 @@ import CabinLights from './CabinLights';
 import Meteors from './Meteors';
 import Trail from './Trail';
 
+const landmarks = { lake: water.x + water.width / 2, cabin: 1730 };
+type Landmark = keyof typeof landmarks;
+
+function offsetFor(node: HTMLDivElement, landmark: Landmark) {
+  const center = (node.scrollWidth * landmarks[landmark]) / panorama.lake.width;
+  return Math.max(0, Math.min(node.scrollWidth - node.clientWidth, center - node.clientWidth / 2));
+}
+
 function Lake({ paused }: { paused: boolean }) {
   const elapsed = useRef(0);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -115,10 +123,15 @@ export default function Horizon({
     },
     [],
   );
+  const view = useRef<HTMLDivElement | null>(null);
+  const selectedView = useRef<Landmark | null>(null);
+  const panFraction = useRef(1);
+  const savedView = useRef<{ landmark: Landmark | null; fraction: number } | null>(null);
   function visitWork(event: React.MouseEvent<HTMLAnchorElement>, pan = 0) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(event.currentTarget.hash.slice(1));
     if (!target) return;
+    savedView.current = { landmark: selectedView.current, fraction: panFraction.current };
     dialog.current?.close();
     setWorkshopPan(pan);
     onVisit(target.id);
@@ -139,7 +152,33 @@ export default function Horizon({
       dialog.current?.showModal();
     },
   }));
-  const view = useRef<HTMLDivElement | null>(null);
+  const door = useRef<HTMLButtonElement>(null);
+  const roomSwitch = useRef<HTMLButtonElement>(null);
+  const enteredByDoor = useRef(false);
+  function switchRoom() {
+    setPaused(false);
+    setScene(workshop ? 'lake' : 'workshop');
+  }
+  useEffect(() => {
+    if (!active || scene === 'trail') enteredByDoor.current = false;
+    if (!enteredByDoor.current) return;
+    if (scene === 'workshop') {
+      roomSwitch.current?.focus({ preventScroll: true });
+      return;
+    }
+    enteredByDoor.current = false;
+    const bounds = door.current?.getBoundingClientRect();
+    if (bounds && bounds.left >= 0 && bounds.right <= window.innerWidth)
+      door.current?.focus({ preventScroll: true });
+  }, [active, scene]);
+  const [destination, setDestination] = useState<Landmark | null>(null);
+  function centerView(target: Landmark) {
+    const node = view.current;
+    if (!node) return;
+    selectedView.current = target;
+    node.scrollLeft = offsetFor(node, target);
+    setHintDismissed(true);
+  }
   const [controlsVisible, setControlsVisible] = useState(true);
   const [hintDismissed, setHintDismissed] = useState(false);
   const showHint = active && scene === 'lake' && !hintDismissed;
@@ -160,25 +199,46 @@ export default function Horizon({
     };
   }, [showHint]);
 
-  // Position the cabin on first mount only. Pausing must keep the current view.
-  const mountView = useCallback((node: HTMLDivElement | null) => {
-    view.current = node;
-    if (node)
-      node.scrollLeft =
-        (node.scrollWidth - node.clientWidth) * (node.clientHeight > node.clientWidth ? 0.97 : 1);
-  }, []);
+  // Only a return from a work detail resumes the panorama saved on departure.
+  const mountView = useCallback(
+    (node: HTMLDivElement | null) => {
+      view.current = node;
+      if (!node) return;
+      const saved = returnMonitor ? savedView.current : null;
+      selectedView.current = saved?.landmark ?? null;
+      panFraction.current = saved?.fraction ?? (node.clientHeight > node.clientWidth ? 0.97 : 1);
+      node.scrollLeft = selectedView.current
+        ? offsetFor(node, selectedView.current)
+        : (node.scrollWidth - node.clientWidth) * panFraction.current;
+    },
+    [returnMonitor],
+  );
   useEffect(() => {
     const node = view.current;
     if (!node || !active) return;
     let previous = node.scrollWidth - node.clientWidth;
-    let fraction = previous ? node.scrollLeft / previous : 1;
     const record = () => {
-      if (previous > 0 && previous === node.scrollWidth - node.clientWidth)
-        fraction = node.scrollLeft / previous;
+      if (previous !== node.scrollWidth - node.clientWidth) return;
+      if (previous > 0) panFraction.current = node.scrollLeft / previous;
+      const selected = selectedView.current;
+      if (selected && Math.abs(node.scrollLeft - offsetFor(node, selected)) > 1)
+        selectedView.current = null;
+      const lake = offsetFor(node, 'lake');
+      const cabin = offsetFor(node, 'cabin');
+      setDestination(
+        cabin - lake < 1
+          ? null
+          : node.scrollLeft >= lake - 1 && node.scrollLeft < (lake + cabin) / 2
+            ? 'cabin'
+            : 'lake',
+      );
     };
     const observer = new ResizeObserver(() => {
       previous = node.scrollWidth - node.clientWidth;
-      node.scrollLeft = previous * fraction;
+      node.scrollLeft = selectedView.current
+        ? offsetFor(node, selectedView.current)
+        : previous * panFraction.current;
+      record();
     });
     node.addEventListener('scroll', record);
     observer.observe(node);
@@ -238,6 +298,11 @@ export default function Horizon({
         onKeyDown={(event) => {
           if (scene !== 'lake' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
             return;
+          if (event.key === 'Home' || event.key === 'End') {
+            event.preventDefault();
+            centerView(event.key === 'Home' ? 'lake' : 'cabin');
+            return;
+          }
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
           const node = view.current;
           if (!node || node.scrollWidth <= node.clientWidth) return;
@@ -251,29 +316,55 @@ export default function Horizon({
             <div
               className="panorama"
               style={{ backgroundImage: 'url(' + withBasePath(panorama.lake.path) + ')' }}
-              aria-hidden="true"
             >
-              {stars.map(({ x, y, peak }, i) => (
-                <i
-                  key={x + '-' + y}
-                  className="lake-star"
-                  style={{
-                    left: (100 * x) / panorama.lake.width + '%',
-                    top: (100 * y) / panorama.lake.height + '%',
-                    width: (100 * (8 + peak / 32)) / panorama.lake.width + '%',
-                    color: 'rgb(196 193 255 / ' + peak / 510 + ')',
-                    animationDelay: -i * 1.37 + 's',
-                    animationDuration: 3 + (i % 4) + 's',
-                  }}
-                />
-              ))}
-              {!porchLit && <PorchLight />}
-              {!interiorLit && <CabinLights />}
-              <Meteors />
-              <Lake paused={paused || scene !== 'lake'} />
-              <div className="tower-lights">
-                <TowerLights />
+              <div aria-hidden="true">
+                {stars.map(({ x, y, peak }, i) => (
+                  <i
+                    key={x + '-' + y}
+                    className="lake-star"
+                    style={{
+                      left: (100 * x) / panorama.lake.width + '%',
+                      top: (100 * y) / panorama.lake.height + '%',
+                      width: (100 * (8 + peak / 32)) / panorama.lake.width + '%',
+                      color: 'rgb(196 193 255 / ' + peak / 510 + ')',
+                      animationDelay: -i * 1.37 + 's',
+                      animationDuration: 3 + (i % 4) + 's',
+                    }}
+                  />
+                ))}
+                {!porchLit && <PorchLight />}
+                {!interiorLit && <CabinLights />}
+                <Meteors />
+                <Lake paused={paused || scene !== 'lake'} />
+                <div className="tower-lights">
+                  <TowerLights />
+                </div>
               </div>
+              {scene === 'lake' && controlsVisible && (
+                <button
+                  type="button"
+                  ref={door}
+                  className="cabin-door"
+                  aria-label="Entrar al taller por la puerta"
+                  title="Entrar al taller"
+                  onClick={() => {
+                    enteredByDoor.current = true;
+                    switchRoom();
+                  }}
+                >
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M11 5h7v14h-7M4 12h10m-4-4 4 4-4 4" />
+                  </svg>
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -343,6 +434,16 @@ export default function Horizon({
           className="trail-actions"
           hidden={scene === 'lake' && !controlsVisible}
         >
+          {scene === 'lake' && destination && (
+            <button
+              type="button"
+              className="landmark"
+              onClick={() => centerView(destination)}
+              aria-keyshortcuts={destination === 'lake' ? 'Home' : 'End'}
+            >
+              {destination === 'lake' ? 'Ver lago' : 'Ver cabaña'}
+            </button>
+          )}
           {scene === 'lake' && (
             <button
               type="button"
@@ -377,13 +478,7 @@ export default function Horizon({
               Ver trabajos de electrónica
             </a>
           )}
-          <button
-            type="button"
-            onClick={() => {
-              setPaused(false);
-              setScene(workshop ? 'lake' : 'workshop');
-            }}
-          >
+          <button type="button" ref={roomSwitch} onClick={switchRoom}>
             {workshop ? 'Volver al lago' : 'Ver taller'}
           </button>
           <button

@@ -24,12 +24,74 @@ try {
   const porch = button('Porche');
   await open.tap();
   await porch.tap();
+  const lake = button('Ver lago');
+  const cabin = button('Ver cabaña');
+  const centered = async (x) => {
+    await page.waitForFunction(
+      (point) => {
+        const node = document.querySelector('.horizon-view');
+        const wanted = (node.scrollWidth * point) / 1983 - node.clientWidth / 2;
+        return (
+          Math.abs(
+            node.scrollLeft - Math.min(node.scrollWidth - node.clientWidth, Math.max(0, wanted)),
+          ) <= 1
+        );
+      },
+      x,
+      { timeout: 5000 },
+    );
+    assert.equal(await porch.getAttribute('aria-pressed'), 'false');
+  };
+  await lake.tap();
+  await centered(1190);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await centered(1190);
+  if (process.env.LANDMARK_CAPTURE)
+    await page.screenshot({ path: process.env.LANDMARK_CAPTURE + 'desktop.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await centered(1190);
+  if (process.env.LANDMARK_CAPTURE)
+    await page.screenshot({ path: process.env.LANDMARK_CAPTURE + 'mobile.png' });
+  await cabin.press('Enter');
+  await centered(1730);
+  const door = button('Entrar al taller por la puerta');
+  const back = button('Volver al lago');
+  for (const [width, height] of [
+    [390, 844],
+    [1280, 720],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await centered(1730);
+    if (process.env.DOOR_CAPTURE)
+      await page.screenshot({ path: process.env.DOOR_CAPTURE + width + '.png' });
+    if (width === 390) await door.tap();
+    else await door.press('Enter');
+    await back.waitFor();
+    await page.waitForFunction(
+      () => document.activeElement?.textContent === 'Volver al lago',
+      null,
+      { timeout: 4000 },
+    );
+    await back.press('Enter');
+    await page.locator('.cabin-door:focus').waitFor({ timeout: 4000 });
+    await centered(1730);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await lake.press('Space');
+  await centered(1190);
   await hide.press('Enter');
   assert.equal(await show.getAttribute('aria-expanded'), 'false');
   assert.ok(await show.evaluate((el) => el === document.activeElement));
   assert.ok(await page.locator('#panorama-actions').isHidden());
+  assert.ok(await door.isHidden());
   assert.ok(await exit.isVisible());
+  await page.keyboard.press('End');
   await page.keyboard.press('Space');
+  await centered(1730);
+  await page.keyboard.press('Home');
+  await centered(1190);
+  await page.keyboard.press('End');
+  await centered(1730);
   assert.equal(await hide.getAttribute('aria-expanded'), 'true');
   assert.equal(await porch.getAttribute('aria-pressed'), 'false');
   await porch.tap();
@@ -43,6 +105,7 @@ try {
   assert.ok((await position()) < initial);
   await button('Reanudar animaciones').tap();
   for (const [width, height] of [
+    [320, 844],
     [390, 844],
     [844, 390],
     [1280, 720],
@@ -55,8 +118,58 @@ try {
       );
     assert.ok((await show.isVisible()) && (await exit.isVisible()));
     assert.ok(await porch.isHidden());
-    if (process.env.PANORAMA_CAPTURE)
+    const bounds = await exit.boundingBox();
+    const offsetBeforeSweep = await position();
+    const clearance = await view.evaluate((node) => {
+      const glow = node.querySelector('circle.tower-glow');
+      const controls = [
+        ...node
+          .closest('dialog')
+          .querySelectorAll('.leave-horizon,.motion-control,.panorama-toggle'),
+      ];
+      const initialBounds = controls.map((control) => control.getBoundingClientRect());
+      const start = node.scrollLeft;
+      const max = node.scrollWidth - node.clientWidth;
+      let gap = Infinity;
+      for (const x of [start, 0, max / 2, max]) {
+        node.scrollLeft = x;
+        const light = glow.getBoundingClientRect();
+        for (const [index, control] of controls.entries()) {
+          const box = control.getBoundingClientRect();
+          if (!box.width) continue;
+          const initial = initialBounds[index];
+          if (box.left !== initial.left || box.top !== initial.top)
+            throw new Error('Control moved during pan');
+          for (const other of initialBounds.slice(0, index)) {
+            if (
+              other.width &&
+              box.left < other.right &&
+              box.right > other.left &&
+              box.top < other.bottom &&
+              box.bottom > other.top
+            )
+              throw new Error('Panorama controls overlap');
+          }
+          gap = Math.min(gap, light.left - box.right);
+        }
+      }
+      node.scrollLeft = start;
+      return gap;
+    });
+    assert.ok(clearance >= 0, 'Upper beacon overlaps controls at ' + width + 'px: ' + clearance);
+    assert.deepEqual(await exit.boundingBox(), bounds);
+    assert.equal(await position(), offsetBeforeSweep);
+    if (process.env.PANORAMA_CAPTURE) {
+      if (width < height)
+        await view.evaluate((node) => {
+          node.scrollLeft = node.scrollWidth;
+        });
+      await page.waitForFunction(
+        () =>
+          getComputedStyle(document.querySelector('.panorama circle.tower-glow')).opacity === '1',
+      );
       await page.screenshot({ path: process.env.PANORAMA_CAPTURE + width + '.png' });
+    }
     const offset = await position();
     await show.tap();
     assert.equal(await position(), offset);

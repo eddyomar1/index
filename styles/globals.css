@@ -839,6 +839,30 @@ html:has(.horizon[open]) {
     padding: 0.7rem 3vw;
   }
 }
+.cabin-door {
+  position: absolute;
+  left: calc(100% * 1828 / 1983);
+  top: calc(100% * 491 / 793);
+  transform: translate(-50%, -50%);
+  width: max(44px, 2.1%);
+  height: max(44px, 9%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffdfa6;
+  cursor: pointer;
+}
+.cabin-door svg {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #130d29;
+}
+.cabin-door:is(:hover, :focus-visible) svg {
+  background: #ffdfa6;
+  color: #130d29;
+}
 .lake-star {
   position: absolute;
   aspect-ratio: 1;
@@ -897,6 +921,20 @@ html:has(.horizon[open]) {
 .leave-horizon {
   right: max(1rem, env(safe-area-inset-right));
 }
+/* The mast enters from the right when the lake is panned. */
+.panorama-toggle ~ .leave-horizon {
+  right: auto;
+  left: calc(max(1rem, env(safe-area-inset-left)) + 104px);
+}
+@media (max-aspect-ratio: 1/2) and (prefers-reduced-motion: no-preference) {
+  .panorama-toggle ~ .leave-horizon {
+    left: max(1rem, env(safe-area-inset-left));
+    top: calc(max(1rem, env(safe-area-inset-top)) + 52px);
+  }
+  .horizon .panorama-hint {
+    top: calc(max(1rem, env(safe-area-inset-top)) + 104px);
+  }
+}
 .motion-control {
   left: max(1rem, env(safe-area-inset-left));
 }
@@ -926,6 +964,9 @@ html:has(.horizon[open]) {
   outline: 2px solid white;
 }
 @media (prefers-reduced-motion: reduce) {
+  .panorama-toggle ~ .leave-horizon {
+    left: calc(max(1rem, env(safe-area-inset-left)) + 52px);
+  }
   .panorama-toggle {
     left: max(1rem, env(safe-area-inset-left));
   }
@@ -972,6 +1013,10 @@ html:has(.horizon[open]) {
   gap: 0.5rem;
   justify-content: flex-end;
   pointer-events: none;
+}
+.trail-actions .landmark {
+  min-width: 7.5rem;
+  border-color: #b9a7ff;
 }
 .trail-actions a {
   display: inline-flex;

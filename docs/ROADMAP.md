@@ -102,10 +102,17 @@ libre y las colisiones siguen pendientes.
 
 - [x] Despejar el reflejo con toque y teclado sin ocultar la salida.
 
+- [x] Mantener la salida fija fuera del halo de la torre al recorrer el panorama.
+
+- [x] Centrar el lago o la cabaña con toque o teclado y mantener la iluminación.
+
+- [x] Entrar al taller por la puerta sin perder el acceso convencional, el foco ni el encuadre al regresar.
+
+- [x] Recuperar el encuadre elegido o el desplazamiento manual tras visitar las fichas y girar el dispositivo en Chromium.
+
 ## Próximo objetivo
 
-Revisar la coincidencia del botón de salida con la baliza al centrar el lago
-sin cambiar la posición del botón durante el desplazamiento.
+Conectar el taller con los proyectos de software existentes y ofrecer el regreso al mismo punto de la mesa.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

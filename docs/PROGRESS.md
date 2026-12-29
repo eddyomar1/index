@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-29 UTC — encuadres del lago y la cabaña
+
+- El acceso directo conserva la iluminación y el lugar elegido al girar. Capturas en [móvil emulado](reviews/encuadre-movil.png) y [escritorio](reviews/encuadre-escritorio.png).
+- Chromium verificó toque, Enter, Espacio, Inicio, Fin, giro y conservación del estado del porche. Pasaron los recorridos en Canvas y WebGL, 22 pruebas unitarias, compilación, seguridad, formato y ESLint.
+- Pendientes la referencia oficial y Android físico. Próximo objetivo, conectar la puerta con el taller.
+
 ## 2026-12-29 UTC — salida del panorama y baliza
 
 - Los controles del lago dejan visible la baliza superior en [móvil emulado](reviews/baliza-movil.png) y [escritorio](reviews/baliza-escritorio.png). El taller y el sendero conservan la salida a la derecha.

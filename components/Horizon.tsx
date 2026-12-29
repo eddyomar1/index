@@ -11,6 +11,14 @@ import CabinLights from './CabinLights';
 import Meteors from './Meteors';
 import Trail from './Trail';
 
+const landmarks = { lake: water.x + water.width / 2, cabin: 1730 };
+type Landmark = keyof typeof landmarks;
+
+function offsetFor(node: HTMLDivElement, landmark: Landmark) {
+  const center = (node.scrollWidth * landmarks[landmark]) / panorama.lake.width;
+  return Math.max(0, Math.min(node.scrollWidth - node.clientWidth, center - node.clientWidth / 2));
+}
+
 function Lake({ paused }: { paused: boolean }) {
   const elapsed = useRef(0);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -140,6 +148,15 @@ export default function Horizon({
     },
   }));
   const view = useRef<HTMLDivElement | null>(null);
+  const selectedView = useRef<Landmark | null>(null);
+  const [destination, setDestination] = useState<Landmark | null>(null);
+  function centerView(target: Landmark) {
+    const node = view.current;
+    if (!node) return;
+    selectedView.current = target;
+    node.scrollLeft = offsetFor(node, target);
+    setHintDismissed(true);
+  }
   const [controlsVisible, setControlsVisible] = useState(true);
   const [hintDismissed, setHintDismissed] = useState(false);
   const showHint = active && scene === 'lake' && !hintDismissed;
@@ -163,6 +180,7 @@ export default function Horizon({
   // Position the cabin on first mount only. Pausing must keep the current view.
   const mountView = useCallback((node: HTMLDivElement | null) => {
     view.current = node;
+    selectedView.current = null;
     if (node)
       node.scrollLeft =
         (node.scrollWidth - node.clientWidth) * (node.clientHeight > node.clientWidth ? 0.97 : 1);
@@ -173,12 +191,27 @@ export default function Horizon({
     let previous = node.scrollWidth - node.clientWidth;
     let fraction = previous ? node.scrollLeft / previous : 1;
     const record = () => {
-      if (previous > 0 && previous === node.scrollWidth - node.clientWidth)
-        fraction = node.scrollLeft / previous;
+      if (previous !== node.scrollWidth - node.clientWidth) return;
+      if (previous > 0) fraction = node.scrollLeft / previous;
+      const selected = selectedView.current;
+      if (selected && Math.abs(node.scrollLeft - offsetFor(node, selected)) > 1)
+        selectedView.current = null;
+      const lake = offsetFor(node, 'lake');
+      const cabin = offsetFor(node, 'cabin');
+      setDestination(
+        cabin - lake < 1
+          ? null
+          : node.scrollLeft >= lake - 1 && node.scrollLeft < (lake + cabin) / 2
+            ? 'cabin'
+            : 'lake',
+      );
     };
     const observer = new ResizeObserver(() => {
       previous = node.scrollWidth - node.clientWidth;
-      node.scrollLeft = previous * fraction;
+      node.scrollLeft = selectedView.current
+        ? offsetFor(node, selectedView.current)
+        : previous * fraction;
+      record();
     });
     node.addEventListener('scroll', record);
     observer.observe(node);
@@ -238,6 +271,11 @@ export default function Horizon({
         onKeyDown={(event) => {
           if (scene !== 'lake' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
             return;
+          if (event.key === 'Home' || event.key === 'End') {
+            event.preventDefault();
+            centerView(event.key === 'Home' ? 'lake' : 'cabin');
+            return;
+          }
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
           const node = view.current;
           if (!node || node.scrollWidth <= node.clientWidth) return;
@@ -343,6 +381,16 @@ export default function Horizon({
           className="trail-actions"
           hidden={scene === 'lake' && !controlsVisible}
         >
+          {scene === 'lake' && destination && (
+            <button
+              type="button"
+              className="landmark"
+              onClick={() => centerView(destination)}
+              aria-keyshortcuts={destination === 'lake' ? 'Home' : 'End'}
+            >
+              {destination === 'lake' ? 'Ver lago' : 'Ver cabaña'}
+            </button>
+          )}
           {scene === 'lake' && (
             <button
               type="button"

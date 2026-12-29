@@ -116,6 +116,11 @@ a la segunda fila si hay botón de pausa. El desplazamiento horizontal no
 cambia la posición de los controles. La prueba del panorama comprueba que
 permanezcan fuera del halo superior y no se solapen.
 
+Inicio centra el reflejo del lago y Fin lleva a la cabaña hasta el límite
+del panorama. El botón alterna los destinos y se omite cuando coinciden.
+El observador de tamaño conserva el punto seleccionado hasta que un
+desplazamiento manual devuelve el control al encuadre proporcional.
+
 La pausa conserva el encuadre y el tiempo de animación del agua. CSS congela el cielo
 y las balizas. Con movimiento reducido, la escena es estática y el control se oculta.
 El sonido ambiental es independiente.

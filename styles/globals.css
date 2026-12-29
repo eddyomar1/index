@@ -990,6 +990,10 @@ html:has(.horizon[open]) {
   justify-content: flex-end;
   pointer-events: none;
 }
+.trail-actions .landmark {
+  min-width: 7.5rem;
+  border-color: #b9a7ff;
+}
 .trail-actions a {
   display: inline-flex;
   align-items: center;

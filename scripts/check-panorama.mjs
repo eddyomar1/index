@@ -24,12 +24,50 @@ try {
   const porch = button('Porche');
   await open.tap();
   await porch.tap();
+  const lake = button('Ver lago');
+  const cabin = button('Ver cabaña');
+  const centered = async (x) => {
+    await page.waitForFunction(
+      (point) => {
+        const node = document.querySelector('.horizon-view');
+        const wanted = (node.scrollWidth * point) / 1983 - node.clientWidth / 2;
+        return (
+          Math.abs(
+            node.scrollLeft - Math.min(node.scrollWidth - node.clientWidth, Math.max(0, wanted)),
+          ) <= 1
+        );
+      },
+      x,
+      { timeout: 5000 },
+    );
+    assert.equal(await porch.getAttribute('aria-pressed'), 'false');
+  };
+  await lake.tap();
+  await centered(1190);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await centered(1190);
+  if (process.env.LANDMARK_CAPTURE)
+    await page.screenshot({ path: process.env.LANDMARK_CAPTURE + 'desktop.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await centered(1190);
+  if (process.env.LANDMARK_CAPTURE)
+    await page.screenshot({ path: process.env.LANDMARK_CAPTURE + 'mobile.png' });
+  await cabin.press('Enter');
+  await centered(1730);
+  await lake.press('Space');
+  await centered(1190);
   await hide.press('Enter');
   assert.equal(await show.getAttribute('aria-expanded'), 'false');
   assert.ok(await show.evaluate((el) => el === document.activeElement));
   assert.ok(await page.locator('#panorama-actions').isHidden());
   assert.ok(await exit.isVisible());
+  await page.keyboard.press('End');
   await page.keyboard.press('Space');
+  await centered(1730);
+  await page.keyboard.press('Home');
+  await centered(1190);
+  await page.keyboard.press('End');
+  await centered(1730);
   assert.equal(await hide.getAttribute('aria-expanded'), 'true');
   assert.equal(await porch.getAttribute('aria-pressed'), 'false');
   await porch.tap();

@@ -104,10 +104,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Mantener la salida fija fuera del halo de la torre al recorrer el panorama.
 
+- [x] Centrar el lago o la cabaña con toque o teclado y mantener la iluminación.
+
 ## Próximo objetivo
 
-Permitir centrar la vista en el lago o la cabaña con un toque o con teclado
-sin perder el estado de iluminación.
+Permitir entrar al taller desde la puerta de la cabaña en el panorama,
+conservando el acceso convencional y el encuadre al regresar.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

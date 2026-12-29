@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-29 UTC — puerta del taller
+
+- La puerta permite entrar con toque o teclado. Al volver se conservan el encuadre y las luces. Capturas en [móvil emulado](reviews/puerta-movil.png) y [escritorio](reviews/puerta-escritorio.png).
+- Chromium verificó el foco de ida y vuelta, el porche y los monitores en Canvas y WebGL. Pasaron 22 pruebas unitarias, exportación para /index, seguridad, formato y ESLint.
+- Pendientes la referencia oficial y Android físico. Siguiente paso, conservar el encuadre también al visitar una ficha desde el taller.
+
 ## 2026-12-29 UTC — encuadres del lago y la cabaña
 
 - El acceso directo conserva la iluminación y el lugar elegido al girar. Capturas en [móvil emulado](reviews/encuadre-movil.png) y [escritorio](reviews/encuadre-escritorio.png).

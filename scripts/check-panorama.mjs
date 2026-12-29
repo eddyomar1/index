@@ -54,12 +54,36 @@ try {
     await page.screenshot({ path: process.env.LANDMARK_CAPTURE + 'mobile.png' });
   await cabin.press('Enter');
   await centered(1730);
+  const door = button('Entrar al taller por la puerta');
+  const back = button('Volver al lago');
+  for (const [width, height] of [
+    [390, 844],
+    [1280, 720],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await centered(1730);
+    if (process.env.DOOR_CAPTURE)
+      await page.screenshot({ path: process.env.DOOR_CAPTURE + width + '.png' });
+    if (width === 390) await door.tap();
+    else await door.press('Enter');
+    await back.waitFor();
+    await page.waitForFunction(
+      () => document.activeElement?.textContent === 'Volver al lago',
+      null,
+      { timeout: 4000 },
+    );
+    await back.press('Enter');
+    await page.locator('.cabin-door:focus').waitFor({ timeout: 4000 });
+    await centered(1730);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await lake.press('Space');
   await centered(1190);
   await hide.press('Enter');
   assert.equal(await show.getAttribute('aria-expanded'), 'false');
   assert.ok(await show.evaluate((el) => el === document.activeElement));
   assert.ok(await page.locator('#panorama-actions').isHidden());
+  assert.ok(await door.isHidden());
   assert.ok(await exit.isVisible());
   await page.keyboard.press('End');
   await page.keyboard.press('Space');

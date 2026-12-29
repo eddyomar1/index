@@ -839,6 +839,30 @@ html:has(.horizon[open]) {
     padding: 0.7rem 3vw;
   }
 }
+.cabin-door {
+  position: absolute;
+  left: calc(100% * 1828 / 1983);
+  top: calc(100% * 491 / 793);
+  transform: translate(-50%, -50%);
+  width: max(44px, 2.1%);
+  height: max(44px, 9%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffdfa6;
+  cursor: pointer;
+}
+.cabin-door svg {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #130d29;
+}
+.cabin-door:is(:hover, :focus-visible) svg {
+  background: #ffdfa6;
+  color: #130d29;
+}
 .lake-star {
   position: absolute;
   aspect-ratio: 1;

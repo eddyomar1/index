@@ -148,6 +148,25 @@ export default function Horizon({
     },
   }));
   const view = useRef<HTMLDivElement | null>(null);
+  const door = useRef<HTMLButtonElement>(null);
+  const roomSwitch = useRef<HTMLButtonElement>(null);
+  const enteredByDoor = useRef(false);
+  function switchRoom() {
+    setPaused(false);
+    setScene(workshop ? 'lake' : 'workshop');
+  }
+  useEffect(() => {
+    if (!active || scene === 'trail') enteredByDoor.current = false;
+    if (!enteredByDoor.current) return;
+    if (scene === 'workshop') {
+      roomSwitch.current?.focus({ preventScroll: true });
+      return;
+    }
+    enteredByDoor.current = false;
+    const bounds = door.current?.getBoundingClientRect();
+    if (bounds && bounds.left >= 0 && bounds.right <= window.innerWidth)
+      door.current?.focus({ preventScroll: true });
+  }, [active, scene]);
   const selectedView = useRef<Landmark | null>(null);
   const [destination, setDestination] = useState<Landmark | null>(null);
   function centerView(target: Landmark) {
@@ -289,29 +308,55 @@ export default function Horizon({
             <div
               className="panorama"
               style={{ backgroundImage: 'url(' + withBasePath(panorama.lake.path) + ')' }}
-              aria-hidden="true"
             >
-              {stars.map(({ x, y, peak }, i) => (
-                <i
-                  key={x + '-' + y}
-                  className="lake-star"
-                  style={{
-                    left: (100 * x) / panorama.lake.width + '%',
-                    top: (100 * y) / panorama.lake.height + '%',
-                    width: (100 * (8 + peak / 32)) / panorama.lake.width + '%',
-                    color: 'rgb(196 193 255 / ' + peak / 510 + ')',
-                    animationDelay: -i * 1.37 + 's',
-                    animationDuration: 3 + (i % 4) + 's',
-                  }}
-                />
-              ))}
-              {!porchLit && <PorchLight />}
-              {!interiorLit && <CabinLights />}
-              <Meteors />
-              <Lake paused={paused || scene !== 'lake'} />
-              <div className="tower-lights">
-                <TowerLights />
+              <div aria-hidden="true">
+                {stars.map(({ x, y, peak }, i) => (
+                  <i
+                    key={x + '-' + y}
+                    className="lake-star"
+                    style={{
+                      left: (100 * x) / panorama.lake.width + '%',
+                      top: (100 * y) / panorama.lake.height + '%',
+                      width: (100 * (8 + peak / 32)) / panorama.lake.width + '%',
+                      color: 'rgb(196 193 255 / ' + peak / 510 + ')',
+                      animationDelay: -i * 1.37 + 's',
+                      animationDuration: 3 + (i % 4) + 's',
+                    }}
+                  />
+                ))}
+                {!porchLit && <PorchLight />}
+                {!interiorLit && <CabinLights />}
+                <Meteors />
+                <Lake paused={paused || scene !== 'lake'} />
+                <div className="tower-lights">
+                  <TowerLights />
+                </div>
               </div>
+              {scene === 'lake' && controlsVisible && (
+                <button
+                  type="button"
+                  ref={door}
+                  className="cabin-door"
+                  aria-label="Entrar al taller por la puerta"
+                  title="Entrar al taller"
+                  onClick={() => {
+                    enteredByDoor.current = true;
+                    switchRoom();
+                  }}
+                >
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M11 5h7v14h-7M4 12h10m-4-4 4 4-4 4" />
+                  </svg>
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -425,13 +470,7 @@ export default function Horizon({
               Ver trabajos de electrónica
             </a>
           )}
-          <button
-            type="button"
-            onClick={() => {
-              setPaused(false);
-              setScene(workshop ? 'lake' : 'workshop');
-            }}
-          >
+          <button type="button" ref={roomSwitch} onClick={switchRoom}>
             {workshop ? 'Volver al lago' : 'Ver taller'}
           </button>
           <button

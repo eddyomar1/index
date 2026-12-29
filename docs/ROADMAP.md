@@ -106,10 +106,11 @@ libre y las colisiones siguen pendientes.
 
 - [x] Centrar el lago o la cabaña con toque o teclado y mantener la iluminación.
 
+- [x] Entrar al taller por la puerta sin perder el acceso convencional, el foco ni el encuadre al regresar.
+
 ## Próximo objetivo
 
-Permitir entrar al taller desde la puerta de la cabaña en el panorama,
-conservando el acceso convencional y el encuadre al regresar.
+Conservar el encuadre del lago al visitar una ficha desde un monitor y volver por el taller.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

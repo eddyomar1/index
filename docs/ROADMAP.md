@@ -37,7 +37,7 @@ libre y las colisiones siguen pendientes.
 - [x] Aislar y animar las dos estelas de la portada en el lago.
 - [x] Medir cuatro zonas de luz en la fachada y controlar la iluminación interior del panorama.
 - [x] Separar el halo de la lámpara del porche y su luz sobre la madera.
-- [ ] Delimitar el reflejo del lago para que el movimiento no alcance los pinos ni las orillas.
+- [x] Delimitar el reflejo del lago para que el movimiento no alcance los pinos ni las orillas.
 - [ ] Reproducir la composición de la referencia en el exterior principal.
 - [x] Comparar la baliza superior a escala 1× y 3× en el [ensayo local](baliza.html).
 - [ ] Mantener la torre de telecomunicaciones con su celosía, antenas y luces rojas.
@@ -100,7 +100,12 @@ libre y las colisiones siguen pendientes.
 
 - [x] Recuperar los monitores fuera de pantalla con un toque o Enter.
 
+- [x] Despejar el reflejo con toque y teclado sin ocultar la salida.
+
 ## Próximo objetivo
+
+Revisar la coincidencia del botón de salida con la baliza al centrar el lago
+sin cambiar la posición del botón durante el desplazamiento.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

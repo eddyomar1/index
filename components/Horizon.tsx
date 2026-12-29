@@ -1,4 +1,5 @@
 import { type Ref, useImperativeHandle, useCallback, useEffect, useRef, useState } from 'react';
+import water from '@/data/lake-water.json';
 import stars from '@/data/lake-stars.json';
 import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
@@ -29,12 +30,19 @@ function Lake({ paused }: { paused: boolean }) {
       if (last) elapsed.current += now - last;
       const time = elapsed.current;
       last = now;
-      // Shift narrow bands within the reflection, away from the shoreline.
-      for (let row = 0; row < 84; row += 2) {
-        const shift = Math.round(
-          2 * Math.sin(row * 0.44 + time * 0.0016) + Math.sin(row * 0.18 - time * 0.001),
-        );
-        ctx.drawImage(source, 1040 + shift, 615 + row, 300, 2, 0, row, 300, 2);
+      // Source and destination stay within the same water span even at peak drift.
+      for (const { top, bottom, spans } of water.bands) {
+        for (let y = top; y < bottom; y += 2) {
+          const row = y - water.y;
+          const shift = Math.round(
+            (water.maxShift / 3) *
+              (2 * Math.sin(row * 0.44 + time * 0.0016) + Math.sin(row * 0.18 - time * 0.001)),
+          );
+          for (const [left, right] of spans) {
+            const width = right - left;
+            ctx.drawImage(source, left + shift, y, width, 2, left - water.x, row, width, 2);
+          }
+        }
       }
     }
     function sync() {
@@ -54,7 +62,20 @@ function Lake({ paused }: { paused: boolean }) {
       document.removeEventListener('visibilitychange', sync);
     };
   }, [paused]);
-  return <canvas className="lake" width="300" height="84" ref={canvas} />;
+  return (
+    <canvas
+      className="lake"
+      width={water.width}
+      height={water.height}
+      style={{
+        left: (100 * water.x) / panorama.lake.width + '%',
+        top: (100 * water.y) / panorama.lake.height + '%',
+        width: (100 * water.width) / panorama.lake.width + '%',
+        height: (100 * water.height) / panorama.lake.height + '%',
+      }}
+      ref={canvas}
+    />
+  );
 }
 
 export type HorizonHandle = { openWorkshop: (monitor?: string | null) => void };
@@ -119,6 +140,7 @@ export default function Horizon({
     },
   }));
   const view = useRef<HTMLDivElement | null>(null);
+  const [controlsVisible, setControlsVisible] = useState(true);
   const [hintDismissed, setHintDismissed] = useState(false);
   const showHint = active && scene === 'lake' && !hintDismissed;
   useEffect(() => {
@@ -209,6 +231,7 @@ export default function Horizon({
         }
         onClose={() => {
           closeAudio();
+          setControlsVisible(true);
           setReturnMonitor(null);
           setActive(false);
         }}
@@ -284,7 +307,42 @@ export default function Horizon({
             <span className="sr-only"> o usa las flechas izquierda y derecha.</span>
           </p>
         )}
-        <div className="trail-actions">
+        {active && scene === 'lake' && (
+          <button
+            type="button"
+            className="panorama-toggle"
+            aria-controls="panorama-actions"
+            aria-expanded={controlsVisible}
+            aria-label={
+              controlsVisible ? 'Ocultar controles del lago' : 'Mostrar controles del lago'
+            }
+            title={controlsVisible ? 'Ocultar controles del lago' : 'Mostrar controles del lago'}
+            onClick={() => {
+              setHintDismissed(true);
+              setControlsVisible((value) => !value);
+            }}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              {!controlsVisible && <path d="M3 3L21 21" />}
+            </svg>
+          </button>
+        )}
+        <div
+          id="panorama-actions"
+          className="trail-actions"
+          hidden={scene === 'lake' && !controlsVisible}
+        >
           {scene === 'lake' && (
             <button
               type="button"

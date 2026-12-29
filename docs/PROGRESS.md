@@ -1,5 +1,17 @@
 # Registro de avance
 
+## 2026-12-28 UTC — panorama despejado
+
+- El botón del ojo despeja la zona inferior en [móvil emulado](reviews/panorama-movil.png) y [escritorio](reviews/panorama-escritorio.png). Conserva luces y encuadre. En escritorio, al centrar el lago, la salida puede cubrir la baliza superior.
+- Chromium verificó toque, Enter, Espacio, flechas, orientación, pausa, Escape, salida y reapertura. Pasaron los recorridos de agua, porche, Canvas y WebGL, 22 pruebas unitarias, compilación, seguridad, formato y ESLint.
+- Pendientes la referencia oficial y la validación física en Android.
+
+## 2026-12-27 UTC — máscara del agua
+
+- Las ondas ocupan 12 488 píxeles del recorte de 300 × 84. Las franjas dejan fuera la orilla, los islotes y las siluetas. Capturas en [móvil emulado](reviews/ondas-movil.png) y [escritorio](reviews/ondas-escritorio.png).
+- Chromium verificó el canal alfa, el movimiento, la pausa, la reanudación, el movimiento reducido y Escape. Pasaron los controles del porche, el taller en Canvas y WebGL, las pruebas unitarias, ESLint, formato, seguridad y la exportación para /index.
+- Sigue faltando la referencia oficial. Siguiente paso, despejar el reflejo en móvil mediante controles que puedan ocultarse y recuperarse.
+
 ## 2026-12-26 — centrar la mesa sin arrastrar
 
 - [Centrar monitores](reviews/centrar-monitores.png) aparece cuando el desplazamiento oculta uno o ambos enlaces. Al activarlo, vuelve el foco al primer monitor recuperado.

@@ -47,7 +47,7 @@ solo contiene los píxeles visibles.
 - **Torre y cabaña.** Preparar una base apagada que conserve celosía, marcos y
   madera. Separar cada baliza, las ventanas y la lámpara del porche de sus halos
   y de la luz que proyectan. Apagar una fuente debe retirar también su reflejo.
-- **Lago.** Delimitar el agua con una máscara que excluya orillas y pinos.
+- **Lago.** Mantener las ondas dentro de las franjas de agua de la máscara, sin mover las orillas ni los pinos.
   Separar el reflejo del sol y las pequeñas ondulaciones. Al pausar, ambas
   capas deben conservar su posición.
 

@@ -888,10 +888,6 @@ html:has(.horizon[open]) {
 }
 .lake {
   position: absolute;
-  left: 52.446%;
-  top: 77.554%;
-  width: 15.129%;
-  height: 10.593%;
   mask-image: radial-gradient(ellipse, black 28%, transparent 71%);
   image-rendering: pixelated;
 }
@@ -904,6 +900,10 @@ html:has(.horizon[open]) {
 .motion-control {
   left: max(1rem, env(safe-area-inset-left));
 }
+.panorama-toggle {
+  left: calc(max(1rem, env(safe-area-inset-left)) + 52px);
+}
+.panorama-toggle,
 .leave-horizon,
 .motion-control {
   display: grid;
@@ -917,6 +917,7 @@ html:has(.horizon[open]) {
   border: 1px solid #ffffff59;
   font: 26px/1 sans-serif;
 }
+.panorama-toggle:is(:hover, :focus-visible),
 .leave-horizon:hover,
 .leave-horizon:focus-visible,
 .motion-control:hover,
@@ -925,6 +926,9 @@ html:has(.horizon[open]) {
   outline: 2px solid white;
 }
 @media (prefers-reduced-motion: reduce) {
+  .panorama-toggle {
+    left: max(1rem, env(safe-area-inset-left));
+  }
   .motion-control,
   .panorama .meteor,
   .panorama .lake {
@@ -958,7 +962,7 @@ html:has(.horizon[open]) {
   border-color: #ffe9bf;
   box-shadow: 0 0 8px #ff994d;
 }
-.trail-actions {
+.trail-actions:not([hidden]) {
   position: absolute;
   bottom: max(1rem, env(safe-area-inset-bottom));
   right: max(1rem, env(safe-area-inset-right));
@@ -1016,6 +1020,9 @@ html:has(.horizon[open]) {
   white-space: nowrap;
 }
 
+.panorama-hint {
+  top: calc(max(1rem, env(safe-area-inset-top)) + 52px);
+}
 .center-monitors {
   top: 30%;
   min-height: 44px;

@@ -1,5 +1,17 @@
 # Registro de avance
 
+## 2026-12-29 UTC — regreso desde proyectos individuales
+
+- Las fichas abiertas desde el taller ofrecen el regreso incluso después de cambiar de proyecto. Capturas de [P3W en móvil emulado](reviews/ficha-movil.png) y [BAKA en escritorio](reviews/ficha-escritorio.png).
+- Chromium verificó el acceso directo, el recorrido entre fichas, el foco, la posición de la mesa, las luces y el encuadre en Canvas y WebGL sin errores de consola. Pasaron el panorama, 22 pruebas unitarias, exportación para /index, seguridad, formato y ESLint.
+- La recarga reinicia el recorrido. Pendientes la referencia oficial y Android físico. Próximo objetivo, explorar la torre desde el panorama.
+
+## 2026-12-29 UTC — proyectos de software desde el taller
+
+- Acceso a los proyectos destacados desde el [taller en móvil emulado](reviews/software-movil.png) y [regreso desde la selección en escritorio](reviews/software-escritorio.png). El catálogo sigue accesible desde el monitor.
+- Chromium verificó toque, teclado, foco y posición del monitor con tolerancia de un píxel en Canvas y WebGL sin errores de consola. Pasaron el panorama, 22 pruebas unitarias, exportación para /index, seguridad, formato y ESLint.
+- Falta conservar el regreso tras entrar en la página individual de un proyecto. Pendientes la referencia oficial y Android físico.
+
 ## 2026-12-29 UTC — regreso al lago desde las fichas
 
 - Tras abrir una ficha desde un monitor y volver por el taller, se recupera el [lago en móvil emulado](reviews/regreso-lago-movil.png) o la [posición manual en escritorio](reviews/regreso-lago-escritorio.png).

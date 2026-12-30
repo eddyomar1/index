@@ -7,6 +7,7 @@ import { withBasePath } from '@/lib/basePath';
 
 import TowerLights from '@/components/TowerLights';
 import { createMeow } from '@/lib/meow';
+import TowerInspector from './TowerInspector';
 import PorchLight, { porchX } from './PorchLight';
 import CabinLights from './CabinLights';
 import Meteors from './Meteors';
@@ -349,6 +350,7 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
                   <TowerLights />
                 </div>
               </div>
+              {scene === 'lake' && controlsVisible && <TowerInspector />}
               {scene === 'lake' && controlsVisible && (
                 <button
                   type="button"

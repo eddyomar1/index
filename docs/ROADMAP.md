@@ -62,6 +62,10 @@ libre y las colisiones siguen pendientes.
 - [x] Ofrecer los dos monitores interactivos y el regreso al taller en Canvas 2D.
 - [x] Mantener los enlaces del taller al fallar la imagen y durante el reintento.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
+- [x] Inspeccionar las siete balizas por nivel desde el panorama.
+- [x] Comparar la fase encendida y apagada de la baliza superior en la ampliación.
+- [x] Controlar individualmente las seis balizas de los niveles medio e inferior en la lupa.
+- [ ] Aplicar las máscaras al parpadeo del panorama y verificar pausa y movimiento reducido.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.
 

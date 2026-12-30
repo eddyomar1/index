@@ -839,6 +839,7 @@ html:has(.horizon[open]) {
     padding: 0.7rem 3vw;
   }
 }
+.tower-inspect,
 .cabin-door {
   position: absolute;
   left: calc(100% * 1828 / 1983);
@@ -854,14 +855,85 @@ html:has(.horizon[open]) {
   color: #ffdfa6;
   cursor: pointer;
 }
+.tower-inspect svg,
 .cabin-door svg {
   border: 1px solid currentColor;
   border-radius: 50%;
   background: #130d29;
 }
+.tower-inspect:is(:hover, :focus-visible) svg,
 .cabin-door:is(:hover, :focus-visible) svg {
   background: #ffdfa6;
   color: #130d29;
+}
+.tower-inspect {
+  left: calc(100% * 1853 / 1983);
+  top: calc(100% * 349 / 793);
+  height: 44px;
+  color: #ded3ff;
+}
+.tower-panel {
+  position: fixed;
+  inset: auto 0 max(1rem, env(safe-area-inset-bottom));
+  margin: auto;
+  width: min(23rem, 92vw);
+  max-height: 55dvh;
+  overflow: auto;
+  background: #0e1029;
+  color: white;
+  border: 1px solid #8176ad;
+  border-radius: 1rem;
+  padding: 0 1rem 1rem;
+}
+.tower-panel::backdrop {
+  background: #03041c52;
+}
+.tower-panel header,
+.tower-panel div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.tower-panel h2 {
+  font-weight: 700;
+}
+.tower-panel button {
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}
+.tower-panel header button {
+  font-size: 1.5rem;
+}
+.tower-panel svg {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.tower-panel div button {
+  flex: 1;
+  border-radius: 2rem;
+  border: 1px solid #766f98;
+  font-size: 0.875rem;
+  margin: 0.75rem 0;
+}
+.tower-panel button[aria-pressed='true'] {
+  background: #c4b5fd;
+  color: #11122e;
+  font-weight: bold;
+}
+.tower-panel .beacon-preview button {
+  margin-top: 0;
+  border-radius: 0.5rem;
+}
+.tower-panel .beacon-preview button[aria-pressed='true'] {
+  background: #ffdfa6;
+}
+.tower-panel p {
+  color: #e4dfff;
+  font-size: 0.9rem;
+  min-height: 3em;
 }
 .lake-star {
   position: absolute;

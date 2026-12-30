@@ -309,3 +309,9 @@
 - Sigue pendiente la referencia artística oficial y la validación en Android físico. Próximo paso, comparar la baliza superior encendida y apagada.
 
 La auditoría de GitHub detectó un aviso moderado en minimatch. Tras actualizar el bloqueo a 11.0.31, npm audit informó de cero vulnerabilidades.
+
+## 2026-12-30 UTC — comparación de la baliza superior
+
+- La lupa muestra la cima [apagada en móvil emulado](reviews/cima-apagada.png) y [encendida en escritorio](reviews/cima-encendida.png) sin cambiar la animación del paisaje.
+- Chromium verificó el cambio de intensidad y la restauración exacta en ambas resoluciones, el teclado, el toque, el porche y el taller en Canvas y WebGL. Pasaron las 22 pruebas, la exportación para /index, ESLint, formato, seguridad y la auditoría de npm.
+- Próximo objetivo, aislar las tres luces del nivel medio. Pendientes la referencia oficial y Android físico.

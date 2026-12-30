@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
-import { tiers } from './TowerLights';
+import { tiers, UnlitMast } from './TowerLights';
 
 const levels = [
   { name: 'Cima', lights: [[1853.5, 42]], description: 'Una baliza marca la punta del mástil.' },
@@ -20,6 +20,7 @@ const levels = [
 export default function TowerInspector() {
   const panel = useRef<HTMLDialogElement>(null);
   const [index, select] = useState(0);
+  const [lit, setLit] = useState(true);
   const level = levels[index];
   return (
     <>
@@ -68,6 +69,7 @@ export default function TowerInspector() {
             height={panorama.lake.height}
             style={{ imageRendering: 'pixelated' }}
           />
+          {index === 0 && !lit && <UnlitMast />}
           {level.lights.map(([x, y]) => (
             <circle
               key={x}
@@ -88,6 +90,16 @@ export default function TowerInspector() {
             </button>
           ))}
         </div>
+        {index === 0 && (
+          <div role="group" aria-label="Vista de la baliza superior" className="beacon-preview">
+            <button type="button" aria-pressed={lit} onClick={() => setLit(true)}>
+              Encendida
+            </button>
+            <button type="button" aria-pressed={!lit} onClick={() => setLit(false)}>
+              Apagada
+            </button>
+          </div>
+        )}
         <p aria-live="polite">{level.description}</p>
       </dialog>
     </>

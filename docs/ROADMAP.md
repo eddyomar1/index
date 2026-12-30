@@ -63,7 +63,8 @@ libre y las colisiones siguen pendientes.
 - [x] Mantener los enlaces del taller al fallar la imagen y durante el reintento.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
 - [x] Inspeccionar las siete balizas por nivel desde el panorama.
-- [ ] Comparar la fase encendida y apagada de la baliza superior en la ampliación.
+- [x] Comparar la fase encendida y apagada de la baliza superior en la ampliación.
+- [ ] Preparar las máscaras de las tres luces del nivel medio conservando la celosía.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 import { chromium } from 'playwright-core';
 
 const browser = await chromium.launch({
@@ -72,6 +73,33 @@ try {
       else await button(name).press('Enter');
       assert.equal(await button(name).getAttribute('aria-pressed'), 'true');
       assert.equal(await panel.locator('svg circle').count(), name === 'Cima' ? 1 : 3);
+      if (name === 'Cima') {
+        const preview = panel.locator('svg');
+        const initial = await preview.screenshot();
+        for (const state of ['Apagada', 'Encendida']) {
+          if (width === 390) await button(state).tap();
+          else await button(state).press('Space');
+          assert.equal(await button(state).getAttribute('aria-pressed'), 'true');
+          const shot = await preview.screenshot();
+          if (state === 'Apagada') {
+            const red = async (png) => {
+              const { data, info } = await sharp(png)
+                .extractChannel('red')
+                .raw()
+                .toBuffer({ resolveWithObject: true });
+              return data[
+                Math.floor(info.height / 2) * info.width + Math.round((info.width * 98.5) / 196)
+              ];
+            };
+            assert.ok(
+              (await red(initial)) - (await red(shot)) > 100,
+              'The mast light should darken',
+            );
+          } else assert.ok(shot.equals(initial), 'The original mast should be restored');
+          if (process.env.BEACON_CAPTURE)
+            await page.screenshot({ path: process.env.BEACON_CAPTURE + width + state + '.png' });
+        }
+      } else assert.ok(await button('Apagada').isHidden());
       if (process.env.TOWER_CAPTURE && name === (width === 390 ? 'Medio' : 'Inferior'))
         await page.screenshot({ path: process.env.TOWER_CAPTURE + width + '.png' });
     }

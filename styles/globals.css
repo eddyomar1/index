@@ -923,6 +923,13 @@ html:has(.horizon[open]) {
   color: #11122e;
   font-weight: bold;
 }
+.tower-panel .beacon-preview button {
+  margin-top: 0;
+  border-radius: 0.5rem;
+}
+.tower-panel .beacon-preview button[aria-pressed='true'] {
+  background: #ffdfa6;
+}
 .tower-panel p {
   color: #e4dfff;
   font-size: 0.9rem;

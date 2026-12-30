@@ -307,3 +307,5 @@
 - La lupa permite inspeccionar los tres niveles de la torre en [móvil emulado](reviews/torre-movil.png) y [escritorio](reviews/torre-escritorio.png).
 - Chromium verificó las siete posiciones, toque, teclado, Escape, foco y encuadre. Pasaron los recorridos del porche y el taller en Canvas y WebGL, 22 pruebas unitarias, exportación para /index, seguridad, formato y ESLint.
 - Sigue pendiente la referencia artística oficial y la validación en Android físico. Próximo paso, comparar la baliza superior encendida y apagada.
+
+La auditoría de GitHub detectó un aviso moderado en minimatch. Tras actualizar el bloqueo a 11.0.31, npm audit informó de cero vulnerabilidades.

@@ -1,0 +1,95 @@
+import { useRef, useState } from 'react';
+import panorama from '@/data/panorama.json';
+import { withBasePath } from '@/lib/basePath';
+import { tiers } from './TowerLights';
+
+const levels = [
+  { name: 'Cima', lights: [[1853.5, 42]], description: 'Una baliza marca la punta del mástil.' },
+  {
+    name: 'Medio',
+    lights: tiers[0],
+    description: 'Tres luces señalan la plataforma bajo las antenas.',
+  },
+  {
+    name: 'Inferior',
+    lights: tiers[1],
+    description: 'Tres luces delimitan el tramo sobre el tejado.',
+  },
+];
+
+export default function TowerInspector() {
+  const panel = useRef<HTMLDialogElement>(null);
+  const [index, select] = useState(0);
+  const level = levels[index];
+  return (
+    <>
+      <button
+        type="button"
+        className="tower-inspect"
+        aria-label="Inspeccionar balizas de la torre"
+        title="Inspeccionar balizas"
+        aria-haspopup="dialog"
+        onClick={() => panel.current?.showModal()}
+      >
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="5" />
+          <path d="m14 14 5 5M7 10h6m-3-3v6" />
+        </svg>
+      </button>
+      <dialog
+        ref={panel}
+        className="tower-panel"
+        aria-label="Balizas de la torre"
+        onClose={(event) => event.stopPropagation()}
+        onKeyDown={(event) => event.stopPropagation()}
+      >
+        <header>
+          <h2>Balizas de la torre</h2>
+          <button
+            type="button"
+            aria-label="Cerrar inspección"
+            onClick={() => panel.current?.close()}
+          >
+            ×
+          </button>
+        </header>
+        <svg aria-hidden="true" viewBox={`1755 ${level.lights[0][1] - 40} 196 80`}>
+          <image
+            href={withBasePath(panorama.lake.path)}
+            width={panorama.lake.width}
+            height={panorama.lake.height}
+            style={{ imageRendering: 'pixelated' }}
+          />
+          {level.lights.map(([x, y]) => (
+            <circle
+              key={x}
+              cx={x}
+              cy={y}
+              r="11"
+              fill="none"
+              stroke="#ffebbd"
+              strokeWidth="1"
+              strokeDasharray="4 2"
+            />
+          ))}
+        </svg>
+        <div role="group" aria-label="Nivel de la torre">
+          {levels.map(({ name }, i) => (
+            <button key={name} type="button" aria-pressed={index === i} onClick={() => select(i)}>
+              {name}
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite">{level.description}</p>
+      </dialog>
+    </>
+  );
+}

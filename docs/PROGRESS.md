@@ -301,3 +301,9 @@
 - Amplié el PR #38 con una [pista temporal](reviews/pista-panorama.png) en vertical. Desaparece al desplazarse más de ocho píxeles o tras cinco segundos. Incluye instrucciones de teclado para lectores de pantalla.
 - Pasaron pruebas, ESLint, formato, seguridad y exportación de /index. Chromium verificó el gesto táctil en 390 × 844, el temporizador con movimiento reducido en 320 × 640, la ausencia de la pista en 1280 × 720, las flechas y Escape. La consola quedó sin errores.
 - Sigue pendiente la referencia oficial. El siguiente objetivo es enlazar el taller con los trabajos reales de electrónica.
+
+## 2026-12-30 UTC — inspección de balizas
+
+- La lupa permite inspeccionar los tres niveles de la torre en [móvil emulado](reviews/torre-movil.png) y [escritorio](reviews/torre-escritorio.png).
+- Chromium verificó las siete posiciones, toque, teclado, Escape, foco y encuadre. Pasaron los recorridos del porche y el taller en Canvas y WebGL, 22 pruebas unitarias, exportación para /index, seguridad, formato y ESLint.
+- Sigue pendiente la referencia artística oficial y la validación en Android físico. Próximo paso, comparar la baliza superior encendida y apagada.

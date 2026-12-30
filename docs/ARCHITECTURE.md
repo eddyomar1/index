@@ -256,3 +256,9 @@ encuadre. Restablece el desplazamiento y enfoca el primer enlace recuperado.
 La prueba comprueba ambos extremos a 320 píxeles y la recuperación individual
 a 390 píxeles. La variable `WORKSHOP_EDGE_CAPTURE` permite guardar la vista
 del extremo izquierdo.
+
+## Inspección de la torre
+
+`TowerInspector` amplía tres regiones fijas de la imagen del lago con un SVG de 196 × 80 unidades. Comparte las coordenadas de los dos grupos laterales con `TowerLights`. Los círculos señalan las luces sin modificar los píxeles de la escena. La ampliación muestra el estado encendido de la ilustración.
+
+El diálogo nativo captura el teclado y devuelve el foco a la lupa al cerrar. La prueba de panorama cubre los tres niveles, el cierre y el encuadre. `TOWER_CAPTURE` indica el prefijo de las capturas.

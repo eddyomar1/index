@@ -54,6 +54,7 @@ try {
     await page.screenshot({ path: process.env.LANDMARK_CAPTURE + 'mobile.png' });
   await cabin.press('Enter');
   await centered(1730);
+  const inspect = button('Inspeccionar balizas de la torre');
   const door = button('Entrar al taller por la puerta');
   const back = button('Volver al lago');
   for (const [width, height] of [
@@ -61,6 +62,22 @@ try {
     [1280, 720],
   ]) {
     await page.setViewportSize({ width, height });
+    await centered(1730);
+    if (width === 390) await inspect.tap();
+    else await inspect.press('Enter');
+    const panel = page.getByRole('dialog', { name: 'Balizas de la torre' });
+    await panel.waitFor({ timeout: 4000 });
+    for (const name of ['Cima', 'Medio', 'Inferior']) {
+      if (width === 390) await button(name).tap();
+      else await button(name).press('Enter');
+      assert.equal(await button(name).getAttribute('aria-pressed'), 'true');
+      assert.equal(await panel.locator('svg circle').count(), name === 'Cima' ? 1 : 3);
+      if (process.env.TOWER_CAPTURE && name === (width === 390 ? 'Medio' : 'Inferior'))
+        await page.screenshot({ path: process.env.TOWER_CAPTURE + width + '.png' });
+    }
+    if (width === 390) await button('Cerrar inspección').tap();
+    else await page.keyboard.press('Escape');
+    await page.locator('.tower-inspect:focus').waitFor({ timeout: 4000 });
     await centered(1730);
     if (process.env.DOOR_CAPTURE)
       await page.screenshot({ path: process.env.DOOR_CAPTURE + width + '.png' });
@@ -83,6 +100,7 @@ try {
   assert.equal(await show.getAttribute('aria-expanded'), 'false');
   assert.ok(await show.evaluate((el) => el === document.activeElement));
   assert.ok(await page.locator('#panorama-actions').isHidden());
+  assert.ok(await inspect.isHidden());
   assert.ok(await door.isHidden());
   assert.ok(await exit.isVisible());
   await page.keyboard.press('End');

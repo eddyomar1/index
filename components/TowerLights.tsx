@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 // Native coordinates of the two panoramic illustrations.
-const tiers = [
+export const tiers = [
   [
     [1814, 189],
     [1853, 188.5],

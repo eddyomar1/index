@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
 import { tiers, UnlitMast } from './TowerLights';
@@ -8,20 +8,45 @@ const levels = [
   {
     name: 'Medio',
     lights: tiers[0],
-    description: 'Tres luces señalan la plataforma bajo las antenas.',
   },
   {
     name: 'Inferior',
     lights: tiers[1],
-    description: 'Tres luces delimitan el tramo sobre el tejado.',
   },
 ];
+
+const positions = ['Izquierda', 'Centro', 'Derecha'];
+
+// Suppress the red halo while retaining the underlying lattice contrast.
+function UnlitBeacon({ x, y }: { x: number; y: number }) {
+  const id = useId();
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <defs>
+        <radialGradient id={id}>
+          <stop offset="0" stopColor="#182452" />
+          <stop offset=".32" stopColor="#315ec7" />
+          <stop offset=".65" stopColor="#849cf8" />
+          <stop offset="1" stopColor="#ffffff" />
+        </radialGradient>
+      </defs>
+      <ellipse rx="18" ry="18" fill={`url(#${id})`} style={{ mixBlendMode: 'multiply' }} />
+      <g shapeRendering="crispEdges">
+        <path fill="#18132e" d="M-3 -3h6v6h-6z" />
+        <path fill="#654565" d="M-2 -2h4v3h-4z" />
+        <path fill="#a4718b" d="M-2 -2h2v1h-2z" />
+      </g>
+    </g>
+  );
+}
 
 export default function TowerInspector() {
   const panel = useRef<HTMLDialogElement>(null);
   const [index, select] = useState(0);
   const [lit, setLit] = useState(true);
+  const [off, setOff] = useState<string[]>([]);
   const level = levels[index];
+  const beaconKey = (x: number) => index + '-' + x;
   return (
     <>
       <button
@@ -70,6 +95,10 @@ export default function TowerInspector() {
             style={{ imageRendering: 'pixelated' }}
           />
           {index === 0 && !lit && <UnlitMast />}
+          {index !== 0 &&
+            level.lights.map(
+              ([x, y]) => off.includes(beaconKey(x)) && <UnlitBeacon key={x} x={x} y={y} />,
+            )}
           {level.lights.map(([x, y]) => (
             <circle
               key={x}
@@ -100,7 +129,29 @@ export default function TowerInspector() {
             </button>
           </div>
         )}
-        <p aria-live="polite">{level.description}</p>
+        {index !== 0 && (
+          <div role="group" aria-label="Balizas del nivel seleccionado" className="beacon-preview">
+            {level.lights.map(([x], i) => (
+              <button
+                key={x}
+                type="button"
+                aria-pressed={!off.includes(beaconKey(x))}
+                onClick={() =>
+                  setOff((previous) =>
+                    previous.includes(beaconKey(x))
+                      ? previous.filter((value) => value !== beaconKey(x))
+                      : [...previous, beaconKey(x)],
+                  )
+                }
+              >
+                {positions[i]}
+              </button>
+            ))}
+          </div>
+        )}
+        <p aria-live="polite">
+          {index === 0 ? level.description : 'Pulsa una posición para encender o apagar su baliza.'}
+        </p>
       </dialog>
     </>
   );

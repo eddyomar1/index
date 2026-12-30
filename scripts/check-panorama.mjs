@@ -99,7 +99,47 @@ try {
           if (process.env.BEACON_CAPTURE)
             await page.screenshot({ path: process.env.BEACON_CAPTURE + width + state + '.png' });
         }
-      } else assert.ok(await button('Apagada').isHidden());
+      } else {
+        assert.ok(await button('Apagada').isHidden());
+        const preview = panel.locator('svg');
+        const initial = await preview.screenshot();
+        const centers = await preview.locator('circle').evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const box = node.ownerSVGElement.viewBox.baseVal;
+            return [
+              (node.cx.baseVal.value - box.x) / box.width,
+              (node.cy.baseVal.value - box.y) / box.height,
+            ];
+          }),
+        );
+        const samples = async (png) => {
+          const { data, info } = await sharp(png)
+            .extractChannel('red')
+            .raw()
+            .toBuffer({ resolveWithObject: true });
+          return centers.map(
+            ([x, y]) => data[Math.floor(info.height * y) * info.width + Math.floor(info.width * x)],
+          );
+        };
+        const baseline = await samples(initial);
+        for (const [i, position] of ['Izquierda', 'Centro', 'Derecha'].entries()) {
+          const control = button(position);
+          const toggle = () => (width === 390 ? control.tap() : control.press('Space'));
+          await toggle();
+          assert.equal(await control.getAttribute('aria-pressed'), 'false');
+          const changed = await samples(await preview.screenshot());
+          baseline.forEach((red, j) =>
+            assert.ok(
+              i === j ? red - changed[j] > 100 : red === changed[j],
+              position + ' must only darken its own beacon',
+            ),
+          );
+          if (process.env.SIDE_CAPTURE && i === 1)
+            await page.screenshot({ path: process.env.SIDE_CAPTURE + width + name + '.png' });
+          await toggle();
+          assert.ok((await preview.screenshot()).equals(initial), 'Restore the original level');
+        }
+      }
       if (process.env.TOWER_CAPTURE && name === (width === 390 ? 'Medio' : 'Inferior'))
         await page.screenshot({ path: process.env.TOWER_CAPTURE + width + '.png' });
     }

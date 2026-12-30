@@ -64,7 +64,8 @@ libre y las colisiones siguen pendientes.
 - [ ] Crear el espacio de programación con proyectos y tecnologías.
 - [x] Inspeccionar las siete balizas por nivel desde el panorama.
 - [x] Comparar la fase encendida y apagada de la baliza superior en la ampliación.
-- [ ] Preparar las máscaras de las tres luces del nivel medio conservando la celosía.
+- [x] Controlar individualmente las seis balizas de los niveles medio e inferior en la lupa.
+- [ ] Aplicar las máscaras al parpadeo del panorama y verificar pausa y movimiento reducido.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.
 

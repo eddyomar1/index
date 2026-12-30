@@ -315,3 +315,9 @@ La auditoría de GitHub detectó un aviso moderado en minimatch. Tras actualizar
 - La lupa muestra la cima [apagada en móvil emulado](reviews/cima-apagada.png) y [encendida en escritorio](reviews/cima-encendida.png) sin cambiar la animación del paisaje.
 - Chromium verificó el cambio de intensidad y la restauración exacta en ambas resoluciones, el teclado, el toque, el porche y el taller en Canvas y WebGL. Pasaron las 22 pruebas, la exportación para /index, ESLint, formato, seguridad y la auditoría de npm.
 - Próximo objetivo, aislar las tres luces del nivel medio. Pendientes la referencia oficial y Android físico.
+
+## 2026-12-30 UTC — seis balizas independientes
+
+- Controles de izquierda, centro y derecha en la lupa del [nivel medio en móvil emulado](reviews/balizas-medio.png) y el [inferior en escritorio](reviews/balizas-inferior.png).
+- Chromium comprobó que cada control oscurece el centro de su luz sin alterar los otros dos centros y que la captura se recupera al encenderla. Pasaron el panorama, el porche, el taller en Canvas y WebGL, 22 pruebas unitarias, exportación, formato, seguridad y ESLint. La auditoría de npm no detectó vulnerabilidades.
+- Siguiente paso, aplicar las máscaras durante el parpadeo del panorama. Pendientes la referencia oficial y Android físico.

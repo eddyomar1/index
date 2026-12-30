@@ -1,7 +1,7 @@
-import { useId, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
-import { tiers, UnlitMast } from './TowerLights';
+import { tiers, UnlitMast, UnlitBeacon } from './TowerLights';
 
 const levels = [
   { name: 'Cima', lights: [[1853.5, 42]], description: 'Una baliza marca la punta del mástil.' },
@@ -16,29 +16,6 @@ const levels = [
 ];
 
 const positions = ['Izquierda', 'Centro', 'Derecha'];
-
-// Suppress the red halo while retaining the underlying lattice contrast.
-function UnlitBeacon({ x, y }: { x: number; y: number }) {
-  const id = useId();
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <defs>
-        <radialGradient id={id}>
-          <stop offset="0" stopColor="#182452" />
-          <stop offset=".32" stopColor="#315ec7" />
-          <stop offset=".65" stopColor="#849cf8" />
-          <stop offset="1" stopColor="#ffffff" />
-        </radialGradient>
-      </defs>
-      <ellipse rx="18" ry="18" fill={`url(#${id})`} style={{ mixBlendMode: 'multiply' }} />
-      <g shapeRendering="crispEdges">
-        <path fill="#18132e" d="M-3 -3h6v6h-6z" />
-        <path fill="#654565" d="M-2 -2h4v3h-4z" />
-        <path fill="#a4718b" d="M-2 -2h2v1h-2z" />
-      </g>
-    </g>
-  );
-}
 
 export default function TowerInspector() {
   const panel = useRef<HTMLDialogElement>(null);

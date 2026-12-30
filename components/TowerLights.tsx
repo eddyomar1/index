@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { Fragment, useId } from 'react';
 
 // Native coordinates of the two panoramic illustrations.
 export const tiers = [
@@ -19,7 +19,6 @@ export function UnlitMast() {
   return (
     <g>
       <defs>
-        {' '}
         <radialGradient id={id + '-sky'}>
           <stop offset=".68" stopColor="#090d35" />
           <stop offset="1" stopColor="#090d35" stopOpacity="0" />
@@ -38,7 +37,41 @@ export function UnlitMast() {
   );
 }
 
-export default function TowerLights() {
+// Suppress the red halo while retaining the underlying lattice contrast.
+export function UnlitBeacon({ x, y }: { x: number; y: number }) {
+  const id = useId();
+  // Outer lamps sit against violet clouds. Keep the steel behind the center lamp dark.
+  const edge = Math.abs(x - 1853) > 30;
+  const cloud = y < 240 ? '#59399a' : '#984389';
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <defs>
+        {edge && (
+          <radialGradient id={id + '-cloud'}>
+            <stop offset="0" stopColor={cloud} />
+            <stop offset=".38" stopColor={cloud} stopOpacity=".85" />
+            <stop offset="1" stopColor={cloud} stopOpacity="0" />
+          </radialGradient>
+        )}
+        <radialGradient id={id}>
+          <stop offset="0" stopColor="#182452" />
+          <stop offset=".32" stopColor="#315ec7" />
+          <stop offset=".65" stopColor="#849cf8" />
+          <stop offset="1" stopColor="#ffffff" />
+        </radialGradient>
+      </defs>
+      <ellipse rx="18" ry="18" fill={`url(#${id})`} style={{ mixBlendMode: 'multiply' }} />
+      {edge && <ellipse cy="-2" rx="15" ry="13" fill={'url(#' + id + '-cloud)'} />}
+      <g shapeRendering="crispEdges">
+        <path fill="#18132e" d="M-3 -3h6v6h-6z" />
+        <path fill="#654565" d="M-2 -2h4v3h-4z" />
+        <path fill="#a4718b" d="M-2 -2h2v1h-2z" />
+      </g>
+    </g>
+  );
+}
+
+export default function TowerLights({ background }: { background?: string }) {
   const id = useId();
   return (
     <svg viewBox="0 0 1983 793" preserveAspectRatio="none" aria-hidden="true">
@@ -55,13 +88,37 @@ export default function TowerLights() {
       <g className="tower-off">
         <UnlitMast />
       </g>
-      {tiers.map((lights, i) => (
-        <g key={i} className="tower-glow" style={{ animationDelay: -(i + 1) * 0.55 + 's' }}>
-          {lights.map(([x, y]) => (
-            <circle key={x} cx={x} cy={y} r="23" fill={'url(#' + id + '-glow)'} />
-          ))}
-        </g>
-      ))}
+      {tiers.map((lights, i) => {
+        const delay = { animationDelay: -(i + 1) * 0.55 + 's' };
+        const clip = id + '-tier-' + i;
+        return (
+          <Fragment key={i}>
+            <g className="tower-glow" style={delay}>
+              {lights.map(([x, y]) => (
+                <circle key={x} cx={x} cy={y} r="23" fill={'url(#' + id + '-glow)'} />
+              ))}
+            </g>
+            {background && (
+              <>
+                <defs>
+                  <clipPath id={clip}>
+                    {lights.map(([x, y]) => (
+                      <ellipse key={x} cx={x} cy={y} rx="18" ry="18" />
+                    ))}
+                  </clipPath>
+                </defs>
+                {/* Opacity isolates the blend group. Supply the lake pixels under the masks. */}
+                <g className="tower-off tower-tier" style={delay} clipPath={'url(#' + clip + ')'}>
+                  <image href={background} width="1983" height="793" />
+                  {lights.map(([x, y]) => (
+                    <UnlitBeacon key={x} x={x} y={y} />
+                  ))}
+                </g>
+              </>
+            )}
+          </Fragment>
+        );
+      })}
     </svg>
   );
 }

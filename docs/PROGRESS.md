@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2026-12-30 UTC — ciclo de las balizas en el panorama
+
+- Se alternan el [nivel medio en móvil emulado](reviews/ciclo-movil.png) y el [inferior en escritorio](reviews/ciclo-escritorio.png). Las máscaras reutilizan la ilustración y aproximan el color de las nubes.
+- Chromium comprobó los seis centros en dos fases, pausa, reanudación, movimiento reducido, lupa y porche. Pasaron los recorridos del taller en Canvas y WebGL, 22 pruebas unitarias, exportación para /index, ESLint, formato y seguridad. npm audit informó de cero vulnerabilidades.
+- Próximo objetivo, llegar a monitoreo y control desde la torre. Pendientes la referencia oficial y Android físico.
+
 ## 2026-12-29 UTC — regreso desde proyectos individuales
 
 - Las fichas abiertas desde el taller ofrecen el regreso incluso después de cambiar de proyecto. Capturas de [P3W en móvil emulado](reviews/ficha-movil.png) y [BAKA en escritorio](reviews/ficha-escritorio.png).

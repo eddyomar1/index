@@ -120,9 +120,11 @@ libre y las colisiones siguen pendientes.
 
 - [x] Conectar la torre con monitoreo y control y recuperar el encuadre, el nivel y las balizas.
 
+- [x] Mantener visibles la ampliación y los controles en móviles horizontales de poca altura.
+
 ## Próximo objetivo
 
-Mejorar la inspección de la torre en pantallas horizontales de poca altura para mantener visibles la ampliación y los controles.
+Conservar el nivel y las balizas seleccionadas al ocultar y volver a mostrar los controles del panorama.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

@@ -163,6 +163,50 @@ try {
       if (process.env.CONTROL_CAPTURE && attempt === 0)
         await page.screenshot({ path: process.env.CONTROL_CAPTURE + width + '-tower.png' });
     }
+    const sizes =
+      width === 390
+        ? [
+            [480, 320],
+            [568, 320],
+            [844, 390],
+            [390, 844],
+          ]
+        : [[1280, 720]];
+    for (const [w, h] of sizes) {
+      await page.setViewportSize({ width: w, height: h });
+      assert.equal(await button('Centro').getAttribute('aria-pressed'), 'false');
+      const fits = await panel.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        if (
+          box.left < 0 ||
+          box.right > innerWidth ||
+          box.top < 0 ||
+          box.bottom > innerHeight ||
+          el.scrollWidth > el.clientWidth ||
+          el.scrollHeight > el.clientHeight
+        )
+          return false;
+        return Array.from(el.querySelectorAll('button, a, svg')).every((control) => {
+          const rect = control.getBoundingClientRect();
+          return (
+            rect.width >= 44 &&
+            rect.height >= 44 &&
+            rect.left >= box.left &&
+            rect.right <= box.right &&
+            rect.top >= box.top &&
+            rect.bottom <= box.bottom
+          );
+        });
+      });
+      assert.ok(fits, 'Tower panel must fit and retain touch targets at ' + w + 'x' + h);
+      if (process.env.LANDSCAPE_CAPTURE)
+        await page.screenshot({ path: process.env.LANDSCAPE_CAPTURE + w + '.png' });
+      if (w > h && h <= 390) {
+        await button('Centro').tap();
+        assert.equal(await button('Centro').getAttribute('aria-pressed'), 'true');
+        await button('Centro').tap();
+      }
+    }
     if (width === 390) await button('Cerrar inspección').tap();
     else await page.keyboard.press('Escape');
     await page.locator('.tower-inspect:focus').waitFor({ timeout: 4000 });

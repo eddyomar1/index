@@ -1,6 +1,8 @@
 import { createContext, useContext, useRef, useState, type ReactNode, type RefObject } from 'react';
 
+export type TowerState = { index: number; lit: boolean; off: string[] };
 type Visit = {
+  tower?: TowerState;
   id: string;
   pan: number;
   landmark: 'lake' | 'cabin' | null;

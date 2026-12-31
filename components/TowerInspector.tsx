@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import type { TowerState } from './WorkshopVisit';
+import { type Ref, useImperativeHandle, useRef, useState } from 'react';
 import panorama from '@/data/panorama.json';
 import { withBasePath } from '@/lib/basePath';
 import { tiers, UnlitMast, UnlitBeacon } from './TowerLights';
@@ -17,17 +18,36 @@ const levels = [
 
 const positions = ['Izquierda', 'Centro', 'Derecha'];
 
-export default function TowerInspector() {
+export default function TowerInspector({
+  ref,
+  onVisit,
+}: {
+  ref: Ref<(state: TowerState) => void>;
+  onVisit: (event: React.MouseEvent<HTMLAnchorElement>, state: TowerState) => void;
+}) {
+  const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDialogElement>(null);
   const [index, select] = useState(0);
   const [lit, setLit] = useState(true);
   const [off, setOff] = useState<string[]>([]);
+  useImperativeHandle(
+    ref,
+    () => (state) => {
+      select(state.index);
+      setLit(state.lit);
+      setOff(state.off);
+      trigger.current?.focus({ preventScroll: true });
+      panel.current?.showModal();
+    },
+    [],
+  );
   const level = levels[index];
   const beaconKey = (x: number) => index + '-' + x;
   return (
     <>
       <button
         type="button"
+        ref={trigger}
         className="tower-inspect"
         aria-label="Inspeccionar balizas de la torre"
         title="Inspeccionar balizas"
@@ -129,6 +149,13 @@ export default function TowerInspector() {
         <p aria-live="polite">
           {index === 0 ? level.description : 'Pulsa una posición para encender o apagar su baliza.'}
         </p>
+        <a
+          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-violet-400 text-sm font-bold text-violet-200 hover:bg-violet-950"
+          href="#monitoreo-control"
+          onClick={(event) => onVisit(event, { index, lit, off })}
+        >
+          Ver monitoreo y control <span aria-hidden="true">↗</span>
+        </a>
       </dialog>
     </>
   );

@@ -143,6 +143,26 @@ try {
       if (process.env.TOWER_CAPTURE && name === (width === 390 ? 'Medio' : 'Inferior'))
         await page.screenshot({ path: process.env.TOWER_CAPTURE + width + '.png' });
     }
+    const monitoring = panel.getByRole('link', { name: 'Ver monitoreo y control' });
+    const resume = button('Volver a la torre');
+    await button('Centro').tap();
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (width === 390) await monitoring.tap();
+      else await monitoring.press('Enter');
+      await page.locator('#monitoreo-control:focus').waitFor({ timeout: 5000 });
+      await resume.waitFor({ timeout: 5000 });
+      assert.ok(await button('Volver al taller').isHidden());
+      if (process.env.CONTROL_CAPTURE && attempt === 0)
+        await page.screenshot({ path: process.env.CONTROL_CAPTURE + width + '-project.png' });
+      if (width === 390) await resume.tap();
+      else await resume.press('Enter');
+      await panel.waitFor({ timeout: 5000 });
+      await centered(1730);
+      assert.equal(await button('Inferior').getAttribute('aria-pressed'), 'true');
+      assert.equal(await button('Centro').getAttribute('aria-pressed'), 'false');
+      if (process.env.CONTROL_CAPTURE && attempt === 0)
+        await page.screenshot({ path: process.env.CONTROL_CAPTURE + width + '-tower.png' });
+    }
     if (width === 390) await button('Cerrar inspección').tap();
     else await page.keyboard.press('Escape');
     await page.locator('.tower-inspect:focus').waitFor({ timeout: 4000 });

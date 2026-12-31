@@ -264,3 +264,9 @@ del extremo izquierdo.
 `TowerInspector` amplía tres regiones fijas de la imagen del lago con un SVG de 196 × 80 unidades. Comparte las coordenadas de los dos grupos laterales con `TowerLights`. Los círculos señalan las luces sin modificar los píxeles de la escena. En la cima se alterna la imagen original con la máscara SVG de `UnlitMast`, compartida con el panorama. Solo el panorama anima la máscara. En los niveles medio e inferior, cada baliza se identifica por nivel y coordenada horizontal. El componente `UnlitBeacon` atenúa el halo mediante un degradado multiplicativo de radio 18 y dibuja una carcasa de 6 × 6 unidades. Es una aproximación local al estado apagado. La selección se mantiene al cambiar de nivel mientras la lupa siga montada. `SIDE_CAPTURE` guarda las vistas con la luz central apagada. La prueba de Chromium comprueba la caída de intensidad en el centro y la restauración exacta de la captura. `BEACON_CAPTURE` permite guardar ambas fases.
 
 El diálogo nativo captura el teclado y devuelve el foco a la lupa al cerrar. La prueba de panorama cubre los tres niveles, el cierre y el encuadre. `TOWER_CAPTURE` indica el prefijo de las capturas.
+
+### Parpadeo en el lago
+
+`Horizon` proporciona la ruta del lago a `TowerLights`. Cada nivel comparte el desfase de su halo con la máscara inversa durante un ciclo de dos segundos. La opacidad del grupo SVG aísla la mezcla de colores, por lo que se reutiliza la imagen del lago dentro de seis recortes de radio 18. Los extremos recuperan el tono de las nubes con un degradado y el centro conserva el contraste del metal. La portada conserva su comportamiento anterior.
+
+La pausa detiene las animaciones CSS. Con movimiento reducido queda visible la ilustración estática. `CYCLE_CAPTURE` permite guardar las fases del panorama en la prueba de Chromium.

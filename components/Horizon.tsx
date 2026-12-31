@@ -347,7 +347,7 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
                 <Meteors />
                 <Lake paused={paused || scene !== 'lake'} />
                 <div className="tower-lights">
-                  <TowerLights />
+                  <TowerLights background={withBasePath(panorama.lake.path)} />
                 </div>
               </div>
               {scene === 'lake' && controlsVisible && <TowerInspector />}

@@ -182,14 +182,65 @@ try {
   assert.equal(await porch.getAttribute('aria-pressed'), 'false');
   await porch.tap();
   await hide.tap();
+  const tower = page.locator('.panorama .tower-lights svg');
+  assert.ok(await tower.isHidden(), 'Reduced motion keeps the static artwork');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await button('Pausar animaciones').tap();
+  const tiers = tower.locator('.tower-tier');
+  assert.equal(await tiers.count(), 2);
+  for (const [width, height] of [
+    [1280, 720],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.keyboard.press('End');
+    await page.waitForFunction(
+      () => document.querySelector('.panorama').clientHeight === innerHeight,
+    );
+    const centers = await tower.locator('g.tower-glow circle').evaluateAll((nodes) =>
+      nodes.map((n) => {
+        const box = n.getBoundingClientRect();
+        return [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height / 2)];
+      }),
+    );
+    assert.equal(centers.length, 6);
+    for (const [time, lit] of [
+      [950, 0],
+      [400, 1],
+    ]) {
+      await tower.evaluate((svg, time) => {
+        for (const animation of svg.getAnimations({ subtree: true })) {
+          if (animation.playState !== 'paused') throw new Error('Beacon still running');
+          animation.currentTime = time;
+        }
+      }, time);
+      const png = await page.screenshot();
+      const { data, info } = await sharp(png)
+        .extractChannel('red')
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      centers.forEach(([x, y], i) => {
+        const red = data[y * info.width + x];
+        assert.ok(
+          Math.floor(i / 3) === lit ? red > 170 : red < 120,
+          'Beacon ' + i + ' red=' + red + ' at ' + time + 'ms, width ' + width,
+        );
+      });
+      if (process.env.CYCLE_CAPTURE)
+        await page.screenshot({ path: process.env.CYCLE_CAPTURE + width + '-' + lit + '.png' });
+    }
+  }
   const view = page.locator('.horizon-view');
   const position = () => view.evaluate((el) => el.scrollLeft);
   const initial = await position();
   await page.keyboard.press('ArrowLeft');
   assert.ok((await position()) < initial);
   await button('Reanudar animaciones').tap();
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.panorama .tower-tier')].every(
+      (n) => n.getAnimations()[0]?.playState === 'running',
+    ),
+  );
   for (const [width, height] of [
     [320, 844],
     [390, 844],

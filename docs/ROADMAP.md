@@ -65,7 +65,7 @@ libre y las colisiones siguen pendientes.
 - [x] Inspeccionar las siete balizas por nivel desde el panorama.
 - [x] Comparar la fase encendida y apagada de la baliza superior en la ampliación.
 - [x] Controlar individualmente las seis balizas de los niveles medio e inferior en la lupa.
-- [ ] Aplicar las máscaras al parpadeo del panorama y verificar pausa y movimiento reducido.
+- [x] Aplicar las máscaras al parpadeo del panorama y verificar pausa y movimiento reducido.
 - [ ] Crear la zona de la torre para redes e infraestructura.
 - [ ] Dar propósito claro a cualquier ubicación adicional.
 
@@ -120,7 +120,7 @@ libre y las colisiones siguen pendientes.
 
 ## Próximo objetivo
 
-Añadir un punto interactivo en la torre para inspeccionar sus balizas sin taparlas ni alterar el panorama.
+Conectar la torre con la ficha de monitoreo y control y permitir el regreso al mismo encuadre del panorama.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

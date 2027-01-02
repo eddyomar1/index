@@ -20,8 +20,10 @@ const positions = ['Izquierda', 'Centro', 'Derecha'];
 
 export default function TowerInspector({
   ref,
+  visible,
   onVisit,
 }: {
+  visible: boolean;
   ref: Ref<(state: TowerState) => void>;
   onVisit: (event: React.MouseEvent<HTMLAnchorElement>, state: TowerState) => void;
 }) {
@@ -41,6 +43,8 @@ export default function TowerInspector({
     },
     [],
   );
+  // Keep the selection for this visit without leaving hidden controls in the tab order.
+  if (!visible) return null;
   const level = levels[index];
   const beaconKey = (x: number) => index + '-' + x;
   return (
@@ -50,7 +54,6 @@ export default function TowerInspector({
         ref={trigger}
         className="tower-inspect"
         aria-label="Inspeccionar balizas de la torre"
-        title="Inspeccionar balizas"
         aria-haspopup="dialog"
         onClick={() => panel.current?.showModal()}
       >
@@ -66,6 +69,9 @@ export default function TowerInspector({
           <circle cx="10" cy="10" r="5" />
           <path d="m14 14 5 5M7 10h6m-3-3v6" />
         </svg>
+        <span className="panorama-label" aria-hidden="true">
+          Inspeccionar balizas
+        </span>
       </button>
       <dialog
         ref={panel}

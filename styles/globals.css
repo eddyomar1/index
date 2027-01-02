@@ -872,6 +872,40 @@ html:has(.horizon[open]) {
   height: 44px;
   color: #ded3ff;
 }
+.panorama-label {
+  position: absolute;
+  inset-inline-end: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 60vw;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: #100e28;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  visibility: hidden;
+}
+@media (max-aspect-ratio: 1/2) {
+  .panorama-label {
+    max-width: 7.5rem;
+    padding-inline: 0.4rem;
+  }
+}
+.panorama button:focus-visible .panorama-label {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .panorama button:hover .panorama-label {
+    visibility: visible;
+  }
+}
+.panorama:has(.tower-panel[open]) .panorama-label {
+  visibility: hidden;
+}
 .tower-panel {
   position: fixed;
   inset: auto 0 max(1rem, env(safe-area-inset-bottom));

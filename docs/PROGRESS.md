@@ -1,5 +1,17 @@
 # Registro de avance
 
+## 2027-01-02 UTC — etiquetas de exploración
+
+- La puerta y la lupa identifican su acción al recibir el [foco del teclado](reviews/etiqueta-teclado.png) o al [pasar el ratón](reviews/etiqueta-raton.png).
+- Chromium detectó un recorte inicial a 320 píxeles. Tras corregirlo, las etiquetas caben en cuatro tamaños y dejan libres las siete balizas. Pasaron panorama, porche, taller en Canvas y WebGL, 22 pruebas unitarias, exportación, ESLint, formato, seguridad y auditoría.
+- Próximo objetivo, una pista inicial para pantallas táctiles. Pendientes la referencia oficial y Android físico.
+
+## 2027-01-01 UTC — selección de la torre durante la visita
+
+- La lupa mantiene el nivel y las luces al ocultar los controles y al regresar del taller en [móvil emulado](reviews/seleccion-movil.png) y [escritorio](reviews/seleccion-escritorio.png). Una nueva entrada comienza en la cima.
+- La prueba falló en master y pasó con la corrección en Chromium. Pasaron el porche, Canvas, 22 pruebas unitarias, exportación, ESLint, formato, seguridad y auditoría. WebGL pasó por separado tras interrumpirse la ejecución conjunta.
+- Próximo objetivo, etiquetas para la puerta y la lupa. Pendientes la referencia oficial y Android físico.
+
 ## 2026-12-31 UTC — lupa horizontal
 
 - La lupa distribuye la ampliación y las acciones en dos columnas en [480 × 320](reviews/torre-compacta.png) y [844 × 390](reviews/torre-horizontal.png). En 568 × 320 el contenido pasó de 411 a 243 píxeles de alto.

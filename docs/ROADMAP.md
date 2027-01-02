@@ -122,9 +122,13 @@ libre y las colisiones siguen pendientes.
 
 - [x] Mantener visibles la ampliación y los controles en móviles horizontales de poca altura.
 
+- [x] Mantener la selección de la torre al ocultar los controles y visitar el taller.
+
+- [x] Identificar la puerta y la lupa con etiquetas visibles al recibir el foco o al pasar el puntero, sin cubrir las balizas.
+
 ## Próximo objetivo
 
-Conservar el nivel y las balizas seleccionadas al ocultar y volver a mostrar los controles del panorama.
+Mejorar la pista inicial en pantallas táctiles para descubrir la puerta y la lupa sin añadir pasos para activarlas.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

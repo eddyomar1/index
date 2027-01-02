@@ -211,6 +211,19 @@ try {
     else await page.keyboard.press('Escape');
     await page.locator('.tower-inspect:focus').waitFor({ timeout: 4000 });
     await centered(1730);
+    const activate = (control) => (width === 390 ? control.tap() : control.press('Enter'));
+    await activate(hide);
+    assert.equal(await page.locator('.tower-inspect, .tower-panel').count(), 0);
+    await activate(show);
+    assert.ok(await panel.isHidden());
+    await activate(inspect);
+    assert.equal(await button('Inferior').getAttribute('aria-pressed'), 'true');
+    assert.equal(await button('Centro').getAttribute('aria-pressed'), 'false');
+    await activate(button('Medio'));
+    await activate(button('Izquierda'));
+    await activate(button('Cima'));
+    await activate(button('Apagada'));
+    await page.keyboard.press('Escape');
     if (process.env.DOOR_CAPTURE)
       await page.screenshot({ path: process.env.DOOR_CAPTURE + width + '.png' });
     if (width === 390) await door.tap();
@@ -224,6 +237,22 @@ try {
     await back.press('Enter');
     await page.locator('.cabin-door:focus').waitFor({ timeout: 4000 });
     await centered(1730);
+    await activate(inspect);
+    assert.equal(await button('Apagada').getAttribute('aria-pressed'), 'true');
+    await activate(button('Medio'));
+    assert.equal(await button('Izquierda').getAttribute('aria-pressed'), 'false');
+    if (process.env.RETAIN_CAPTURE)
+      await page.screenshot({ path: process.env.RETAIN_CAPTURE + width + '.png' });
+    await activate(button('Inferior'));
+    assert.equal(await button('Centro').getAttribute('aria-pressed'), 'false');
+    if (width === 390) {
+      await activate(button('Centro'));
+      await activate(button('Medio'));
+      await activate(button('Izquierda'));
+      await activate(button('Cima'));
+      await activate(button('Encendida'));
+    }
+    await page.keyboard.press('Escape');
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await lake.press('Space');
@@ -381,6 +410,10 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open.tap();
   await porch.waitFor();
+  await inspect.tap();
+  assert.equal(await button('Cima').getAttribute('aria-pressed'), 'true');
+  assert.equal(await button('Encendida').getAttribute('aria-pressed'), 'true');
+  await button('Cerrar inspección').tap();
   await hide.tap();
   await exit.tap();
   await page.locator('dialog.horizon').waitFor({ state: 'hidden' });

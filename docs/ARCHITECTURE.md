@@ -282,3 +282,5 @@ El diálogo abierto utiliza dos columnas CSS en horizontal a partir de 30 rem de
 ### Etiquetas de la puerta y la torre
 
 Cada botón conserva su nombre accesible y contiene una etiqueta visual con `aria-hidden`. El foco visible o un puntero con capacidad de pasar por encima revela la etiqueta. Al abrir el diálogo de la torre se ocultan ambas. La prueba `node scripts/check-panorama-labels.mjs` usa la exportación en el puerto 8795, comprueba cuatro tamaños y acepta el prefijo `LABEL_CAPTURE`.
+
+En pantallas táctiles sin detección de puntero suspendido, `data-hint` muestra ambas etiquetas durante los cinco segundos de la pista inicial. Desplazar el panorama o activar un botón descarta la pista. Las etiquetas dejan pasar los gestos. La variable `TOUCH_CAPTURE` permite guardar las cuatro capturas táctiles. La comparación de píxeles del porche espera a que termine la pista para aislar el cambio de iluminación.

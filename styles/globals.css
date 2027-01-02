@@ -895,6 +895,12 @@ html:has(.horizon[open]) {
     padding-inline: 0.4rem;
   }
 }
+@media (pointer: coarse) and (hover: none) {
+  .panorama[data-hint='true'] .panorama-label {
+    visibility: visible;
+    pointer-events: none;
+  }
+}
 .panorama button:focus-visible .panorama-label {
   visibility: visible;
 }
@@ -1177,6 +1183,15 @@ html:has(.horizon[open]) {
   border-radius: 2rem;
   padding: 0.7rem 1rem;
   font-size: 0.85rem;
+}
+@media (max-height: 370px) and (orientation: landscape) {
+  .trail-actions:not([hidden]):has(.cabin-switch) {
+    gap: 0.25rem;
+  }
+  .trail-actions:has(.cabin-switch) button {
+    min-width: 44px;
+    padding-inline: 0.5rem;
+  }
 }
 .trail-actions :is(button, a):is(:hover, :focus-visible) {
   background: #352963;

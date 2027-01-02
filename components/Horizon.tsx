@@ -315,6 +315,10 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
           setReturnMonitor(null);
           setActive(false);
         }}
+        onClickCapture={(event) => {
+          if (showHint && event.target instanceof Element && event.target.closest('button'))
+            setHintDismissed(true);
+        }}
         onKeyDown={(event) => {
           if (scene !== 'lake' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
             return;
@@ -335,6 +339,7 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
           <div className="horizon-view" ref={mountView} data-paused={paused || scene !== 'lake'}>
             <div
               className="panorama"
+              data-hint={showHint}
               style={{ backgroundImage: 'url(' + withBasePath(panorama.lake.path) + ')' }}
             >
               <div aria-hidden="true">

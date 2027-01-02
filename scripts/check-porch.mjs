@@ -28,6 +28,7 @@ try {
       .raw()
       .toBuffer();
   await porch.waitFor();
+  await page.locator('.panorama[data-hint=false]').waitFor();
   const before = await snap();
   await porch.tap();
   await page.locator('.cabin-shade image').waitFor({ state: 'attached' });

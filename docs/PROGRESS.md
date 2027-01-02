@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2027-01-02 UTC — pistas en pantallas táctiles
+
+- La lupa y la puerta muestran su función durante los primeros cinco segundos o hasta interactuar. Se activan con un toque en [vertical](reviews/pistas-vertical.png) y [horizontal](reviews/pistas-horizontal.png).
+- A 568 × 320 los controles tapaban la puerta. Se compactó la barra y se añadió una comprobación de solapamiento. Chromium verificó las etiquetas, el foco, la navegación y las luces del porche. Pasaron 22 pruebas unitarias, exportación estática, tipos, ESLint, formato, seguridad y auditoría.
+- Siguiente paso, conservar el encuadre al girar la pantalla. Pendientes Android físico y la referencia oficial.
+
 ## 2027-01-02 UTC — etiquetas de exploración
 
 - La puerta y la lupa identifican su acción al recibir el [foco del teclado](reviews/etiqueta-teclado.png) o al [pasar el ratón](reviews/etiqueta-raton.png).

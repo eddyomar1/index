@@ -371,7 +371,6 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
                   ref={door}
                   className="cabin-door"
                   aria-label="Entrar al taller por la puerta"
-                  title="Entrar al taller"
                   onClick={() => {
                     enteredByDoor.current = true;
                     switchRoom();
@@ -388,6 +387,9 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
                   >
                     <path d="M11 5h7v14h-7M4 12h10m-4-4 4 4-4 4" />
                   </svg>
+                  <span className="panorama-label" aria-hidden="true">
+                    Entrar al taller
+                  </span>
                 </button>
               )}
             </div>

@@ -278,3 +278,7 @@ La lupa y el monitor del taller enlazan a la misma ficha industrial. Una visita 
 ### Lupa en horizontal
 
 El diálogo abierto utiliza dos columnas CSS en horizontal a partir de 30 rem de ancho y hasta 36 rem de alto. La primera contiene la imagen y la ayuda, la segunda las acciones. Se respetan los márgenes seguros y se mantiene el desplazamiento interno para ampliaciones de texto. La prueba de panorama verifica cinco tamaños entre 480 × 320 y 1280 × 720, incluido el regreso a vertical. La variable `LANDSCAPE_CAPTURE` indica el prefijo de las capturas.
+
+### Etiquetas de la puerta y la torre
+
+Cada botón conserva su nombre accesible y contiene una etiqueta visual con `aria-hidden`. El foco visible o un puntero con capacidad de pasar por encima revela la etiqueta. Al abrir el diálogo de la torre se ocultan ambas. La prueba `node scripts/check-panorama-labels.mjs` usa la exportación en el puerto 8795, comprueba cuatro tamaños y acepta el prefijo `LABEL_CAPTURE`.

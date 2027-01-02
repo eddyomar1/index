@@ -1,5 +1,17 @@
 # Registro de avance
 
+## 2027-01-02 UTC — giro del panorama
+
+- Al volver a vertical se recupera el centro manual de la [torre](reviews/giro-torre.png) o del [lago](reviews/giro-lago.png). Se mantienen los destinos elegidos por botón y teclado.
+- La prueba de giro falló antes de corregir el encuadre y pasó después en Chromium al recorrer 390 × 844, 844 × 390, 1024 × 360 y 390 × 844. Pasaron 22 pruebas unitarias, tipos, ESLint, formato, auditoría, seguridad y exportación estática.
+- Queda aplicar el mismo criterio al regreso desde fichas, que aún guarda la fracción del recorrido. Pendientes la referencia oficial y Android físico.
+
+## 2027-01-02 UTC — pistas en pantallas táctiles
+
+- La lupa y la puerta muestran su función durante los primeros cinco segundos o hasta interactuar. Se activan con un toque en [vertical](reviews/pistas-vertical.png) y [horizontal](reviews/pistas-horizontal.png).
+- A 568 × 320 los controles tapaban la puerta. Se compactó la barra y se añadió una comprobación de solapamiento. Chromium verificó las etiquetas, el foco, la navegación y las luces del porche. Pasaron 22 pruebas unitarias, exportación estática, tipos, ESLint, formato, seguridad y auditoría.
+- Siguiente paso, conservar el encuadre al girar la pantalla. Pendientes Android físico y la referencia oficial.
+
 ## 2027-01-02 UTC — etiquetas de exploración
 
 - La puerta y la lupa identifican su acción al recibir el [foco del teclado](reviews/etiqueta-teclado.png) o al [pasar el ratón](reviews/etiqueta-raton.png).

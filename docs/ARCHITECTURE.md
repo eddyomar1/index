@@ -119,7 +119,11 @@ permanezcan fuera del halo superior y no se solapen.
 Inicio centra el reflejo del lago y Fin lleva a la cabaña hasta el límite
 del panorama. El botón alterna los destinos y se omite cuando coinciden.
 El observador de tamaño conserva el punto seleccionado hasta que un
-desplazamiento manual devuelve el control al encuadre proporcional.
+desplazamiento manual fija el centro como fracción del ancho de la ilustración.
+Al girar, se conserva esa coordenada aunque el navegador limite temporalmente
+el desplazamiento o muestre toda la imagen. El observador registra la posición
+resultante para distinguir el ajuste automático del siguiente gesto manual.
+La prueba de panorama admite el prefijo de capturas `ROTATION_CAPTURE`.
 
 La pausa conserva el encuadre y el tiempo de animación del agua. CSS congela el cielo
 y las balizas. Con movimiento reducido, la escena es estática y el control se oculta.
@@ -282,3 +286,5 @@ El diálogo abierto utiliza dos columnas CSS en horizontal a partir de 30 rem de
 ### Etiquetas de la puerta y la torre
 
 Cada botón conserva su nombre accesible y contiene una etiqueta visual con `aria-hidden`. El foco visible o un puntero con capacidad de pasar por encima revela la etiqueta. Al abrir el diálogo de la torre se ocultan ambas. La prueba `node scripts/check-panorama-labels.mjs` usa la exportación en el puerto 8795, comprueba cuatro tamaños y acepta el prefijo `LABEL_CAPTURE`.
+
+En pantallas táctiles sin detección de puntero suspendido, `data-hint` muestra ambas etiquetas durante los cinco segundos de la pista inicial. Desplazar el panorama o activar un botón descarta la pista. Las etiquetas dejan pasar los gestos. La variable `TOUCH_CAPTURE` permite guardar las cuatro capturas táctiles. La comparación de píxeles del porche espera a que termine la pista para aislar el cambio de iluminación.

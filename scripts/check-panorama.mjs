@@ -53,6 +53,24 @@ try {
   await centered(1190);
   if (process.env.LANDMARK_CAPTURE)
     await page.screenshot({ path: process.env.LANDMARK_CAPTURE + 'mobile.png' });
+  // A manual pan must survive clamping, even when the full scene fits.
+  for (const x of [1780, 1190]) {
+    await page.locator('.horizon-view').evaluate(async (node, point) => {
+      node.scrollLeft = (node.scrollWidth * point) / 1983 - node.clientWidth / 2;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, x);
+    await centered(x);
+    for (const [width, height] of [
+      [844, 390],
+      [1024, 360],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await centered(x);
+      if (process.env.ROTATION_CAPTURE && width === 390)
+        await page.screenshot({ path: process.env.ROTATION_CAPTURE + x + '.png' });
+    }
+  }
   await cabin.press('Enter');
   await centered(1730);
   const inspect = button('Inspeccionar balizas de la torre');

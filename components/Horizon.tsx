@@ -360,12 +360,11 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
                   <TowerLights background={withBasePath(panorama.lake.path)} />
                 </div>
               </div>
-              {scene === 'lake' && controlsVisible && (
-                <TowerInspector
-                  ref={restoreTower}
-                  onVisit={(event, state) => visitWork(event, 0, state)}
-                />
-              )}
+              <TowerInspector
+                visible={scene === 'lake' && controlsVisible}
+                ref={restoreTower}
+                onVisit={(event, state) => visitWork(event, 0, state)}
+              />
               {scene === 'lake' && controlsVisible && (
                 <button
                   type="button"

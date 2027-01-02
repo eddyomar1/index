@@ -20,8 +20,10 @@ const positions = ['Izquierda', 'Centro', 'Derecha'];
 
 export default function TowerInspector({
   ref,
+  visible,
   onVisit,
 }: {
+  visible: boolean;
   ref: Ref<(state: TowerState) => void>;
   onVisit: (event: React.MouseEvent<HTMLAnchorElement>, state: TowerState) => void;
 }) {
@@ -41,6 +43,8 @@ export default function TowerInspector({
     },
     [],
   );
+  // Keep the selection for this visit without leaving hidden controls in the tab order.
+  if (!visible) return null;
   const level = levels[index];
   const beaconKey = (x: number) => index + '-' + x;
   return (

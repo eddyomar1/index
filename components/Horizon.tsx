@@ -237,9 +237,16 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
     const node = view.current;
     if (!node || !active) return;
     let previous = node.scrollWidth - node.clientWidth;
+    let lastLeft = node.scrollLeft;
+    let manualCenter: number | null = null;
     const record = () => {
       if (previous !== node.scrollWidth - node.clientWidth) return;
-      if (previous > 0) panFraction.current = node.scrollLeft / previous;
+      if (selectedView.current) manualCenter = null;
+      if (previous > 0 && node.scrollLeft !== lastLeft) {
+        lastLeft = node.scrollLeft;
+        panFraction.current = lastLeft / previous;
+        manualCenter = (lastLeft + node.clientWidth / 2) / node.scrollWidth;
+      }
       const selected = selectedView.current;
       if (selected && Math.abs(node.scrollLeft - offsetFor(node, selected)) > 1)
         selectedView.current = null;
@@ -257,7 +264,12 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
       previous = node.scrollWidth - node.clientWidth;
       node.scrollLeft = selectedView.current
         ? offsetFor(node, selectedView.current)
-        : previous * panFraction.current;
+        : manualCenter === null
+          ? previous * panFraction.current
+          : manualCenter * node.scrollWidth - node.clientWidth / 2;
+      // A clamped resize is not a new user pan. Keep the original center.
+      lastLeft = node.scrollLeft;
+      if (previous > 0) panFraction.current = lastLeft / previous;
       record();
     });
     node.addEventListener('scroll', record);

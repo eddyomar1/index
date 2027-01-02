@@ -119,7 +119,11 @@ permanezcan fuera del halo superior y no se solapen.
 Inicio centra el reflejo del lago y Fin lleva a la cabaña hasta el límite
 del panorama. El botón alterna los destinos y se omite cuando coinciden.
 El observador de tamaño conserva el punto seleccionado hasta que un
-desplazamiento manual devuelve el control al encuadre proporcional.
+desplazamiento manual fija el centro como fracción del ancho de la ilustración.
+Al girar, se conserva esa coordenada aunque el navegador limite temporalmente
+el desplazamiento o muestre toda la imagen. El observador registra la posición
+resultante para distinguir el ajuste automático del siguiente gesto manual.
+La prueba de panorama admite el prefijo de capturas `ROTATION_CAPTURE`.
 
 La pausa conserva el encuadre y el tiempo de animación del agua. CSS congela el cielo
 y las balizas. Con movimiento reducido, la escena es estática y el control se oculta.

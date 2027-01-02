@@ -1,5 +1,11 @@
 # Registro de avance
 
+## 2027-01-02 UTC — giro del panorama
+
+- Al volver a vertical se recupera el centro manual de la [torre](reviews/giro-torre.png) o del [lago](reviews/giro-lago.png). Se mantienen los destinos elegidos por botón y teclado.
+- La prueba de giro falló antes de corregir el encuadre y pasó después en Chromium al recorrer 390 × 844, 844 × 390, 1024 × 360 y 390 × 844. Pasaron 22 pruebas unitarias, tipos, ESLint, formato, auditoría, seguridad y exportación estática.
+- Queda aplicar el mismo criterio al regreso desde fichas, que aún guarda la fracción del recorrido. Pendientes la referencia oficial y Android físico.
+
 ## 2027-01-02 UTC — pistas en pantallas táctiles
 
 - La lupa y la puerta muestran su función durante los primeros cinco segundos o hasta interactuar. Se activan con un toque en [vertical](reviews/pistas-vertical.png) y [horizontal](reviews/pistas-horizontal.png).

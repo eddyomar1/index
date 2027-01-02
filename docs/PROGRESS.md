@@ -1,5 +1,17 @@
 # Registro de avance
 
+## 2026-12-31 UTC — lupa horizontal
+
+- La lupa distribuye la ampliación y las acciones en dos columnas en [480 × 320](reviews/torre-compacta.png) y [844 × 390](reviews/torre-horizontal.png). En 568 × 320 el contenido pasó de 411 a 243 píxeles de alto.
+- Chromium verificó cinco tamaños sin desbordamiento, controles de 44 × 44 píxeles como mínimo y selección tras girar. Pasaron panorama, porche, Canvas, 22 pruebas unitarias, exportación, ESLint, formato, seguridad y auditoría. WebGL pasó al repetirlo por separado tras una interrupción del proceso.
+- Pendientes Android físico y la referencia oficial. Siguiente objetivo, conservar la selección al ocultar los controles.
+
+## 2026-12-31 UTC — monitoreo desde la torre
+
+- La lupa enlaza con la [ficha industrial en móvil emulado](reviews/monitoreo-movil.png). Al [volver en escritorio](reviews/monitoreo-escritorio.png) conserva el nivel, las balizas y el encuadre.
+- Chromium verificó dos recorridos seguidos con toque y teclado. Una espera del foco al entrar por la puerta agotó el tiempo una vez y pasó al repetir la prueba aislada y la suite completa. Pasaron porche, Canvas, WebGL, 22 pruebas unitarias, exportación, ESLint, formato y seguridad.
+- Próximo objetivo, adaptar la lupa a pantallas horizontales bajas. Pendientes la referencia oficial y Android físico.
+
 ## 2026-12-30 UTC — ciclo de las balizas en el panorama
 
 - Se alternan el [nivel medio en móvil emulado](reviews/ciclo-movil.png) y el [inferior en escritorio](reviews/ciclo-escritorio.png). Las máscaras reutilizan la ilustración y aproximan el color de las nubes.

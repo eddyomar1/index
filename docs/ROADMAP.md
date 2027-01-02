@@ -118,9 +118,13 @@ libre y las colisiones siguen pendientes.
 
 - [x] Volver desde las fichas individuales de software sin perder la mesa, las luces ni el encuadre.
 
+- [x] Conectar la torre con monitoreo y control y recuperar el encuadre, el nivel y las balizas.
+
+- [x] Mantener visibles la ampliación y los controles en móviles horizontales de poca altura.
+
 ## Próximo objetivo
 
-Conectar la torre con la ficha de monitoreo y control y permitir el regreso al mismo encuadre del panorama.
+Conservar el nivel y las balizas seleccionadas al ocultar y volver a mostrar los controles del panorama.
 
 Validar el arrastre y la apertura de ambos monitores en Android físico.
 Verificar el regreso al taller tras girar el dispositivo.

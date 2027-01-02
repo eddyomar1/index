@@ -270,3 +270,11 @@ El diálogo nativo captura el teclado y devuelve el foco a la lupa al cerrar. La
 `Horizon` proporciona la ruta del lago a `TowerLights`. Cada nivel comparte el desfase de su halo con la máscara inversa durante un ciclo de dos segundos. La opacidad del grupo SVG aísla la mezcla de colores, por lo que se reutiliza la imagen del lago dentro de seis recortes de radio 18. Los extremos recuperan el tono de las nubes con un degradado y el centro conserva el contraste del metal. La portada conserva su comportamiento anterior.
 
 La pausa detiene las animaciones CSS. Con movimiento reducido queda visible la ilustración estática. `CYCLE_CAPTURE` permite guardar las fases del panorama en la prueba de Chromium.
+
+### Regreso desde monitoreo y control
+
+La lupa y el monitor del taller enlazan a la misma ficha industrial. Una visita iniciada en la torre incluye el nivel, el estado de la cima y las posiciones apagadas. El enlace cierra primero la lupa y después el panorama para poder enfocar la ficha. Al volver, `Horizon` recupera el encuadre y consume una sola vez la solicitud de apertura de la lupa. El botón de la torre recibe el foco antes de abrir el diálogo para recuperarlo al cerrar. La visita se mantiene en memoria hasta recargar o elegir otra ficha.
+
+### Lupa en horizontal
+
+El diálogo abierto utiliza dos columnas CSS en horizontal a partir de 30 rem de ancho y hasta 36 rem de alto. La primera contiene la imagen y la ayuda, la segunda las acciones. Se respetan los márgenes seguros y se mantiene el desplazamiento interno para ampliaciones de texto. La prueba de panorama verifica cinco tamaños entre 480 × 320 y 1280 × 720, incluido el regreso a vertical. La variable `LANDSCAPE_CAPTURE` indica el prefijo de las capturas.

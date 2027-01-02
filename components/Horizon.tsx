@@ -1,4 +1,4 @@
-import { useWorkshopVisit } from './WorkshopVisit';
+import { type TowerState, useWorkshopVisit } from './WorkshopVisit';
 import { type Ref, useImperativeHandle, useCallback, useEffect, useRef, useState } from 'react';
 import water from '@/data/lake-water.json';
 import stars from '@/data/lake-stars.json';
@@ -124,18 +124,21 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
   const view = useRef<HTMLDivElement | null>(null);
   const selectedView = useRef<Landmark | null>(null);
   const panFraction = useRef(1);
-  function visitWork(event: React.MouseEvent<HTMLAnchorElement>, pan = 0) {
+  const restoreTower = useRef<(state: TowerState) => void>(null);
+  function visitWork(event: React.MouseEvent<HTMLAnchorElement>, pan = 0, tower?: TowerState) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(event.currentTarget.hash.slice(1));
     if (!target) return;
     saveVisit({
       id: target.id,
+      tower,
       pan,
       landmark: selectedView.current,
       fraction: panFraction.current,
       porchLit,
       interiorLit,
     });
+    if (tower) event.currentTarget.closest('dialog')?.close();
     dialog.current?.close();
     target.focus({ preventScroll: true });
   }
@@ -148,16 +151,23 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
     if (active && scene === 'workshop' && returnMonitor === 'proyectos')
       softwareLink.current?.focus({ preventScroll: true });
   }, [active, scene, returnMonitor]);
+  const pendingTower = useRef<TowerState | null>(null);
+  useEffect(() => {
+    if (!active || !pendingTower.current) return;
+    restoreTower.current?.(pendingTower.current);
+    pendingTower.current = null;
+  }, [active]);
   useImperativeHandle(ref, () => ({
     openWorkshop(monitor = null) {
       if (monitor && visit) {
         setPorchLit(visit.porchLit);
         setInteriorLit(visit.interiorLit);
       }
+      pendingTower.current = monitor ? (visit?.tower ?? null) : null;
       setReturnMonitor(monitor);
       startAudio();
       setSound(audio.current);
-      setScene('workshop');
+      setScene(monitor && visit?.tower ? 'lake' : 'workshop');
       setActive(true);
       dialog.current?.showModal();
     },
@@ -350,7 +360,12 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
                   <TowerLights background={withBasePath(panorama.lake.path)} />
                 </div>
               </div>
-              {scene === 'lake' && controlsVisible && <TowerInspector />}
+              {scene === 'lake' && controlsVisible && (
+                <TowerInspector
+                  ref={restoreTower}
+                  onVisit={(event, state) => visitWork(event, 0, state)}
+                />
+              )}
               {scene === 'lake' && controlsVisible && (
                 <button
                   type="button"
@@ -383,7 +398,7 @@ export default function Horizon({ ref }: { ref?: Ref<HorizonHandle> }) {
           <Trail
             ref={trail}
             initialPan={visit?.pan ?? 0}
-            returnMonitor={returnMonitor}
+            returnMonitor={visit?.tower ? null : returnMonitor}
             hintSeen={deskHintSeen}
             dismissHint={dismissDeskHint}
             audio={muted ? null : sound}

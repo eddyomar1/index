@@ -877,7 +877,7 @@ html:has(.horizon[open]) {
   inset: auto 0 max(1rem, env(safe-area-inset-bottom));
   margin: auto;
   width: min(23rem, 92vw);
-  max-height: 55dvh;
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow: auto;
   background: #0e1029;
   color: white;
@@ -934,6 +934,47 @@ html:has(.horizon[open]) {
   color: #e4dfff;
   font-size: 0.9rem;
   min-height: 3em;
+}
+@media (orientation: landscape) and (min-width: 30rem) and (max-height: 36rem) {
+  .tower-panel[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 1fr);
+    grid-template-areas: 'heading heading' 'preview levels' 'preview lights' 'hint project';
+    gap: 0.5rem 1rem;
+    width: min(
+      40rem,
+      calc(100vw - 2rem - 2 * max(env(safe-area-inset-left), env(safe-area-inset-right)))
+    );
+    padding: 0 0.875rem 0.875rem;
+    align-items: center;
+  }
+  .tower-panel header {
+    grid-area: heading;
+  }
+  .tower-panel h2 {
+    font-size: 1.2rem;
+  }
+  .tower-panel svg {
+    grid-area: preview;
+  }
+  .tower-panel svg + div {
+    grid-area: levels;
+  }
+  .tower-panel .beacon-preview {
+    grid-area: lights;
+  }
+  .tower-panel div button {
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+  .tower-panel p {
+    grid-area: hint;
+    min-height: 0;
+    font-size: 0.8125rem;
+  }
+  .tower-panel a {
+    grid-area: project;
+  }
 }
 .lake-star {
   position: absolute;
